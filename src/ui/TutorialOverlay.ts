@@ -18,7 +18,7 @@ export class TutorialOverlay {
     this.callbacks = callbacks;
     this.element = document.createElement('div');
     this.element.className =
-      'pointer-events-none fixed left-2 right-2 sm:left-4 sm:right-auto top-28 sm:top-24 z-20 flex justify-start hidden';
+      'pointer-events-none fixed left-2 right-2 sm:left-4 sm:right-auto top-40 sm:top-28 md:top-24 z-20 flex justify-start hidden';
     this.element.setAttribute('data-testid', 'tutorial-overlay');
 
     this.unsubscribeLang = onLangChange(() => {
