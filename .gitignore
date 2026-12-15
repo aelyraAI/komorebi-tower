@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.superpowers/
+.env
+*.jks
+*.keystore
+*PRIVATE*
+android/app/build/
+desktop/dist/
+builds/
+playwright-report/
+test-results/

@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Desain Visual: Anime Chibi Tower Tycoon</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    .tab-btn[aria-selected="true"] {
+      background: var(--primary);
+      color: var(--primary-foreground);
+      border-color: var(--primary);
+    }
+    .tab-btn {
+      background: var(--card);
+      color: var(--muted-foreground);
+      border-color: var(--border);
+    }
+    canvas {
+      image-rendering: auto;
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-3 sm:p-5">
+  <div class="max-w-5xl mx-auto space-y-4">
+    <!-- Header -->
+    <header class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pb-3 border-b border-[var(--border)]">
+      <div>
+        <div class="flex items-center gap-2">
+          <span class="px-2 py-0.5 text-xs font-semibold rounded-full bg-[var(--primary)] text-[var(--primary-foreground)]">CONCEPT PREVIEW</span>
+          <span class="text-xs text-[var(--muted-foreground)]">Mid-Core Anime Chibi Side-View Tower</span>
+        </div>
+        <h1 class="text-lg sm:text-xl font-bold mt-1">Sketsa Desain UI Awal hingga Gameplay Loop</h1>
+      </div>
+      <div class="text-xs text-[var(--muted-foreground)]">
+        Target: <strong class="text-[var(--foreground)]">Google Play Store (Android)</strong> &amp; <strong class="text-[var(--foreground)]">PC</strong>
+      </div>
+    </header>
+
+    <!-- Navigation Tabs -->
+    <nav class="flex items-center gap-2 overflow-x-auto whitespace-nowrap pb-1" role="tablist">
+      <button class="tab-btn px-3 py-1.5 text-xs font-semibold rounded-lg border transition cursor-pointer" role="tab" aria-selected="true" data-tab="sim">
+        1. Simulasi Side-View &amp; Lift
+      </button>
+      <button class="tab-btn px-3 py-1.5 text-xs font-semibold rounded-lg border transition cursor-pointer" role="tab" aria-selected="false" data-tab="start-ui">
+        2. UI Awal &amp; Day 1
+      </button>
+      <button class="tab-btn px-3 py-1.5 text-xs font-semibold rounded-lg border transition cursor-pointer" role="tab" aria-selected="false" data-tab="loop">
+        3. Gameplay Loop &amp; Siklus Hari
+      </button>
+      <button class="tab-btn px-3 py-1.5 text-xs font-semibold rounded-lg border transition cursor-pointer" role="tab" aria-selected="false" data-tab="chibi">
+        4. NPC Anime Chibi &amp; Ruangan
+      </button>
+    </nav>
+
+    <!-- TAB 1: Interactive Side-View & Elevator Simulation -->
+    <section id="panel-sim" class="space-y-3">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 sm:p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-sm sm:text-base font-bold">Pratinjau Interaktif Gameplay Side-View + Lift Real-Time</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">
+              Chibi NPC berjalan ke poros lift tengah, menunggu kabin lift, naik/turun ke lantai tujuan, lalu membayar sewa/jajan.
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 text-xs">
+            <button id="btn-add-floor" class="px-2.5 py-1.5 rounded-lg font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer hover:opacity-90">
+              + Bangun Lantai Baru
+            </button>
+            <button id="btn-spawn-npc" class="px-2.5 py-1.5 rounded-lg font-semibold border border-[var(--border)] bg-[var(--background)] cursor-pointer hover:opacity-80">
+              + Tambah Chibi
+            </button>
+            <button id="btn-speed" class="px-2.5 py-1.5 rounded-lg font-semibold border border-[var(--border)] bg-[var(--background)] cursor-pointer hover:opacity-80">
+              Kecepatan: 1x
+            </button>
+          </div>
+        </div>
+
+        <!-- Simulated Game HUD + Canvas -->
+        <div class="rounded-xl overflow-hidden border border-[var(--border)]">
+          <!-- Top Game HUD -->
+          <div class="flex flex-wrap items-center justify-between gap-2 px-3 py-2 bg-[var(--background)] border-b border-[var(--border)] text-xs">
+            <div class="flex items-center gap-3">
+              <span id="hud-day" class="font-bold px-2 py-0.5 rounded bg-[var(--primary)] text-[var(--primary-foreground)]">DAY 01 · 08:30</span>
+              <span id="hud-phase" class="text-[var(--muted-foreground)]">Pagi (Jam Masuk)</span>
+              <span id="hud-rating" class="font-semibold">★ 4.2</span>
+            </div>
+            <div class="flex items-center gap-4">
+              <span>Penghuni: <strong id="hud-pop">6</strong></span>
+              <span class="font-bold text-[var(--success)]" id="hud-money">¥ 48,500</span>
+            </div>
+          </div>
+
+          <!-- Side-View Tower Canvas -->
+          <div class="w-full overflow-x-auto">
+            <canvas id="tower-canvas" class="w-full block" height="390"></canvas>
+          </div>
+
+          <!-- Bottom Build Bar Mockup -->
+          <div class="flex items-center justify-between gap-2 px-3 py-2 bg-[var(--background)] border-t border-[var(--border)] text-xs overflow-x-auto whitespace-nowrap">
+            <div class="flex items-center gap-1.5">
+              <span class="px-2.5 py-1 rounded-md border border-[var(--primary)] bg-[var(--primary)]/10 font-semibold">🏗️ Lantai Baru</span>
+              <span class="px-2.5 py-1 rounded-md border border-[var(--border)]">🛏️ Apartemen</span>
+              <span class="px-2.5 py-1 rounded-md border border-[var(--border)]">☕ Kafe Anime</span>
+              <span class="px-2.5 py-1 rounded-md border border-[var(--border)]">💻 Kantor Studio</span>
+              <span class="px-2.5 py-1 rounded-md border border-[var(--border)]">🛗 Upgrade Lift</span>
+            </div>
+            <span class="text-[var(--muted-foreground)]">Ketuk lantai/ruangan untuk upgrade</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: Start UI & Day 1 Onboarding -->
+    <section id="panel-start-ui" class="hidden space-y-3">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 sm:p-4 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-sm sm:text-base font-bold">Alur Layar Awal: Title Screen → Tanah Kosong (Day 1)</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">Dirancang agar nyaman di layar sentuh Android (Play Store) maupun mouse/keyboard di PC.</p>
+          </div>
+          <div class="flex items-center gap-1.5 text-xs">
+            <button id="orient-land" class="px-2.5 py-1 rounded-md border border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold cursor-pointer">Mode Landscape (PC / HP)</button>
+            <button id="orient-port" class="px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--background)] font-semibold cursor-pointer">Mode Portrait (HP)</button>
+          </div>
+        </div>
+
+        <div id="wireframe-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <!-- Screen 1: Title Screen -->
+          <div class="border border-[var(--border)] rounded-xl overflow-hidden bg-[var(--background)] flex flex-col">
+            <div class="px-3 py-2 border-b border-[var(--border)] flex items-center justify-between text-xs font-semibold">
+              <span>Layar 1: Title Screen (UI Awal Game)</span>
+              <span class="text-[var(--muted-foreground)]">Safe-Area Aware</span>
+            </div>
+            <div id="wf-title-box" class="p-4 flex-1 flex flex-col justify-between gap-4 relative min-h-[260px]" style="background: linear-gradient(180deg, rgba(56,189,248,0.18) 0%, rgba(16,185,129,0.12) 100%);">
+              <div class="flex items-start justify-between gap-2">
+                <div class="px-2.5 py-1 rounded-lg bg-[var(--card)] border border-[var(--border)] text-xs">
+                  ☁️ <span class="font-semibold">Cloud Save</span> · Synced
+                </div>
+                <div class="px-2.5 py-1 rounded-lg bg-[var(--card)] border border-[var(--border)] text-xs">
+                  🔊 BGM &amp; SFX
+                </div>
+              </div>
+
+              <div class="text-center space-y-1 my-auto">
+                <div class="inline-block px-3 py-0.5 rounded-full text-xs font-bold bg-[var(--primary)] text-[var(--primary-foreground)]">ANIME TOWER TYCOON</div>
+                <div class="text-xl sm:text-2xl font-extrabold tracking-tight">SKYTOPIA TOWER</div>
+                <p class="text-xs text-[var(--muted-foreground)]">Dari Tanah Kosong Menuju Menara Impian</p>
+                <!-- Mini SVG Empty Plot + Rising Tower -->
+                <svg viewBox="0 0 260 80" class="w-56 mx-auto mt-2">
+                  <rect x="0" y="66" width="260" height="14" rx="4" fill="#4ade80" opacity="0.45"/>
+                  <rect x="35" y="42" width="48" height="24" rx="3" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+                  <line x1="40" y1="36" x2="78" y2="36" stroke="#f59e0b" stroke-width="2" stroke-dasharray="4 3"/>
+                  <rect x="115" y="16" width="70" height="50" rx="4" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+                  <rect x="142" y="18" width="16" height="48" fill="#bae6fd" stroke="#0284c7" stroke-width="1.5"/>
+                  <rect x="144" y="34" width="12" height="12" rx="2" fill="#f59e0b"/>
+                  <!-- Chibi silhouette -->
+                  <circle cx="96" cy="53" r="6" fill="#fda4af" stroke="#be123c" stroke-width="1.5"/>
+                  <rect x="92" y="59" width="8" height="7" rx="2" fill="#3b82f6"/>
+                </svg>
+              </div>
+
+              <div class="grid grid-cols-3 gap-2 text-xs">
+                <div class="col-span-2 py-2 px-3 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-bold text-center">▶ MULAI BARU (TANAH KOSONG)</div>
+                <div class="py-2 px-2 rounded-lg bg-[var(--card)] border border-[var(--border)] font-semibold text-center">LANJUTKAN</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Screen 2: Day 1 Empty Plot -->
+          <div class="border border-[var(--border)] rounded-xl overflow-hidden bg-[var(--background)] flex flex-col">
+            <div class="px-3 py-2 border-b border-[var(--border)] flex items-center justify-between text-xs font-semibold">
+              <span>Layar 2: Tanah Kosong — Day 1 (06:00)</span>
+              <span class="text-[var(--muted-foreground)]">Onboarding</span>
+            </div>
+            <div id="wf-day1-box" class="p-4 flex-1 flex flex-col justify-between gap-3 min-h-[260px]">
+              <!-- Top Mini HUD -->
+              <div class="flex items-center justify-between text-xs p-2 rounded-lg bg-[var(--card)] border border-[var(--border)]">
+                <span><strong>DAY 01</strong> · 06:00 AM</span>
+                <span class="font-bold text-[var(--success)]">Modal: ¥ 25,000</span>
+              </div>
+
+              <!-- Plot & Architect Chibi Dialog -->
+              <div class="space-y-2 my-auto">
+                <div class="p-2.5 rounded-lg bg-[var(--card)] border border-[var(--border)] text-xs flex items-start gap-2.5">
+                  <div class="w-8 h-8 rounded-full bg-amber-400/20 border border-amber-500 flex items-center justify-center shrink-0 font-bold">👷‍♀️</div>
+                  <div>
+                    <div class="font-bold">Arsitek Hana (Chibi Guide):</div>
+                    <p class="text-[var(--muted-foreground)] mt-0.5">"Selamat datang, Bos! Ini tanah kosong kita. Ayo bangun <strong>Lantai 1 (Lobby + Lift Utama)</strong> agar penyewa pertama bisa masuk hari ini!"</p>
+                  </div>
+                </div>
+
+                <!-- Empty Plot Slot -->
+                <div class="border-2 border-dashed border-[var(--primary)] rounded-lg p-3 text-center bg-[var(--primary)]/5">
+                  <div class="text-xs font-bold text-[var(--primary)]">[+] KETUK UNTUK BANGUN LANTAI 1</div>
+                  <div class="text-xs text-[var(--muted-foreground)] mt-0.5">Lobby Utama + Poros Lift Dasar · Biaya ¥ 8,000</div>
+                </div>
+                <div class="h-3 rounded bg-emerald-500/30 border border-emerald-500/40"></div>
+              </div>
+
+              <!-- Bottom Bar -->
+              <div class="flex items-center justify-between text-xs p-2 rounded-lg bg-[var(--card)] border border-[var(--border)]">
+                <span>🎯 Misi Day 1: Bangun Lobby &amp; 1 Kafe/Kos</span>
+                <span class="px-2 py-0.5 rounded bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold">Reward ¥ 5,000</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: Gameplay Loop & Day Cycle -->
+    <section id="panel-loop" class="hidden space-y-3">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 sm:p-4 space-y-4">
+        <div>
+          <h2 class="text-sm sm:text-base font-bold">Core Gameplay Loop (Tanah Kosong → Menara Bertingkat)</h2>
+          <p class="text-xs text-[var(--muted-foreground)]">Siklus harian (Day 1, Day 2, ...) memicu jam sibuk, pemasukan sewa, dan misi ekspansi.</p>
+        </div>
+
+        <!-- 6-Step Loop -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs">
+          <div class="p-3 rounded-xl border border-[var(--border)] bg-[var(--background)] space-y-1">
+            <div class="font-bold text-[var(--primary)]">1. Bangun Ruang &amp; Lantai</div>
+            <p class="text-[var(--muted-foreground)]">Tambah lantai baru ke atas (Lantai 1 → 2 → 3 → dst.) lalu isi slot dengan Lobby, Kafe, Toko, Apartemen, atau Kantor.</p>
+          </div>
+          <div class="p-3 rounded-xl border border-[var(--border)] bg-[var(--background)] space-y-1">
+            <div class="font-bold text-[var(--primary)]">2. Kelola Lift &amp; Sirkulasi</div>
+            <p class="text-[var(--muted-foreground)]">Semua chibi memakai lift. Jika antrean lift terlalu panjang, mood turun! Pemain bisa upgrade kecepatan/kapasitas lift atau menambah poros lift ke-2.</p>
+          </div>
+          <div class="p-3 rounded-xl border border-[var(--border)] bg-[var(--background)] space-y-1">
+            <div class="font-bold text-[var(--primary)]">3. Sewakan ke Chibi NPC</div>
+            <p class="text-[var(--muted-foreground)]">Kandidat penyewa chibi melamar masuk (Pelajar, Pekerja, Barista, Streamer). Cocokkan tipe ruangan &amp; fasilitas gedung.</p>
+          </div>
+          <div class="p-3 rounded-xl border border-[var(--border)] bg-[var(--background)] space-y-1">
+            <div class="font-bold text-[var(--primary)]">4. Simulasi Day Cycle</div>
+            <p class="text-[var(--muted-foreground)]"><strong>Pagi:</strong> Jam masuk kantor &amp; sarapan kafe. <strong>Siang:</strong> Pengunjung ramai. <strong>Sore/Malam:</strong> Penghuni pulang ke apartemen.</p>
+          </div>
+          <div class="p-3 rounded-xl border border-[var(--border)] bg-[var(--background)] space-y-1">
+            <div class="font-bold text-[var(--primary)]">5. Panen Sewa &amp; Rating</div>
+            <p class="text-[var(--muted-foreground)]">Setiap transaksi kafe/toko memberi koin instan, dan saat pergantian hari (24:00 → Day berikutnya) seluruh penyewa membayar sewa harian + bonus rating.</p>
+          </div>
+          <div class="p-3 rounded-xl border border-[var(--border)] bg-[var(--background)] space-y-1">
+            <div class="font-bold text-[var(--primary)]">6. Upgrade &amp; Ekspansi</div>
+            <p class="text-[var(--muted-foreground)]">Uang dipakai untuk mempercantik interior ruangan (naik Level 1→3), mempercepat lift, dan membuka blueprint lantai baru.</p>
+          </div>
+        </div>
+
+        <!-- Daily Rush Hour Timeline -->
+        <div class="p-3 rounded-xl border border-[var(--border)] bg-[var(--background)] space-y-2">
+          <div class="text-xs font-bold">Ritme 1 Hari Game (~60–90 detik di 1x speed, bisa 2x / Pause)</div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
+            <div class="p-2 rounded-lg border border-[var(--border)]">
+              <div class="font-bold">🌅 06:00 – 10:00</div>
+              <div class="text-[var(--muted-foreground)]">Jam Sibuk Naik: pekerja &amp; tamu menuju kantor/kafe.</div>
+            </div>
+            <div class="p-2 rounded-lg border border-[var(--border)]">
+              <div class="font-bold">☀️ 11:00 – 15:00</div>
+              <div class="text-[var(--muted-foreground)]">Jam Makan &amp; Belanja: Kafe/Toko cetak combo koin.</div>
+            </div>
+            <div class="p-2 rounded-lg border border-[var(--border)]">
+              <div class="font-bold">🌆 17:00 – 20:00</div>
+              <div class="text-[var(--muted-foreground)]">Jam Sibuk Turun &amp; Pulang: lift padat antar lantai.</div>
+            </div>
+            <div class="p-2 rounded-lg border border-[var(--border)]">
+              <div class="font-bold">🌙 21:00 – 24:00</div>
+              <div class="text-[var(--muted-foreground)]">Rekap Harian: Tagihan Sewa masuk → Day +1!</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: Chibi NPC & Room Tiers -->
+    <section id="panel-chibi" class="hidden space-y-3">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 sm:p-4 space-y-4">
+        <div>
+          <h2 class="text-sm sm:text-base font-bold">Desain Karakter Anime Chibi &amp; Hirarki Ruangan</h2>
+          <p class="text-xs text-[var(--muted-foreground)]">Proporsi 2-kepala (chibi) agar tetap lucu dan ekspresif bahkan saat kamera zoom-out melihat gedung 10+ lantai.</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+          <!-- Chibi 1 -->
+          <div class="p-3 rounded-xl border border-[var(--border)] bg-[var(--background)] space-y-2">
+            <div class="flex items-center gap-3">
+              <svg viewBox="0 0 60 64" class="w-12 h-12 shrink-0">
+                <circle cx="30" cy="24" r="15" fill="#fde68a" stroke="#b45309" stroke-width="2"/>
+                <circle cx="30" cy="26" r="12" fill="#ffedd5"/>
+                <path d="M16 20 Q30 6 44 20 Q42 12 30 12 Q18 12 16 20Z" fill="#f59e0b"/>
+                <circle cx="25" cy="26" r="2" fill="#1e293b"/>
+                <circle cx="35" cy="26" r="2" fill="#1e293b"/>
+                <rect x="21" y="38" width="18" height="16" rx="5" fill="#3b82f6"/>
+                <rect x="26" y="40" width="8" height="10" fill="#fbbf24"/>
+              </svg>
+              <div>
+                <div class="font-bold">Hana (Arsitek)</div>
+                <div class="text-[var(--muted-foreground)]">Guide &amp; Builder</div>
+              </div>
+            </div>
+            <p class="text-[var(--muted-foreground)]">Memandu misi Day 1–N dan muncul saat konstruksi lantai baru berlangsung.</p>
+          </div>
+
+          <!-- Chibi 2 -->
+          <div class="p-3 rounded-xl border border-[var(--border)] bg-[var(--background)] space-y-2">
+            <div class="flex items-center gap-3">
+              <svg viewBox="0 0 60 64" class="w-12 h-12 shrink-0">
+                <circle cx="30" cy="25" r="13" fill="#ffedd5" stroke="#1e293b" stroke-width="1.5"/>
+                <path d="M16 24 Q20 10 30 11 Q40 10 44 24 Q38 17 30 18 Q22 17 16 24Z" fill="#7c3aed"/>
+                <circle cx="25" cy="27" r="2" fill="#1e293b"/>
+                <circle cx="35" cy="27" r="2" fill="#1e293b"/>
+                <rect x="22" y="38" width="16" height="16" rx="4" fill="#ec4899"/>
+                <rect x="24" y="42" width="12" height="10" rx="2" fill="#ffffff"/>
+              </svg>
+              <div>
+                <div class="font-bold">Mika (Penghuni Kos)</div>
+                <div class="text-[var(--muted-foreground)]">Tenant Apartemen</div>
+              </div>
+            </div>
+            <p class="text-[var(--muted-foreground)]">Menyewa kamar, sering turun pakai lift untuk beli kopi di Kafe Lantai 1.</p>
+          </div>
+
+          <!-- Chibi 3 -->
+          <div class="p-3 rounded-xl border border-[var(--border)] bg-[var(--background)] space-y-2">
+            <div class="flex items-center gap-3">
+              <svg viewBox="0 0 60 64" class="w-12 h-12 shrink-0">
+                <circle cx="30" cy="25" r="13" fill="#ffedd5" stroke="#1e293b" stroke-width="1.5"/>
+                <path d="M17 22 Q30 9 43 22 L41 16 Q30 11 19 16Z" fill="#0f172a"/>
+                <circle cx="25" cy="27" r="2" fill="#0f172a"/>
+                <circle cx="35" cy="27" r="2" fill="#0f172a"/>
+                <rect x="21" y="38" width="18" height="16" rx="4" fill="#334155"/>
+                <polygon points="30,39 28,48 32,48" fill="#ef4444"/>
+              </svg>
+              <div>
+                <div class="font-bold">Ren (Pekerja Kantor)</div>
+                <div class="text-[var(--muted-foreground)]">Komuter Jam Sibuk</div>
+              </div>
+            </div>
+            <p class="text-[var(--muted-foreground)]">Naik lift setiap pagi ke lantai kantor. Sensitif terhadap waktu tunggu lift!</p>
+          </div>
+
+          <!-- Chibi 4 -->
+          <div class="p-3 rounded-xl border border-[var(--border)] bg-[var(--background)] space-y-2">
+            <div class="flex items-center gap-3">
+              <svg viewBox="0 0 60 64" class="w-12 h-12 shrink-0">
+                <circle cx="30" cy="25" r="13" fill="#ffedd5" stroke="#1e293b" stroke-width="1.5"/>
+                <path d="M16 25 Q22 10 30 12 Q38 10 44 25Z" fill="#f43f5e"/>
+                <circle cx="25" cy="27" r="2" fill="#1e293b"/>
+                <circle cx="35" cy="27" r="2" fill="#1e293b"/>
+                <rect x="21" y="38" width="18" height="16" rx="4" fill="#10b981"/>
+                <circle cx="30" cy="46" r="4" fill="#fef08a"/>
+              </svg>
+              <div>
+                <div class="font-bold">Sora (Tamu / VIP)</div>
+                <div class="text-[var(--muted-foreground)]">Pengunjung Kafe/Mall</div>
+              </div>
+            </div>
+            <p class="text-[var(--muted-foreground)]">Datang dari jalan depan gedung, mengecek fasilitas, dan memberi bonus Rating Bintang.</p>
+          </div>
+        </div>
+
+        <!-- Room Progression Table -->
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs text-left border-collapse">
+            <thead>
+              <tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]">
+                <th class="py-2 pr-3">Tipe Ruangan</th>
+                <th class="py-2 pr-3">Penghuni / Aktivitas</th>
+                <th class="py-2 pr-3">Sumber Uang</th>
+                <th class="py-2">Upgrade Lv.1 → Lv.3</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[var(--border)]">
+              <tr>
+                <td class="py-2 pr-3 font-semibold">🏛️ Lobby &amp; Lift</td>
+                <td class="py-2 pr-3 text-[var(--muted-foreground)]">Pintu masuk semua chibi</td>
+                <td class="py-2 pr-3 text-[var(--muted-foreground)]">Menarik lebih banyak tamu</td>
+                <td class="py-2 text-[var(--muted-foreground)]">Kecepatan &amp; kapasitas lift</td>
+              </tr>
+              <tr>
+                <td class="py-2 pr-3 font-semibold">☕ Kafe / Bakery Anime</td>
+                <td class="py-2 pr-3 text-[var(--muted-foreground)]">Chibi jajan siang/sore</td>
+                <td class="py-2 pr-3 text-[var(--muted-foreground)]">Koin instan tiap kunjungan</td>
+                <td class="py-2 text-[var(--muted-foreground)]">Menu baru &amp; kapasitas meja</td>
+              </tr>
+              <tr>
+                <td class="py-2 pr-3 font-semibold">🛏️ Apartemen Studio</td>
+                <td class="py-2 pr-3 text-[var(--muted-foreground)]">Chibi tinggal menetap</td>
+                <td class="py-2 pr-3 text-[var(--muted-foreground)]">Sewa harian tetap tiap Day</td>
+                <td class="py-2 text-[var(--muted-foreground)]">Interior cozy &amp; tarif sewa</td>
+              </tr>
+              <tr>
+                <td class="py-2 pr-3 font-semibold">💻 Kantor Indie / Studio</td>
+                <td class="py-2 pr-3 text-[var(--muted-foreground)]">Pekerja datang pagi-sore</td>
+                <td class="py-2 pr-3 text-[var(--muted-foreground)]">Sewa besar + bonus target</td>
+                <td class="py-2 text-[var(--muted-foreground)]">Meja kerja &amp; nilai kontrak</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    // Tab switching
+    const tabs = document.querySelectorAll('[role="tab"]');
+    const panels = {
+      'sim': document.getElementById('panel-sim'),
+      'start-ui': document.getElementById('panel-start-ui'),
+      'loop': document.getElementById('panel-loop'),
+      'chibi': document.getElementById('panel-chibi'),
+    };
+    tabs.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const key = btn.dataset.tab;
+        tabs.forEach(t => t.setAttribute('aria-selected', t === btn ? 'true' : 'false'));
+        Object.entries(panels).forEach(([k, el]) => el.classList.toggle('hidden', k !== key));
+        if (key === 'sim') resizeCanvas();
+      });
+    });
+
+    // Orientation toggle in Tab 2
+    const wfGrid = document.getElementById('wireframe-grid');
+    const btnLand = document.getElementById('orient-land');
+    const btnPort = document.getElementById('orient-port');
+    function setOrient(isPort) {
+      if (isPort) {
+        wfGrid.classList.remove('md:grid-cols-2');
+        wfGrid.classList.add('max-w-xs', 'mx-auto');
+        btnPort.classList.add('bg-[var(--primary)]', 'text-[var(--primary-foreground)]', 'border-[var(--primary)]');
+        btnLand.classList.remove('bg-[var(--primary)]', 'text-[var(--primary-foreground)]', 'border-[var(--primary)]');
+      } else {
+        wfGrid.classList.add('md:grid-cols-2');
+        wfGrid.classList.remove('max-w-xs', 'mx-auto');
+        btnLand.classList.add('bg-[var(--primary)]', 'text-[var(--primary-foreground)]', 'border-[var(--primary)]');
+        btnPort.classList.remove('bg-[var(--primary)]', 'text-[var(--primary-foreground)]', 'border-[var(--primary)]');
+      }
+    }
+    btnLand.addEventListener('click', () => setOrient(false));
+    btnPort.addEventListener('click', () => setOrient(true));
+
+    // Interactive Side-View Tower & Elevator Simulation
+    const canvas = document.getElementById('tower-canvas');
+    const ctx = canvas.getContext('2d');
+    const hudDay = document.getElementById('hud-day');
+    const hudPhase = document.getElementById('hud-phase');
+    const hudMoney = document.getElementById('hud-money');
+    const hudPop = document.getElementById('hud-pop');
+    const btnAddFloor = document.getElementById('btn-add-floor');
+    const btnSpawnNpc = document.getElementById('btn-spawn-npc');
+    const btnSpeed = document.getElementById('btn-speed');
+
+    const floorDefs = [
+      { left: 'LOBBY UTAMA', right: 'KAFE ANIME ☕', leftBg: '#fef3c7', rightBg: '#fde68a', accent: '#d97706' },
+      { left: 'APARTEMEN 2A 🛏️', right: 'APARTEMEN 2B 🪴', leftBg: '#fce7f3', rightBg: '#e0e7ff', accent: '#db2777' },
+      { left: 'STUDIO INDIE 💻', right: 'MINIMARKET 🧃', leftBg: '#dbeafe', rightBg: '#dcfce7', accent: '#2563eb' },
+      { left: 'KANTOR DESAIN 🎨', right: 'LOUNGE ATAP ✨', leftBg: '#ede9fe', rightBg: '#ffedd5', accent: '#7c3aed' },
+      { left: 'PENTHOUSE A 🌸', right: 'PENTHOUSE B 🌟', leftBg: '#ffe4e6', rightBg: '#fef9c3', accent: '#e11d48' },
+    ];
+
+    let numFloors = 3;
+    let money = 48500;
+    let day = 1;
+    let minutesOfDay = 510; // 08:30
+    let speedMult = 1;
+
+    const elevator = {
+      yFloor: 0, // 0 = ground, numFloors - 1 = top
+      targetFloor: 1,
+      state: 'moving', // 'moving' | 'doors'
+      doorTimer: 0,
+      passengers: []
+    };
+
+    const hairColors = ['#f59e0b', '#7c3aed', '#0f172a', '#f43f5e', '#0284c7'];
+    const outfitColors = ['#3b82f6', '#ec4899', '#334155', '#10b981', '#f97316'];
+    const npcs = [];
+    const floaters = [];
+
+    function spawnNpc() {
+      const startFloor = Math.floor(Math.random() * numFloors);
+      let destFloor = Math.floor(Math.random() * numFloors);
+      if (destFloor === startFloor && numFloors > 1) destFloor = (startFloor + 1) % numFloors;
+      const side = Math.random() < 0.5 ? -1 : 1;
+      npcs.push({
+        floor: startFloor,
+        destFloor,
+        xNorm: 0.5 + side * (0.15 + Math.random() * 0.25), // 0..1 across building width
+        state: 'walking_to_room', // 'walking_to_room' | 'idling' | 'to_elevator' | 'waiting' | 'riding'
+        waitTimer: 40 + Math.random() * 80,
+        hair: hairColors[npcs.length % hairColors.length],
+        outfit: outfitColors[npcs.length % outfitColors.length],
+        dir: side
+      });
+      hudPop.textContent = npcs.length;
+    }
+
+    for (let i = 0; i < 6; i++) spawnNpc();
+
+    btnAddFloor.addEventListener('click', () => {
+      if (numFloors < 5) {
+        numFloors++;
+        money = Math.max(0, money - 12000);
+        spawnNpc();
+        spawnNpc();
+      } else {
+        floaters.push({ xNorm: 0.5, floor: numFloors - 1, text: 'MAX DEMO (5F)', life: 60, color: '#f59e0b' });
+      }
+    });
+    btnSpawnNpc.addEventListener('click', () => {
+      if (npcs.length < 16) spawnNpc();
+    });
+    btnSpeed.addEventListener('click', () => {
+      speedMult = speedMult === 1 ? 2 : 1;
+      btnSpeed.textContent = 'Kecepatan: ' + speedMult + 'x';
+    });
+
+    function resizeCanvas() {
+      const parentWidth = canvas.parentElement.clientWidth || 720;
+      canvas.width = Math.max(520, parentWidth);
+      canvas.height = 390;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    window.addEventListener('themechange', draw);
+    resizeCanvas();
+
+    function getThemeColors() {
+      const cs = getComputedStyle(document.documentElement);
+      const isLight = document.documentElement.classList.contains('light');
+      return {
+        fg: cs.getPropertyValue('--foreground').trim() || (isLight ? '#0f172a' : '#f8fafc'),
+        skyTop: isLight ? '#bae6fd' : '#0f172a',
+        skyBot: isLight ? '#e0f2fe' : '#1e293b',
+        ground: isLight ? '#4ade80' : '#166534',
+        wall: isLight ? '#475569' : '#94a3b8'
+      };
+    }
+
+    function drawChibi(x, y, npc, scale = 1) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.scale(scale, scale);
+      // shadow
+      ctx.fillStyle = 'rgba(0,0,0,0.18)';
+      ctx.beginPath();
+      ctx.ellipse(0, 0, 7, 2.5, 0, 0, Math.PI * 2);
+      ctx.fill();
+      // body
+      ctx.fillStyle = npc.outfit;
+      ctx.beginPath();
+      ctx.roundRect(-5, -13, 10, 11, 3);
+      ctx.fill();
+      // head (big anime chibi head)
+      ctx.fillStyle = '#ffedd5';
+      ctx.strokeStyle = '#1e293b';
+      ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      ctx.arc(0, -21, 8.5, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      // hair
+      ctx.fillStyle = npc.hair;
+      ctx.beginPath();
+      ctx.arc(0, -23, 8.8, Math.PI, 0);
+      ctx.fill();
+      // eyes
+      ctx.fillStyle = '#0f172a';
+      ctx.fillRect(-3.5, -21, 2, 2.5);
+      ctx.fillRect(1.5, -21, 2, 2.5);
+      // destination bubble when waiting
+      if (npc.state === 'waiting') {
+        ctx.fillStyle = '#ffffff';
+        ctx.strokeStyle = '#0284c7';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.roundRect(-9, -40, 18, 11, 3);
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = '#0f172a';
+        ctx.font = 'bold 8px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText((npc.destFloor + 1) + 'F', 0, -32);
+      }
+      ctx.restore();
+    }
+
+    function stepSimulation() {
+      // Advance game clock
+      minutesOfDay += 0.25 * speedMult;
+      if (minutesOfDay >= 1440) {
+        minutesOfDay = 360; // 06:00
+        day++;
+        const rent = numFloors * 4500;
+        money += rent;
+        floaters.push({ xNorm: 0.5, floor: 0, text: '+¥ ' + rent.toLocaleString() + ' SEWA', life: 80, color: '#10b981' });
+      }
+      const hh = String(Math.floor(minutesOfDay / 60)).padStart(2, '0');
+      const mm = String(Math.floor(minutesOfDay % 60)).padStart(2, '0');
+      hudDay.textContent = `DAY ${String(day).padStart(2, '0')} · ${hh}:${mm}`;
+      hudPhase.textContent = minutesOfDay < 660 ? 'Pagi (Jam Masuk)' : minutesOfDay < 960 ? 'Siang (Ramai Kafe)' : minutesOfDay < 1200 ? 'Sore (Pulang Kerja)' : 'Malam (Rekap)';
+      hudMoney.textContent = '¥ ' + money.toLocaleString();
+
+      // Update NPCs
+      for (const npc of npcs) {
+        if (npc.state === 'idling') {
+          npc.waitTimer -= speedMult;
+          if (npc.waitTimer <= 0) {
+            if (numFloors > 1) {
+              npc.destFloor = (npc.floor + 1 + Math.floor(Math.random() * (numFloors - 1))) % numFloors;
+              npc.state = 'to_elevator';
+            } else {
+              npc.waitTimer = 80;
+            }
+          }
+        } else if (npc.state === 'walking_to_room') {
+          const targetX = npc.dir < 0 ? 0.22 : 0.78;
+          const dx = targetX - npc.xNorm;
+          if (Math.abs(dx) < 0.01) {
+            npc.state = 'idling';
+            npc.waitTimer = 70 + Math.random() * 90;
+            const earn = 350;
+            money += earn;
+            floaters.push({ xNorm: npc.xNorm, floor: npc.floor, text: '+¥' + earn, life: 45, color: '#f59e0b' });
+          } else {
+            npc.xNorm += Math.sign(dx) * 0.003 * speedMult;
+          }
+        } else if (npc.state === 'to_elevator') {
+          const dx = 0.5 - npc.xNorm;
+          if (Math.abs(dx) < 0.012) {
+            npc.xNorm = 0.5 + (Math.random() - 0.5) * 0.04;
+            npc.state = 'waiting';
+          } else {
+            npc.xNorm += Math.sign(dx) * 0.0035 * speedMult;
+          }
+        }
+      }
+
+      // Update Elevator
+      if (elevator.state === 'doors') {
+        elevator.doorTimer -= speedMult;
+        if (elevator.doorTimer <= 0) {
+          // Pick next target
+          if (elevator.passengers.length > 0) {
+            elevator.targetFloor = elevator.passengers[0].destFloor;
+          } else {
+            const waiter = npcs.find(n => n.state === 'waiting');
+            if (waiter) {
+              elevator.targetFloor = waiter.floor;
+            } else {
+              elevator.targetFloor = 0;
+            }
+          }
+          elevator.state = 'moving';
+        }
+      } else {
+        const dy = elevator.targetFloor - elevator.yFloor;
+        const spd = 0.025 * speedMult;
+        if (Math.abs(dy) <= spd) {
+          elevator.yFloor = elevator.targetFloor;
+          const arrivedFloor = Math.round(elevator.yFloor);
+          // Unload passengers
+          for (let i = elevator.passengers.length - 1; i >= 0; i--) {
+            const p = elevator.passengers[i];
+            if (p.destFloor === arrivedFloor) {
+              p.floor = arrivedFloor;
+              p.state = 'walking_to_room';
+              p.dir = Math.random() < 0.5 ? -1 : 1;
+              p.xNorm = 0.5;
+              elevator.passengers.splice(i, 1);
+            }
+          }
+          // Load waiters
+          for (const n of npcs) {
+            if (n.state === 'waiting' && n.floor === arrivedFloor && elevator.passengers.length < 4) {
+              n.state = 'riding';
+              elevator.passengers.push(n);
+            }
+          }
+          elevator.state = 'doors';
+          elevator.doorTimer = 28;
+        } else {
+          elevator.yFloor += Math.sign(dy) * spd;
+        }
+      }
+
+      // Floaters
+      for (let i = floaters.length - 1; i >= 0; i--) {
+        floaters[i].life -= speedMult;
+        if (floaters[i].life <= 0) floaters.splice(i, 1);
+      }
+    }
+
+    function draw() {
+      const W = canvas.width;
+      const H = canvas.height;
+      const th = getThemeColors();
+
+      // Sky background
+      const skyGrad = ctx.createLinearGradient(0, 0, 0, H);
+      skyGrad.addColorStop(0, th.skyTop);
+      skyGrad.addColorStop(1, th.skyBot);
+      ctx.fillStyle = skyGrad;
+      ctx.fillRect(0, 0, W, H);
+
+      // Clouds
+      ctx.fillStyle = 'rgba(255,255,255,0.22)';
+      ctx.beginPath();
+      ctx.arc(W * 0.14, 58, 22, 0, Math.PI * 2);
+      ctx.arc(W * 0.18, 52, 26, 0, Math.PI * 2);
+      ctx.arc(W * 0.22, 60, 18, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Ground
+      const groundY = H - 34;
+      ctx.fillStyle = th.ground;
+      ctx.fillRect(0, groundY, W, 34);
+
+      const bWidth = Math.min(540, W - 64);
+      const bLeft = (W - bWidth) / 2;
+      const floorH = 62;
+      const shaftW = 48;
+      const shaftLeft = bLeft + (bWidth - shaftW) / 2;
+
+      // Draw each floor from bottom (0) to top
+      for (let f = 0; f < numFloors; f++) {
+        const yTop = groundY - (f + 1) * floorH;
+        const def = floorDefs[f % floorDefs.length];
+        const roomW = (bWidth - shaftW) / 2;
+
+        // Left room
+        ctx.fillStyle = def.leftBg;
+        ctx.fillRect(bLeft, yTop, roomW, floorH);
+        // Right room
+        ctx.fillStyle = def.rightBg;
+        ctx.fillRect(shaftLeft + shaftW, yTop, roomW, floorH);
+
+        // Room labels & tiny furniture accents
+        ctx.fillStyle = '#334155';
+        ctx.font = 'bold 10px sans-serif';
+        ctx.textAlign = 'left';
+        ctx.fillText(`${f + 1}F · ${def.left}`, bLeft + 8, yTop + 15);
+        ctx.fillText(`${f + 1}F · ${def.right}`, shaftLeft + shaftW + 8, yTop + 15);
+
+        // Windows / props
+        ctx.fillStyle = 'rgba(255,255,255,0.55)';
+        ctx.fillRect(bLeft + 12, yTop + 23, 32, 22);
+        ctx.fillRect(shaftLeft + shaftW + roomW - 44, yTop + 23, 32, 22);
+
+        // Floor slab & outline
+        ctx.strokeStyle = th.wall;
+        ctx.lineWidth = 2;
+        ctx.strokeRect(bLeft, yTop, bWidth, floorH);
+      }
+
+      // Roof line & next-floor blueprint preview
+      const roofY = groundY - numFloors * floorH;
+      if (numFloors < 5) {
+        ctx.save();
+        ctx.setLineDash([5, 4]);
+        ctx.strokeStyle = 'rgba(56,189,248,0.75)';
+        ctx.strokeRect(bLeft, roofY - 26, bWidth, 26);
+        ctx.fillStyle = 'rgba(56,189,248,0.12)';
+        ctx.fillRect(bLeft, roofY - 26, bWidth, 26);
+        ctx.fillStyle = th.fg;
+        ctx.font = 'bold 10px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('Slot Konstruksi Lantai Berikutnya (+ Bangun Lantai Baru)', W / 2, roofY - 9);
+        ctx.restore();
+      }
+
+      // Central Elevator Shaft
+      ctx.fillStyle = 'rgba(15, 23, 42, 0.25)';
+      ctx.fillRect(shaftLeft, roofY, shaftW, numFloors * floorH);
+      ctx.strokeStyle = '#38bdf8';
+      ctx.lineWidth = 2;
+      ctx.strokeRect(shaftLeft, roofY, shaftW, numFloors * floorH);
+
+      // Elevator Car
+      const carY = groundY - (elevator.yFloor + 1) * floorH + 6;
+      const carH = floorH - 10;
+      ctx.fillStyle = elevator.state === 'doors' ? '#fef08a' : '#bae6fd';
+      ctx.strokeStyle = '#0284c7';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.roundRect(shaftLeft + 4, carY, shaftW - 8, carH, 4);
+      ctx.fill();
+      ctx.stroke();
+
+      // Riding passengers inside elevator car
+      elevator.passengers.forEach((p, idx) => {
+        const px = shaftLeft + 14 + (idx % 2) * 18;
+        const py = carY + carH - 4;
+        drawChibi(px, py, p, 0.72);
+      });
+
+      // Walking / Waiting NPCs on floors
+      for (const npc of npcs) {
+        if (npc.state === 'riding') continue;
+        const py = groundY - npc.floor * floorH - 4;
+        const px = bLeft + npc.xNorm * bWidth;
+        drawChibi(px, py, npc, 0.9);
+      }
+
+      // Floating coin / rent popups
+      for (const fl of floaters) {
+        const px = bLeft + fl.xNorm * bWidth;
+        const py = groundY - fl.floor * floorH - 36 - (60 - fl.life) * 0.35;
+        ctx.fillStyle = fl.color;
+        ctx.font = 'bold 11px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(fl.text, px, py);
+      }
+    }
+
+    function loop() {
+      stepSimulation();
+      draw();
+      requestAnimationFrame(loop);
+    }
+    requestAnimationFrame(loop);
+  </script>
+</body>
+</html>
