@@ -10,7 +10,7 @@ export class ChatterFeed {
   constructor() {
     this.element = document.createElement('div');
     this.element.className =
-      'pointer-events-none fixed left-2 right-2 sm:left-4 sm:right-auto top-40 sm:top-28 md:top-24 z-25 flex justify-start hidden';
+      'pointer-events-none fixed left-2 right-2 sm:left-4 sm:right-auto top-44 sm:top-24 md:top-16 z-25 flex justify-start hidden';
     this.element.setAttribute('data-testid', 'chatter-feed');
 
     this.unsubscribeLang = onLangChange(() => {

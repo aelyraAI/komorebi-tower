@@ -4,199 +4,17 @@
   "graph": {},
   "nodes": [
     {
-      "id": "src_core_types_dailysummary",
-      "label": "DailySummary",
-      "_callable": true,
-      "_callable_class": true,
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "main.ts",
-      "file_type": "code",
-      "norm_label": "dailysummary",
-      "source_file": "src/core/types.ts",
-      "source_location": "L181"
-    },
-    {
-      "id": "src_core_types_enginesnapshot",
-      "label": "EngineSnapshot",
-      "_callable": true,
-      "_callable_class": true,
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "main.ts",
-      "file_type": "code",
-      "norm_label": "enginesnapshot",
-      "source_file": "src/core/types.ts",
-      "source_location": "L281"
-    },
-    {
-      "id": "src_core_types_facadeskinid",
-      "label": "FacadeSkinId",
-      "_callable": true,
-      "_callable_class": true,
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "main.ts",
-      "file_type": "code",
-      "norm_label": "facadeskinid",
-      "source_file": "src/core/types.ts",
-      "source_location": "L24"
-    },
-    {
-      "id": "src_core_types_languagecode",
-      "label": "LanguageCode",
-      "_callable": true,
-      "_callable_class": true,
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "main.ts",
-      "file_type": "code",
-      "norm_label": "languagecode",
-      "source_file": "src/core/types.ts",
-      "source_location": "L1"
-    },
-    {
-      "id": "src_ui_almanacmodal_almanacmodal",
-      "label": "AlmanacModal",
-      "_callable": true,
-      "_callable_class": true,
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "main.ts",
-      "file_type": "code",
-      "norm_label": "almanacmodal",
-      "source_file": "src/ui/AlmanacModal.ts",
-      "source_location": "L11"
-    },
-    {
-      "id": "src_ui_almanacmodal_almanacmodalcallbacks",
-      "label": "AlmanacModalCallbacks",
-      "_callable": true,
-      "_callable_class": true,
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "main.ts",
-      "file_type": "code",
-      "norm_label": "almanacmodalcallbacks",
-      "source_file": "src/ui/AlmanacModal.ts",
-      "source_location": "L7"
-    },
-    {
-      "id": "src_ui_dailysummarymodal_dailysummarymodal",
-      "label": "DailySummaryModal",
-      "_callable": true,
-      "_callable_class": true,
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "main.ts",
-      "file_type": "code",
-      "norm_label": "dailysummarymodal",
-      "source_file": "src/ui/DailySummaryModal.ts",
-      "source_location": "L11"
-    },
-    {
-      "id": "src_ui_dailysummarymodal_dailysummarymodalcallbacks",
-      "label": "DailySummaryModalCallbacks",
-      "_callable": true,
-      "_callable_class": true,
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "main.ts",
-      "file_type": "code",
-      "norm_label": "dailysummarymodalcallbacks",
-      "source_file": "src/ui/DailySummaryModal.ts",
-      "source_location": "L5"
-    },
-    {
-      "id": "src_ui_hudbar_hudbar",
-      "label": "HudBar",
-      "_callable": true,
-      "_callable_class": true,
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "main.ts",
-      "file_type": "code",
-      "norm_label": "hudbar",
-      "source_file": "src/ui/HudBar.ts",
-      "source_location": "L28"
-    },
-    {
-      "id": "src_ui_hudbar_hudbarcallbacks",
-      "label": "HudBarCallbacks",
-      "_callable": true,
-      "_callable_class": true,
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "main.ts",
-      "file_type": "code",
-      "norm_label": "hudbarcallbacks",
-      "source_file": "src/ui/HudBar.ts",
-      "source_location": "L4"
-    },
-    {
-      "id": "src_ui_i18n_translationkey",
-      "label": "TranslationKey",
-      "_callable": true,
-      "_callable_class": true,
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "main.ts",
-      "file_type": "code",
-      "norm_label": "translationkey",
-      "source_file": "src/ui/i18n.ts",
-      "source_location": "L366"
-    },
-    {
-      "id": "src_ui_modalstack_modalentry",
-      "label": "ModalEntry",
-      "_callable": true,
-      "_callable_class": true,
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "main.ts",
-      "file_type": "code",
-      "norm_label": "modalentry",
-      "source_file": "src/ui/ModalStack.ts",
-      "source_location": "L1"
-    },
-    {
       "id": "src_ui_modalstack_modalstack",
       "label": "ModalStack",
       "_callable": true,
       "_callable_class": true,
       "_origin": "ast",
       "community": 0,
-      "community_name": "main.ts",
+      "community_name": "ModalStack",
       "file_type": "code",
       "norm_label": "modalstack",
       "source_file": "src/ui/ModalStack.ts",
       "source_location": "L11"
-    },
-    {
-      "id": "src_ui_postcardmodal_postcardmodal",
-      "label": "PostcardModal",
-      "_callable": true,
-      "_callable_class": true,
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "main.ts",
-      "file_type": "code",
-      "norm_label": "postcardmodal",
-      "source_file": "src/ui/PostcardModal.ts",
-      "source_location": "L8"
-    },
-    {
-      "id": "src_ui_postcardmodal_postcardmodalcallbacks",
-      "label": "PostcardModalCallbacks",
-      "_callable": true,
-      "_callable_class": true,
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "main.ts",
-      "file_type": "code",
-      "norm_label": "postcardmodalcallbacks",
-      "source_file": "src/ui/PostcardModal.ts",
-      "source_location": "L4"
     },
     {
       "id": "src_ui_prestigemodal_prestigemodal",
@@ -205,7 +23,7 @@
       "_callable_class": true,
       "_origin": "ast",
       "community": 0,
-      "community_name": "main.ts",
+      "community_name": "ModalStack",
       "file_type": "code",
       "norm_label": "prestigemodal",
       "source_file": "src/ui/PrestigeModal.ts",
@@ -218,7 +36,7 @@
       "_callable_class": true,
       "_origin": "ast",
       "community": 0,
-      "community_name": "main.ts",
+      "community_name": "ModalStack",
       "file_type": "code",
       "norm_label": "prestigemodalcallbacks",
       "source_file": "src/ui/PrestigeModal.ts",
@@ -231,76 +49,11 @@
       "_callable_class": true,
       "_origin": "ast",
       "community": 0,
-      "community_name": "main.ts",
+      "community_name": "ModalStack",
       "file_type": "code",
       "norm_label": "settingssavemodal",
       "source_file": "src/ui/SettingsSaveModal.ts",
       "source_location": "L14"
-    },
-    {
-      "id": "src_ui_settingssavemodal_settingssavemodalcallbacks",
-      "label": "SettingsSaveModalCallbacks",
-      "_callable": true,
-      "_callable_class": true,
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "main.ts",
-      "file_type": "code",
-      "norm_label": "settingssavemodalcallbacks",
-      "source_file": "src/ui/SettingsSaveModal.ts",
-      "source_location": "L5"
-    },
-    {
-      "id": "src_ui_tenantmodal_tenantmodal",
-      "label": "TenantModal",
-      "_callable": true,
-      "_callable_class": true,
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "main.ts",
-      "file_type": "code",
-      "norm_label": "tenantmodal",
-      "source_file": "src/ui/TenantModal.ts",
-      "source_location": "L15"
-    },
-    {
-      "id": "src_ui_tenantmodal_tenantmodalcallbacks",
-      "label": "TenantModalCallbacks",
-      "_callable": true,
-      "_callable_class": true,
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "main.ts",
-      "file_type": "code",
-      "norm_label": "tenantmodalcallbacks",
-      "source_file": "src/ui/TenantModal.ts",
-      "source_location": "L7"
-    },
-    {
-      "id": "src_ui_titlescreen_titlescreencallbacks",
-      "label": "TitleScreenCallbacks",
-      "_callable": true,
-      "_callable_class": true,
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "main.ts",
-      "file_type": "code",
-      "norm_label": "titlescreencallbacks",
-      "source_file": "src/ui/TitleScreen.ts",
-      "source_location": "L5"
-    },
-    {
-      "id": "src_ui_tutorialoverlay_tutorialoverlaycallbacks",
-      "label": "TutorialOverlayCallbacks",
-      "_callable": true,
-      "_callable_class": true,
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "main.ts",
-      "file_type": "code",
-      "norm_label": "tutorialoverlaycallbacks",
-      "source_file": "src/ui/TutorialOverlay.ts",
-      "source_location": "L5"
     },
     {
       "id": "src_core_chibiagentsystem_chibiagentsystem",
@@ -381,19 +134,6 @@
       "source_location": "L147"
     },
     {
-      "id": "src_core_types_chibiprofile",
-      "label": "ChibiProfile",
-      "_callable": true,
-      "_callable_class": true,
-      "_origin": "ast",
-      "community": 1,
-      "community_name": "TowerGrid",
-      "file_type": "code",
-      "norm_label": "chibiprofile",
-      "source_file": "src/core/types.ts",
-      "source_location": "L51"
-    },
-    {
       "id": "src_core_types_elevatorshaft",
       "label": "ElevatorShaft",
       "_callable": true,
@@ -405,19 +145,6 @@
       "norm_label": "elevatorshaft",
       "source_file": "src/core/types.ts",
       "source_location": "L118"
-    },
-    {
-      "id": "src_core_types_escalatorlink",
-      "label": "EscalatorLink",
-      "_callable": true,
-      "_callable_class": true,
-      "_origin": "ast",
-      "community": 1,
-      "community_name": "TowerGrid",
-      "file_type": "code",
-      "norm_label": "escalatorlink",
-      "source_file": "src/core/types.ts",
-      "source_location": "L132"
     },
     {
       "id": "src_core_types_floordata",
@@ -446,19 +173,6 @@
       "source_location": "L22"
     },
     {
-      "id": "src_core_types_queuestatus",
-      "label": "QueueStatus",
-      "_callable": true,
-      "_callable_class": true,
-      "_origin": "ast",
-      "community": 1,
-      "community_name": "TowerGrid",
-      "file_type": "code",
-      "norm_label": "queuestatus",
-      "source_file": "src/core/types.ts",
-      "source_location": "L26"
-    },
-    {
       "id": "src_core_types_roominstance",
       "label": "RoomInstance",
       "_callable": true,
@@ -470,19 +184,6 @@
       "norm_label": "roominstance",
       "source_file": "src/core/types.ts",
       "source_location": "L95"
-    },
-    {
-      "id": "src_core_types_synergystats",
-      "label": "SynergyStats",
-      "_callable": true,
-      "_callable_class": true,
-      "_origin": "ast",
-      "community": 1,
-      "community_name": "TowerGrid",
-      "file_type": "code",
-      "norm_label": "synergystats",
-      "source_file": "src/core/types.ts",
-      "source_location": "L245"
     },
     {
       "id": "src_core_types_weathertype",
@@ -498,17 +199,17 @@
       "source_location": "L20"
     },
     {
-      "id": "src_ui_chatterfeed_chatterfeed",
-      "label": "ChatterFeed",
+      "id": "src_core_types_roomcategory",
+      "label": "RoomCategory",
       "_callable": true,
       "_callable_class": true,
       "_origin": "ast",
-      "community": 1,
-      "community_name": "TowerGrid",
+      "community": 11,
+      "community_name": "BuildDock.ts",
       "file_type": "code",
-      "norm_label": "chatterfeed",
-      "source_file": "src/ui/ChatterFeed.ts",
-      "source_location": "L4"
+      "norm_label": "roomcategory",
+      "source_file": "src/core/types.ts",
+      "source_location": "L62"
     },
     {
       "id": "src_ui_builddock_builddock",
@@ -517,11 +218,37 @@
       "_callable_class": true,
       "_origin": "ast",
       "community": 11,
-      "community_name": "BuildDock",
+      "community_name": "BuildDock.ts",
       "file_type": "code",
       "norm_label": "builddock",
       "source_file": "src/ui/BuildDock.ts",
       "source_location": "L61"
+    },
+    {
+      "id": "src_ui_builddock_builddockcallbacks",
+      "label": "BuildDockCallbacks",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast",
+      "community": 11,
+      "community_name": "BuildDock.ts",
+      "file_type": "code",
+      "norm_label": "builddockcallbacks",
+      "source_file": "src/ui/BuildDock.ts",
+      "source_location": "L12"
+    },
+    {
+      "id": "src_ui_builddock_categoryfilter",
+      "label": "CategoryFilter",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast",
+      "community": 11,
+      "community_name": "BuildDock.ts",
+      "file_type": "code",
+      "norm_label": "categoryfilter",
+      "source_file": "src/ui/BuildDock.ts",
+      "source_location": "L59"
     },
     {
       "id": "android_app_src_androidtest_java_com_getcapacitor_myapp_exampleinstrumentedtest_exampleinstrumentedtest",
@@ -628,6 +355,19 @@
       "source_location": "L208"
     },
     {
+      "id": "src_core_types_chibiprofile",
+      "label": "ChibiProfile",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast",
+      "community": 2,
+      "community_name": "types.ts",
+      "file_type": "code",
+      "norm_label": "chibiprofile",
+      "source_file": "src/core/types.ts",
+      "source_location": "L51"
+    },
+    {
       "id": "src_core_types_chibistate",
       "label": "ChibiState",
       "_callable": true,
@@ -652,6 +392,19 @@
       "norm_label": "elevatorqueueentry",
       "source_file": "src/core/types.ts",
       "source_location": "L112"
+    },
+    {
+      "id": "src_core_types_escalatorlink",
+      "label": "EscalatorLink",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast",
+      "community": 2,
+      "community_name": "types.ts",
+      "file_type": "code",
+      "norm_label": "escalatorlink",
+      "source_file": "src/core/types.ts",
+      "source_location": "L132"
     },
     {
       "id": "src_core_types_facadeskindef",
@@ -693,19 +446,6 @@
       "source_location": "L252"
     },
     {
-      "id": "src_core_types_localizedtext",
-      "label": "LocalizedText",
-      "_callable": true,
-      "_callable_class": true,
-      "_origin": "ast",
-      "community": 2,
-      "community_name": "types.ts",
-      "file_type": "code",
-      "norm_label": "localizedtext",
-      "source_file": "src/core/types.ts",
-      "source_location": "L32"
-    },
-    {
       "id": "src_core_types_milestonestate",
       "label": "MilestoneState",
       "_callable": true,
@@ -719,17 +459,17 @@
       "source_location": "L221"
     },
     {
-      "id": "src_core_types_roomcategory",
-      "label": "RoomCategory",
+      "id": "src_core_types_queuestatus",
+      "label": "QueueStatus",
       "_callable": true,
       "_callable_class": true,
       "_origin": "ast",
       "community": 2,
       "community_name": "types.ts",
       "file_type": "code",
-      "norm_label": "roomcategory",
+      "norm_label": "queuestatus",
       "source_file": "src/core/types.ts",
-      "source_location": "L62"
+      "source_location": "L26"
     },
     {
       "id": "src_core_types_roomdef",
@@ -784,6 +524,19 @@
       "source_location": "L229"
     },
     {
+      "id": "src_core_types_synergystats",
+      "label": "SynergyStats",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast",
+      "community": 2,
+      "community_name": "types.ts",
+      "file_type": "code",
+      "norm_label": "synergystats",
+      "source_file": "src/core/types.ts",
+      "source_location": "L245"
+    },
+    {
       "id": "src_core_types_tenanttemplate",
       "label": "TenantTemplate",
       "_callable": true,
@@ -795,32 +548,6 @@
       "norm_label": "tenanttemplate",
       "source_file": "src/core/types.ts",
       "source_location": "L37"
-    },
-    {
-      "id": "src_ui_builddock_builddockcallbacks",
-      "label": "BuildDockCallbacks",
-      "_callable": true,
-      "_callable_class": true,
-      "_origin": "ast",
-      "community": 2,
-      "community_name": "types.ts",
-      "file_type": "code",
-      "norm_label": "builddockcallbacks",
-      "source_file": "src/ui/BuildDock.ts",
-      "source_location": "L12"
-    },
-    {
-      "id": "src_ui_builddock_categoryfilter",
-      "label": "CategoryFilter",
-      "_callable": true,
-      "_callable_class": true,
-      "_origin": "ast",
-      "community": 2,
-      "community_name": "types.ts",
-      "file_type": "code",
-      "norm_label": "categoryfilter",
-      "source_file": "src/ui/BuildDock.ts",
-      "source_location": "L59"
     },
     {
       "id": "android_app_src_main_java_com_aelyra_komorebitower_mainactivity_mainactivity",
@@ -901,6 +628,19 @@
       "source_location": "L349"
     },
     {
+      "id": "src_platform_savestorage_storagebackend",
+      "label": "StorageBackend",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast",
+      "community": 3,
+      "community_name": "bootstrap",
+      "file_type": "code",
+      "norm_label": "storagebackend",
+      "source_file": "src/platform/SaveStorage.ts",
+      "source_location": "L20"
+    },
+    {
       "id": "src_ui_titlescreen_titlescreen",
       "label": "TitleScreen",
       "_callable": true,
@@ -911,7 +651,7 @@
       "file_type": "code",
       "norm_label": "titlescreen",
       "source_file": "src/ui/TitleScreen.ts",
-      "source_location": "L12"
+      "source_location": "L16"
     },
     {
       "id": "src_ui_tutorialoverlay_tutorialoverlay",
@@ -927,13 +667,286 @@
       "source_location": "L10"
     },
     {
+      "id": "src_core_types_languagecode",
+      "label": "LanguageCode",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast",
+      "community": 30,
+      "community_name": "i18n.ts",
+      "file_type": "code",
+      "norm_label": "languagecode",
+      "source_file": "src/core/types.ts",
+      "source_location": "L1"
+    },
+    {
+      "id": "src_core_types_localizedtext",
+      "label": "LocalizedText",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast",
+      "community": 30,
+      "community_name": "i18n.ts",
+      "file_type": "code",
+      "norm_label": "localizedtext",
+      "source_file": "src/core/types.ts",
+      "source_location": "L32"
+    },
+    {
+      "id": "src_ui_hudbar_hudbarcallbacks",
+      "label": "HudBarCallbacks",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast",
+      "community": 30,
+      "community_name": "i18n.ts",
+      "file_type": "code",
+      "norm_label": "hudbarcallbacks",
+      "source_file": "src/ui/HudBar.ts",
+      "source_location": "L4"
+    },
+    {
+      "id": "src_ui_i18n_translationkey",
+      "label": "TranslationKey",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast",
+      "community": 30,
+      "community_name": "i18n.ts",
+      "file_type": "code",
+      "norm_label": "translationkey",
+      "source_file": "src/ui/i18n.ts",
+      "source_location": "L366"
+    },
+    {
+      "id": "src_ui_settingssavemodal_settingssavemodalcallbacks",
+      "label": "SettingsSaveModalCallbacks",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast",
+      "community": 30,
+      "community_name": "i18n.ts",
+      "file_type": "code",
+      "norm_label": "settingssavemodalcallbacks",
+      "source_file": "src/ui/SettingsSaveModal.ts",
+      "source_location": "L5"
+    },
+    {
+      "id": "src_ui_titlescreen_titlescreencallbacks",
+      "label": "TitleScreenCallbacks",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast",
+      "community": 30,
+      "community_name": "i18n.ts",
+      "file_type": "code",
+      "norm_label": "titlescreencallbacks",
+      "source_file": "src/ui/TitleScreen.ts",
+      "source_location": "L4"
+    },
+    {
+      "id": "src_core_types_facadeskinid",
+      "label": "FacadeSkinId",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast",
+      "community": 31,
+      "community_name": "t",
+      "file_type": "code",
+      "norm_label": "facadeskinid",
+      "source_file": "src/core/types.ts",
+      "source_location": "L24"
+    },
+    {
+      "id": "src_ui_almanacmodal_almanacmodal",
+      "label": "AlmanacModal",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast",
+      "community": 31,
+      "community_name": "t",
+      "file_type": "code",
+      "norm_label": "almanacmodal",
+      "source_file": "src/ui/AlmanacModal.ts",
+      "source_location": "L11"
+    },
+    {
+      "id": "src_ui_almanacmodal_almanacmodalcallbacks",
+      "label": "AlmanacModalCallbacks",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast",
+      "community": 31,
+      "community_name": "t",
+      "file_type": "code",
+      "norm_label": "almanacmodalcallbacks",
+      "source_file": "src/ui/AlmanacModal.ts",
+      "source_location": "L7"
+    },
+    {
+      "id": "src_ui_tenantmodal_tenantmodalcallbacks",
+      "label": "TenantModalCallbacks",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast",
+      "community": 31,
+      "community_name": "t",
+      "file_type": "code",
+      "norm_label": "tenantmodalcallbacks",
+      "source_file": "src/ui/TenantModal.ts",
+      "source_location": "L7"
+    },
+    {
+      "id": "src_ui_tutorialoverlay_tutorialoverlaycallbacks",
+      "label": "TutorialOverlayCallbacks",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast",
+      "community": 31,
+      "community_name": "t",
+      "file_type": "code",
+      "norm_label": "tutorialoverlaycallbacks",
+      "source_file": "src/ui/TutorialOverlay.ts",
+      "source_location": "L5"
+    },
+    {
+      "id": "src_ui_hudbar_hudbar",
+      "label": "HudBar",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast",
+      "community": 32,
+      "community_name": "HudBar",
+      "file_type": "code",
+      "norm_label": "hudbar",
+      "source_file": "src/ui/HudBar.ts",
+      "source_location": "L28"
+    },
+    {
+      "id": "src_core_types_dailysummary",
+      "label": "DailySummary",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast",
+      "community": 33,
+      "community_name": "DailySummary",
+      "file_type": "code",
+      "norm_label": "dailysummary",
+      "source_file": "src/core/types.ts",
+      "source_location": "L181"
+    },
+    {
+      "id": "src_ui_dailysummarymodal_dailysummarymodal",
+      "label": "DailySummaryModal",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast",
+      "community": 33,
+      "community_name": "DailySummary",
+      "file_type": "code",
+      "norm_label": "dailysummarymodal",
+      "source_file": "src/ui/DailySummaryModal.ts",
+      "source_location": "L11"
+    },
+    {
+      "id": "src_ui_dailysummarymodal_dailysummarymodalcallbacks",
+      "label": "DailySummaryModalCallbacks",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast",
+      "community": 33,
+      "community_name": "DailySummary",
+      "file_type": "code",
+      "norm_label": "dailysummarymodalcallbacks",
+      "source_file": "src/ui/DailySummaryModal.ts",
+      "source_location": "L5"
+    },
+    {
+      "id": "src_ui_modalstack_modalentry",
+      "label": "ModalEntry",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast",
+      "community": 34,
+      "community_name": "main.ts",
+      "file_type": "code",
+      "norm_label": "modalentry",
+      "source_file": "src/ui/ModalStack.ts",
+      "source_location": "L1"
+    },
+    {
+      "id": "src_ui_postcardmodal_postcardmodal",
+      "label": "PostcardModal",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast",
+      "community": 34,
+      "community_name": "main.ts",
+      "file_type": "code",
+      "norm_label": "postcardmodal",
+      "source_file": "src/ui/PostcardModal.ts",
+      "source_location": "L8"
+    },
+    {
+      "id": "src_ui_postcardmodal_postcardmodalcallbacks",
+      "label": "PostcardModalCallbacks",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast",
+      "community": 34,
+      "community_name": "main.ts",
+      "file_type": "code",
+      "norm_label": "postcardmodalcallbacks",
+      "source_file": "src/ui/PostcardModal.ts",
+      "source_location": "L4"
+    },
+    {
+      "id": "src_ui_chatterfeed_chatterfeed",
+      "label": "ChatterFeed",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast",
+      "community": 35,
+      "community_name": "ChatterFeed",
+      "file_type": "code",
+      "norm_label": "chatterfeed",
+      "source_file": "src/ui/ChatterFeed.ts",
+      "source_location": "L4"
+    },
+    {
+      "id": "src_ui_tenantmodal_tenantmodal",
+      "label": "TenantModal",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast",
+      "community": 36,
+      "community_name": ".render",
+      "file_type": "code",
+      "norm_label": "tenantmodal",
+      "source_file": "src/ui/TenantModal.ts",
+      "source_location": "L15"
+    },
+    {
+      "id": "src_core_types_enginesnapshot",
+      "label": "EngineSnapshot",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast",
+      "community": 4,
+      "community_name": "EngineSnapshot",
+      "file_type": "code",
+      "norm_label": "enginesnapshot",
+      "source_file": "src/core/types.ts",
+      "source_location": "L281"
+    },
+    {
       "id": "src_render_chibirenderer_chibirenderer",
       "label": "ChibiRenderer",
       "_callable": true,
       "_callable_class": true,
       "_origin": "ast",
       "community": 4,
-      "community_name": "TowerRenderer.ts",
+      "community_name": "EngineSnapshot",
       "file_type": "code",
       "norm_label": "chibirenderer",
       "source_file": "src/render/ChibiRenderer.ts",
@@ -946,7 +959,7 @@
       "_callable_class": true,
       "_origin": "ast",
       "community": 4,
-      "community_name": "TowerRenderer.ts",
+      "community_name": "EngineSnapshot",
       "file_type": "code",
       "norm_label": "chibivisual",
       "source_file": "src/render/ChibiRenderer.ts",
@@ -959,7 +972,7 @@
       "_callable_class": true,
       "_origin": "ast",
       "community": 4,
-      "community_name": "TowerRenderer.ts",
+      "community_name": "EngineSnapshot",
       "file_type": "code",
       "norm_label": "elevatorrenderer",
       "source_file": "src/render/ElevatorRenderer.ts",
@@ -972,7 +985,7 @@
       "_callable_class": true,
       "_origin": "ast",
       "community": 4,
-      "community_name": "TowerRenderer.ts",
+      "community_name": "EngineSnapshot",
       "file_type": "code",
       "norm_label": "floatingtextslot",
       "source_file": "src/render/FxPool.ts",
@@ -985,7 +998,7 @@
       "_callable_class": true,
       "_origin": "ast",
       "community": 4,
-      "community_name": "TowerRenderer.ts",
+      "community_name": "EngineSnapshot",
       "file_type": "code",
       "norm_label": "particleslot",
       "source_file": "src/render/FxPool.ts",
@@ -998,7 +1011,7 @@
       "_callable_class": true,
       "_origin": "ast",
       "community": 4,
-      "community_name": "TowerRenderer.ts",
+      "community_name": "EngineSnapshot",
       "file_type": "code",
       "norm_label": "stagemanager",
       "source_file": "src/render/StageManager.ts",
@@ -1011,7 +1024,7 @@
       "_callable_class": true,
       "_origin": "ast",
       "community": 4,
-      "community_name": "TowerRenderer.ts",
+      "community_name": "EngineSnapshot",
       "file_type": "code",
       "norm_label": "towerrenderer",
       "source_file": "src/render/TowerRenderer.ts",
@@ -1024,7 +1037,7 @@
       "_callable_class": true,
       "_origin": "ast",
       "community": 4,
-      "community_name": "TowerRenderer.ts",
+      "community_name": "EngineSnapshot",
       "file_type": "code",
       "norm_label": "towerrenderercallbacks",
       "source_file": "src/render/TowerRenderer.ts",
@@ -1161,19 +1174,6 @@
       "source_location": "L26"
     },
     {
-      "id": "src_platform_savestorage_storagebackend",
-      "label": "StorageBackend",
-      "_callable": true,
-      "_callable_class": true,
-      "_origin": "ast",
-      "community": 7,
-      "community_name": "SaveStorage.ts",
-      "file_type": "code",
-      "norm_label": "storagebackend",
-      "source_file": "src/platform/SaveStorage.ts",
-      "source_location": "L20"
-    },
-    {
       "id": "src_render_skybackdrop_clouditem",
       "label": "CloudItem",
       "_callable": true,
@@ -1257,359 +1257,11 @@
       "_callable": true,
       "_origin": "ast",
       "community": 0,
-      "community_name": "main.ts",
+      "community_name": "ModalStack",
       "file_type": "code",
       "norm_label": ".constructor()",
       "source_file": "src/ui/AlmanacModal.ts",
       "source_location": "L18"
-    },
-    {
-      "id": "src_ui_almanacmodal_almanacmodal_destroy",
-      "label": ".destroy()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "main.ts",
-      "file_type": "code",
-      "norm_label": ".destroy()",
-      "source_file": "src/ui/AlmanacModal.ts",
-      "source_location": "L164"
-    },
-    {
-      "id": "src_ui_almanacmodal_almanacmodal_open",
-      "label": ".open()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "main.ts",
-      "file_type": "code",
-      "norm_label": ".open()",
-      "source_file": "src/ui/AlmanacModal.ts",
-      "source_location": "L32"
-    },
-    {
-      "id": "src_ui_almanacmodal_almanacmodal_render",
-      "label": ".render()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "main.ts",
-      "file_type": "code",
-      "norm_label": ".render()",
-      "source_file": "src/ui/AlmanacModal.ts",
-      "source_location": "L42"
-    },
-    {
-      "id": "src_ui_chibisvg_renderchibiportraitsvg",
-      "label": "renderChibiPortraitSvg()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "main.ts",
-      "file_type": "code",
-      "norm_label": "renderchibiportraitsvg()",
-      "source_file": "src/ui/chibiSvg.ts",
-      "source_location": "L4"
-    },
-    {
-      "id": "src_ui_dailysummarymodal_dailysummarymodal_close",
-      "label": ".close()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "main.ts",
-      "file_type": "code",
-      "norm_label": ".close()",
-      "source_file": "src/ui/DailySummaryModal.ts",
-      "source_location": "L42"
-    },
-    {
-      "id": "src_ui_dailysummarymodal_dailysummarymodal_constructor",
-      "label": ".constructor()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "main.ts",
-      "file_type": "code",
-      "norm_label": ".constructor()",
-      "source_file": "src/ui/DailySummaryModal.ts",
-      "source_location": "L17"
-    },
-    {
-      "id": "src_ui_dailysummarymodal_dailysummarymodal_destroy",
-      "label": ".destroy()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "main.ts",
-      "file_type": "code",
-      "norm_label": ".destroy()",
-      "source_file": "src/ui/DailySummaryModal.ts",
-      "source_location": "L132"
-    },
-    {
-      "id": "src_ui_dailysummarymodal_dailysummarymodal_open",
-      "label": ".open()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "main.ts",
-      "file_type": "code",
-      "norm_label": ".open()",
-      "source_file": "src/ui/DailySummaryModal.ts",
-      "source_location": "L27"
-    },
-    {
-      "id": "src_ui_dailysummarymodal_dailysummarymodal_render",
-      "label": ".render()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "main.ts",
-      "file_type": "code",
-      "norm_label": ".render()",
-      "source_file": "src/ui/DailySummaryModal.ts",
-      "source_location": "L46"
-    },
-    {
-      "id": "src_ui_dailysummarymodal_dailysummarymodal_update",
-      "label": ".update()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "main.ts",
-      "file_type": "code",
-      "norm_label": ".update()",
-      "source_file": "src/ui/DailySummaryModal.ts",
-      "source_location": "L36"
-    },
-    {
-      "id": "src_ui_hudbar_hudbar_applylabels",
-      "label": ".applyLabels()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "main.ts",
-      "file_type": "code",
-      "norm_label": ".applylabels()",
-      "source_file": "src/ui/HudBar.ts",
-      "source_location": "L304"
-    },
-    {
-      "id": "src_ui_hudbar_hudbar_bindevents",
-      "label": ".bindEvents()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "main.ts",
-      "file_type": "code",
-      "norm_label": ".bindevents()",
-      "source_file": "src/ui/HudBar.ts",
-      "source_location": "L284"
-    },
-    {
-      "id": "src_ui_hudbar_hudbar_builddom",
-      "label": ".buildDom()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "main.ts",
-      "file_type": "code",
-      "norm_label": ".builddom()",
-      "source_file": "src/ui/HudBar.ts",
-      "source_location": "L173"
-    },
-    {
-      "id": "src_ui_hudbar_hudbar_clearchatterunread",
-      "label": ".clearChatterUnread()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "main.ts",
-      "file_type": "code",
-      "norm_label": ".clearchatterunread()",
-      "source_file": "src/ui/HudBar.ts",
-      "source_location": "L86"
-    },
-    {
-      "id": "src_ui_hudbar_hudbar_constructor",
-      "label": ".constructor()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "main.ts",
-      "file_type": "code",
-      "norm_label": ".constructor()",
-      "source_file": "src/ui/HudBar.ts",
-      "source_location": "L59"
-    },
-    {
-      "id": "src_ui_hudbar_hudbar_destroy",
-      "label": ".destroy()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "main.ts",
-      "file_type": "code",
-      "norm_label": ".destroy()",
-      "source_file": "src/ui/HudBar.ts",
-      "source_location": "L146"
-    },
-    {
-      "id": "src_ui_hudbar_hudbar_hide",
-      "label": ".hide()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "main.ts",
-      "file_type": "code",
-      "norm_label": ".hide()",
-      "source_file": "src/ui/HudBar.ts",
-      "source_location": "L82"
-    },
-    {
-      "id": "src_ui_hudbar_hudbar_renderminievent",
-      "label": ".renderMiniEvent()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "main.ts",
-      "file_type": "code",
-      "norm_label": ".renderminievent()",
-      "source_file": "src/ui/HudBar.ts",
-      "source_location": "L151"
-    },
-    {
-      "id": "src_ui_hudbar_hudbar_setactivespeedbtn",
-      "label": ".setActiveSpeedBtn()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "main.ts",
-      "file_type": "code",
-      "norm_label": ".setactivespeedbtn()",
-      "source_file": "src/ui/HudBar.ts",
-      "source_location": "L162"
-    },
-    {
-      "id": "src_ui_hudbar_hudbar_show",
-      "label": ".show()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "main.ts",
-      "file_type": "code",
-      "norm_label": ".show()",
-      "source_file": "src/ui/HudBar.ts",
-      "source_location": "L78"
-    },
-    {
-      "id": "src_ui_hudbar_hudbar_update",
-      "label": ".update()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "main.ts",
-      "file_type": "code",
-      "norm_label": ".update()",
-      "source_file": "src/ui/HudBar.ts",
-      "source_location": "L91"
-    },
-    {
-      "id": "src_ui_i18n_formatclock",
-      "label": "formatClock()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "main.ts",
-      "file_type": "code",
-      "norm_label": "formatclock()",
-      "source_file": "src/ui/i18n.ts",
-      "source_location": "L414"
-    },
-    {
-      "id": "src_ui_i18n_formatfloorlabel",
-      "label": "formatFloorLabel()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "main.ts",
-      "file_type": "code",
-      "norm_label": "formatfloorlabel()",
-      "source_file": "src/ui/i18n.ts",
-      "source_location": "L421"
-    },
-    {
-      "id": "src_ui_i18n_formatyen",
-      "label": "formatYen()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "main.ts",
-      "file_type": "code",
-      "norm_label": "formatyen()",
-      "source_file": "src/ui/i18n.ts",
-      "source_location": "L408"
-    },
-    {
-      "id": "src_ui_i18n_getlang",
-      "label": "getLang()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "main.ts",
-      "file_type": "code",
-      "norm_label": "getlang()",
-      "source_file": "src/ui/i18n.ts",
-      "source_location": "L371"
-    },
-    {
-      "id": "src_ui_i18n_localize",
-      "label": "localize()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "main.ts",
-      "file_type": "code",
-      "norm_label": "localize()",
-      "source_file": "src/ui/i18n.ts",
-      "source_location": "L404"
-    },
-    {
-      "id": "src_ui_i18n_onlangchange",
-      "label": "onLangChange()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "main.ts",
-      "file_type": "code",
-      "norm_label": "onlangchange()",
-      "source_file": "src/ui/i18n.ts",
-      "source_location": "L386"
-    },
-    {
-      "id": "src_ui_i18n_setlang",
-      "label": "setLang()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "main.ts",
-      "file_type": "code",
-      "norm_label": "setlang()",
-      "source_file": "src/ui/i18n.ts",
-      "source_location": "L375"
-    },
-    {
-      "id": "src_ui_i18n_t",
-      "label": "t()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "main.ts",
-      "file_type": "code",
-      "norm_label": "t()",
-      "source_file": "src/ui/i18n.ts",
-      "source_location": "L393"
     },
     {
       "id": "src_ui_modalstack_modalstack_bindescape",
@@ -1617,7 +1269,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 0,
-      "community_name": "main.ts",
+      "community_name": "ModalStack",
       "file_type": "code",
       "norm_label": ".bindescape()",
       "source_file": "src/ui/ModalStack.ts",
@@ -1629,7 +1281,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 0,
-      "community_name": "main.ts",
+      "community_name": "ModalStack",
       "file_type": "code",
       "norm_label": ".closeall()",
       "source_file": "src/ui/ModalStack.ts",
@@ -1641,7 +1293,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 0,
-      "community_name": "main.ts",
+      "community_name": "ModalStack",
       "file_type": "code",
       "norm_label": ".constructor()",
       "source_file": "src/ui/ModalStack.ts",
@@ -1653,7 +1305,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 0,
-      "community_name": "main.ts",
+      "community_name": "ModalStack",
       "file_type": "code",
       "norm_label": ".getactiveid()",
       "source_file": "src/ui/ModalStack.ts",
@@ -1665,7 +1317,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 0,
-      "community_name": "main.ts",
+      "community_name": "ModalStack",
       "file_type": "code",
       "norm_label": ".hasopenmodal()",
       "source_file": "src/ui/ModalStack.ts",
@@ -1677,7 +1329,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 0,
-      "community_name": "main.ts",
+      "community_name": "ModalStack",
       "file_type": "code",
       "norm_label": ".openexclusive()",
       "source_file": "src/ui/ModalStack.ts",
@@ -1689,7 +1341,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 0,
-      "community_name": "main.ts",
+      "community_name": "ModalStack",
       "file_type": "code",
       "norm_label": ".pop()",
       "source_file": "src/ui/ModalStack.ts",
@@ -1701,47 +1353,11 @@
       "_callable": true,
       "_origin": "ast",
       "community": 0,
-      "community_name": "main.ts",
+      "community_name": "ModalStack",
       "file_type": "code",
       "norm_label": ".constructor()",
       "source_file": "src/ui/PostcardModal.ts",
       "source_location": "L15"
-    },
-    {
-      "id": "src_ui_postcardmodal_postcardmodal_destroy",
-      "label": ".destroy()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "main.ts",
-      "file_type": "code",
-      "norm_label": ".destroy()",
-      "source_file": "src/ui/PostcardModal.ts",
-      "source_location": "L91"
-    },
-    {
-      "id": "src_ui_postcardmodal_postcardmodal_open",
-      "label": ".open()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "main.ts",
-      "file_type": "code",
-      "norm_label": ".open()",
-      "source_file": "src/ui/PostcardModal.ts",
-      "source_location": "L29"
-    },
-    {
-      "id": "src_ui_postcardmodal_postcardmodal_render",
-      "label": ".render()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "main.ts",
-      "file_type": "code",
-      "norm_label": ".render()",
-      "source_file": "src/ui/PostcardModal.ts",
-      "source_location": "L43"
     },
     {
       "id": "src_ui_prestigemodal_prestigemodal_constructor",
@@ -1749,7 +1365,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 0,
-      "community_name": "main.ts",
+      "community_name": "ModalStack",
       "file_type": "code",
       "norm_label": ".constructor()",
       "source_file": "src/ui/PrestigeModal.ts",
@@ -1761,7 +1377,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 0,
-      "community_name": "main.ts",
+      "community_name": "ModalStack",
       "file_type": "code",
       "norm_label": ".destroy()",
       "source_file": "src/ui/PrestigeModal.ts",
@@ -1773,7 +1389,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 0,
-      "community_name": "main.ts",
+      "community_name": "ModalStack",
       "file_type": "code",
       "norm_label": ".open()",
       "source_file": "src/ui/PrestigeModal.ts",
@@ -1785,7 +1401,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 0,
-      "community_name": "main.ts",
+      "community_name": "ModalStack",
       "file_type": "code",
       "norm_label": ".render()",
       "source_file": "src/ui/PrestigeModal.ts",
@@ -1797,7 +1413,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 0,
-      "community_name": "main.ts",
+      "community_name": "ModalStack",
       "file_type": "code",
       "norm_label": ".constructor()",
       "source_file": "src/ui/SettingsSaveModal.ts",
@@ -1809,7 +1425,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 0,
-      "community_name": "main.ts",
+      "community_name": "ModalStack",
       "file_type": "code",
       "norm_label": ".destroy()",
       "source_file": "src/ui/SettingsSaveModal.ts",
@@ -1821,7 +1437,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 0,
-      "community_name": "main.ts",
+      "community_name": "ModalStack",
       "file_type": "code",
       "norm_label": ".open()",
       "source_file": "src/ui/SettingsSaveModal.ts",
@@ -1833,7 +1449,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 0,
-      "community_name": "main.ts",
+      "community_name": "ModalStack",
       "file_type": "code",
       "norm_label": ".render()",
       "source_file": "src/ui/SettingsSaveModal.ts",
@@ -1845,71 +1461,11 @@
       "_callable": true,
       "_origin": "ast",
       "community": 0,
-      "community_name": "main.ts",
+      "community_name": "ModalStack",
       "file_type": "code",
       "norm_label": ".constructor()",
       "source_file": "src/ui/TenantModal.ts",
       "source_location": "L21"
-    },
-    {
-      "id": "src_ui_tenantmodal_tenantmodal_destroy",
-      "label": ".destroy()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "main.ts",
-      "file_type": "code",
-      "norm_label": ".destroy()",
-      "source_file": "src/ui/TenantModal.ts",
-      "source_location": "L217"
-    },
-    {
-      "id": "src_ui_tenantmodal_tenantmodal_hideinternal",
-      "label": ".hideInternal()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "main.ts",
-      "file_type": "code",
-      "norm_label": ".hideinternal()",
-      "source_file": "src/ui/TenantModal.ts",
-      "source_location": "L49"
-    },
-    {
-      "id": "src_ui_tenantmodal_tenantmodal_open",
-      "label": ".open()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "main.ts",
-      "file_type": "code",
-      "norm_label": ".open()",
-      "source_file": "src/ui/TenantModal.ts",
-      "source_location": "L35"
-    },
-    {
-      "id": "src_ui_tenantmodal_tenantmodal_render",
-      "label": ".render()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "main.ts",
-      "file_type": "code",
-      "norm_label": ".render()",
-      "source_file": "src/ui/TenantModal.ts",
-      "source_location": "L54"
-    },
-    {
-      "id": "src_ui_tenantmodal_tenantmodal_update",
-      "label": ".update()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "main.ts",
-      "file_type": "code",
-      "norm_label": ".update()",
-      "source_file": "src/ui/TenantModal.ts",
-      "source_location": "L43"
     },
     {
       "id": "src_core_chibiagentsystem_chibiagentsystem_assignnextroutine",
@@ -2186,18 +1742,6 @@
       "norm_label": ".constructor()",
       "source_file": "src/core/ElevatorSystem.ts",
       "source_location": "L20"
-    },
-    {
-      "id": "src_core_elevatorsystem_elevatorsystem_getqueuestatusforfloor",
-      "label": ".getQueueStatusForFloor()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 1,
-      "community_name": "TowerGrid",
-      "file_type": "code",
-      "norm_label": ".getqueuestatusforfloor()",
-      "source_file": "src/core/ElevatorSystem.ts",
-      "source_location": "L142"
     },
     {
       "id": "src_core_elevatorsystem_elevatorsystem_getshafts",
@@ -2584,96 +2128,12 @@
       "source_location": "L226"
     },
     {
-      "id": "src_ui_chatterfeed_chatterfeed_close",
-      "label": ".close()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 1,
-      "community_name": "TowerGrid",
-      "file_type": "code",
-      "norm_label": ".close()",
-      "source_file": "src/ui/ChatterFeed.ts",
-      "source_location": "L38"
-    },
-    {
-      "id": "src_ui_chatterfeed_chatterfeed_constructor",
-      "label": ".constructor()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 1,
-      "community_name": "TowerGrid",
-      "file_type": "code",
-      "norm_label": ".constructor()",
-      "source_file": "src/ui/ChatterFeed.ts",
-      "source_location": "L10"
-    },
-    {
-      "id": "src_ui_chatterfeed_chatterfeed_destroy",
-      "label": ".destroy()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 1,
-      "community_name": "TowerGrid",
-      "file_type": "code",
-      "norm_label": ".destroy()",
-      "source_file": "src/ui/ChatterFeed.ts",
-      "source_location": "L49"
-    },
-    {
-      "id": "src_ui_chatterfeed_chatterfeed_open",
-      "label": ".open()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 1,
-      "community_name": "TowerGrid",
-      "file_type": "code",
-      "norm_label": ".open()",
-      "source_file": "src/ui/ChatterFeed.ts",
-      "source_location": "L34"
-    },
-    {
-      "id": "src_ui_chatterfeed_chatterfeed_render",
-      "label": ".render()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 1,
-      "community_name": "TowerGrid",
-      "file_type": "code",
-      "norm_label": ".render()",
-      "source_file": "src/ui/ChatterFeed.ts",
-      "source_location": "L54"
-    },
-    {
-      "id": "src_ui_chatterfeed_chatterfeed_toggle",
-      "label": ".toggle()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 1,
-      "community_name": "TowerGrid",
-      "file_type": "code",
-      "norm_label": ".toggle()",
-      "source_file": "src/ui/ChatterFeed.ts",
-      "source_location": "L23"
-    },
-    {
-      "id": "src_ui_chatterfeed_chatterfeed_update",
-      "label": ".update()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 1,
-      "community_name": "TowerGrid",
-      "file_type": "code",
-      "norm_label": ".update()",
-      "source_file": "src/ui/ChatterFeed.ts",
-      "source_location": "L42"
-    },
-    {
       "id": "src_core_catalog_getstarunlockrank",
       "label": "getStarUnlockRank()",
       "_callable": true,
       "_origin": "ast",
       "community": 11,
-      "community_name": "BuildDock",
+      "community_name": "BuildDock.ts",
       "file_type": "code",
       "norm_label": "getstarunlockrank()",
       "source_file": "src/core/catalog.ts",
@@ -2685,7 +2145,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 11,
-      "community_name": "BuildDock",
+      "community_name": "BuildDock.ts",
       "file_type": "code",
       "norm_label": ".expandplot()",
       "source_file": "src/core/TowerGrid.ts",
@@ -2697,7 +2157,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 11,
-      "community_name": "BuildDock",
+      "community_name": "BuildDock.ts",
       "file_type": "code",
       "norm_label": ".constructor()",
       "source_file": "src/ui/BuildDock.ts",
@@ -2709,7 +2169,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 11,
-      "community_name": "BuildDock",
+      "community_name": "BuildDock.ts",
       "file_type": "code",
       "norm_label": ".destroy()",
       "source_file": "src/ui/BuildDock.ts",
@@ -2721,7 +2181,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 11,
-      "community_name": "BuildDock",
+      "community_name": "BuildDock.ts",
       "file_type": "code",
       "norm_label": ".getactivetool()",
       "source_file": "src/ui/BuildDock.ts",
@@ -2733,7 +2193,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 11,
-      "community_name": "BuildDock",
+      "community_name": "BuildDock.ts",
       "file_type": "code",
       "norm_label": ".hide()",
       "source_file": "src/ui/BuildDock.ts",
@@ -2745,7 +2205,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 11,
-      "community_name": "BuildDock",
+      "community_name": "BuildDock.ts",
       "file_type": "code",
       "norm_label": ".renderall()",
       "source_file": "src/ui/BuildDock.ts",
@@ -2757,7 +2217,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 11,
-      "community_name": "BuildDock",
+      "community_name": "BuildDock.ts",
       "file_type": "code",
       "norm_label": ".rendercategorystrip()",
       "source_file": "src/ui/BuildDock.ts",
@@ -2769,7 +2229,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 11,
-      "community_name": "BuildDock",
+      "community_name": "BuildDock.ts",
       "file_type": "code",
       "norm_label": ".rendercontextbanner()",
       "source_file": "src/ui/BuildDock.ts",
@@ -2781,7 +2241,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 11,
-      "community_name": "BuildDock",
+      "community_name": "BuildDock.ts",
       "file_type": "code",
       "norm_label": ".renderfloorstrip()",
       "source_file": "src/ui/BuildDock.ts",
@@ -2793,7 +2253,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 11,
-      "community_name": "BuildDock",
+      "community_name": "BuildDock.ts",
       "file_type": "code",
       "norm_label": ".renderroomstrip()",
       "source_file": "src/ui/BuildDock.ts",
@@ -2805,7 +2265,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 11,
-      "community_name": "BuildDock",
+      "community_name": "BuildDock.ts",
       "file_type": "code",
       "norm_label": ".setactivetool()",
       "source_file": "src/ui/BuildDock.ts",
@@ -2817,7 +2277,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 11,
-      "community_name": "BuildDock",
+      "community_name": "BuildDock.ts",
       "file_type": "code",
       "norm_label": ".setselectedroom()",
       "source_file": "src/ui/BuildDock.ts",
@@ -2829,7 +2289,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 11,
-      "community_name": "BuildDock",
+      "community_name": "BuildDock.ts",
       "file_type": "code",
       "norm_label": ".show()",
       "source_file": "src/ui/BuildDock.ts",
@@ -2841,11 +2301,35 @@
       "_callable": true,
       "_origin": "ast",
       "community": 11,
-      "community_name": "BuildDock",
+      "community_name": "BuildDock.ts",
       "file_type": "code",
       "norm_label": ".update()",
       "source_file": "src/ui/BuildDock.ts",
       "source_location": "L138"
+    },
+    {
+      "id": "src_ui_i18n_formatfloorlabel",
+      "label": "formatFloorLabel()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 11,
+      "community_name": "BuildDock.ts",
+      "file_type": "code",
+      "norm_label": "formatfloorlabel()",
+      "source_file": "src/ui/i18n.ts",
+      "source_location": "L421"
+    },
+    {
+      "id": "src_ui_i18n_formatyen",
+      "label": "formatYen()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 11,
+      "community_name": "BuildDock.ts",
+      "file_type": "code",
+      "norm_label": "formatyen()",
+      "source_file": "src/ui/i18n.ts",
+      "source_location": "L408"
     },
     {
       "id": "android_app_src_androidtest_java_com_getcapacitor_myapp_exampleinstrumentedtest_exampleinstrumentedtest_useappcontext",
@@ -3066,6 +2550,18 @@
       "norm_label": "getchibiprofilebyid()",
       "source_file": "src/core/ChibiAgentSystem.ts",
       "source_location": "L85"
+    },
+    {
+      "id": "src_core_elevatorsystem_elevatorsystem_getqueuestatusforfloor",
+      "label": ".getQueueStatusForFloor()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 2,
+      "community_name": "types.ts",
+      "file_type": "code",
+      "norm_label": ".getqueuestatusforfloor()",
+      "source_file": "src/core/ElevatorSystem.ts",
+      "source_location": "L142"
     },
     {
       "id": "src_core_gameengine_gameengine_applyrewardedbonusonsummary",
@@ -3404,6 +2900,18 @@
       "source_location": "L50"
     },
     {
+      "id": "src_platform_savestorage_savestorage_clearlocal",
+      "label": ".clearLocal()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 3,
+      "community_name": "bootstrap",
+      "file_type": "code",
+      "norm_label": ".clearlocal()",
+      "source_file": "src/platform/SaveStorage.ts",
+      "source_location": "L402"
+    },
+    {
       "id": "src_platform_savestorage_savestorage_constructor",
       "label": ".constructor()",
       "_callable": true,
@@ -3488,6 +2996,30 @@
       "source_location": "L21"
     },
     {
+      "id": "src_platform_savestorage_storagebackend_removeitem",
+      "label": ".removeItem()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 3,
+      "community_name": "bootstrap",
+      "file_type": "code",
+      "norm_label": ".removeitem()",
+      "source_file": "src/platform/SaveStorage.ts",
+      "source_location": "L23"
+    },
+    {
+      "id": "src_platform_savestorage_storagebackend_setitem",
+      "label": ".setItem()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 3,
+      "community_name": "bootstrap",
+      "file_type": "code",
+      "norm_label": ".setitem()",
+      "source_file": "src/platform/SaveStorage.ts",
+      "source_location": "L22"
+    },
+    {
       "id": "src_ui_titlescreen_titlescreen_constructor",
       "label": ".constructor()",
       "_callable": true,
@@ -3497,7 +3029,7 @@
       "file_type": "code",
       "norm_label": ".constructor()",
       "source_file": "src/ui/TitleScreen.ts",
-      "source_location": "L19"
+      "source_location": "L23"
     },
     {
       "id": "src_ui_titlescreen_titlescreen_destroy",
@@ -3509,7 +3041,7 @@
       "file_type": "code",
       "norm_label": ".destroy()",
       "source_file": "src/ui/TitleScreen.ts",
-      "source_location": "L58"
+      "source_location": "L62"
     },
     {
       "id": "src_ui_titlescreen_titlescreen_hide",
@@ -3521,7 +3053,7 @@
       "file_type": "code",
       "norm_label": ".hide()",
       "source_file": "src/ui/TitleScreen.ts",
-      "source_location": "L54"
+      "source_location": "L58"
     },
     {
       "id": "src_ui_titlescreen_titlescreen_render",
@@ -3533,7 +3065,19 @@
       "file_type": "code",
       "norm_label": ".render()",
       "source_file": "src/ui/TitleScreen.ts",
-      "source_location": "L63"
+      "source_location": "L231"
+    },
+    {
+      "id": "src_ui_titlescreen_titlescreen_renderscenerysvg",
+      "label": ".renderScenerySvg()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 3,
+      "community_name": "bootstrap",
+      "file_type": "code",
+      "norm_label": ".renderscenerysvg()",
+      "source_file": "src/ui/TitleScreen.ts",
+      "source_location": "L67"
     },
     {
       "id": "src_ui_titlescreen_titlescreen_setmuted",
@@ -3545,7 +3089,7 @@
       "file_type": "code",
       "norm_label": ".setmuted()",
       "source_file": "src/ui/TitleScreen.ts",
-      "source_location": "L40"
+      "source_location": "L44"
     },
     {
       "id": "src_ui_titlescreen_titlescreen_setsavesummary",
@@ -3557,7 +3101,7 @@
       "file_type": "code",
       "norm_label": ".setsavesummary()",
       "source_file": "src/ui/TitleScreen.ts",
-      "source_location": "L35"
+      "source_location": "L39"
     },
     {
       "id": "src_ui_titlescreen_titlescreen_show",
@@ -3569,7 +3113,7 @@
       "file_type": "code",
       "norm_label": ".show()",
       "source_file": "src/ui/TitleScreen.ts",
-      "source_location": "L45"
+      "source_location": "L49"
     },
     {
       "id": "src_ui_tutorialoverlay_tutorialoverlay_constructor",
@@ -3656,12 +3200,516 @@
       "source_location": "L47"
     },
     {
+      "id": "src_ui_i18n_formatclock",
+      "label": "formatClock()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 30,
+      "community_name": "i18n.ts",
+      "file_type": "code",
+      "norm_label": "formatclock()",
+      "source_file": "src/ui/i18n.ts",
+      "source_location": "L414"
+    },
+    {
+      "id": "src_ui_i18n_getlang",
+      "label": "getLang()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 30,
+      "community_name": "i18n.ts",
+      "file_type": "code",
+      "norm_label": "getlang()",
+      "source_file": "src/ui/i18n.ts",
+      "source_location": "L371"
+    },
+    {
+      "id": "src_ui_i18n_localize",
+      "label": "localize()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 30,
+      "community_name": "i18n.ts",
+      "file_type": "code",
+      "norm_label": "localize()",
+      "source_file": "src/ui/i18n.ts",
+      "source_location": "L404"
+    },
+    {
+      "id": "src_ui_i18n_onlangchange",
+      "label": "onLangChange()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 30,
+      "community_name": "i18n.ts",
+      "file_type": "code",
+      "norm_label": "onlangchange()",
+      "source_file": "src/ui/i18n.ts",
+      "source_location": "L386"
+    },
+    {
+      "id": "src_ui_i18n_setlang",
+      "label": "setLang()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 30,
+      "community_name": "i18n.ts",
+      "file_type": "code",
+      "norm_label": "setlang()",
+      "source_file": "src/ui/i18n.ts",
+      "source_location": "L375"
+    },
+    {
+      "id": "src_ui_almanacmodal_almanacmodal_destroy",
+      "label": ".destroy()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 31,
+      "community_name": "t",
+      "file_type": "code",
+      "norm_label": ".destroy()",
+      "source_file": "src/ui/AlmanacModal.ts",
+      "source_location": "L164"
+    },
+    {
+      "id": "src_ui_almanacmodal_almanacmodal_open",
+      "label": ".open()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 31,
+      "community_name": "t",
+      "file_type": "code",
+      "norm_label": ".open()",
+      "source_file": "src/ui/AlmanacModal.ts",
+      "source_location": "L32"
+    },
+    {
+      "id": "src_ui_almanacmodal_almanacmodal_render",
+      "label": ".render()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 31,
+      "community_name": "t",
+      "file_type": "code",
+      "norm_label": ".render()",
+      "source_file": "src/ui/AlmanacModal.ts",
+      "source_location": "L42"
+    },
+    {
+      "id": "src_ui_chibisvg_renderchibiportraitsvg",
+      "label": "renderChibiPortraitSvg()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 31,
+      "community_name": "t",
+      "file_type": "code",
+      "norm_label": "renderchibiportraitsvg()",
+      "source_file": "src/ui/chibiSvg.ts",
+      "source_location": "L4"
+    },
+    {
+      "id": "src_ui_i18n_t",
+      "label": "t()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 31,
+      "community_name": "t",
+      "file_type": "code",
+      "norm_label": "t()",
+      "source_file": "src/ui/i18n.ts",
+      "source_location": "L393"
+    },
+    {
+      "id": "src_ui_hudbar_hudbar_applylabels",
+      "label": ".applyLabels()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 32,
+      "community_name": "HudBar",
+      "file_type": "code",
+      "norm_label": ".applylabels()",
+      "source_file": "src/ui/HudBar.ts",
+      "source_location": "L296"
+    },
+    {
+      "id": "src_ui_hudbar_hudbar_bindevents",
+      "label": ".bindEvents()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 32,
+      "community_name": "HudBar",
+      "file_type": "code",
+      "norm_label": ".bindevents()",
+      "source_file": "src/ui/HudBar.ts",
+      "source_location": "L276"
+    },
+    {
+      "id": "src_ui_hudbar_hudbar_builddom",
+      "label": ".buildDom()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 32,
+      "community_name": "HudBar",
+      "file_type": "code",
+      "norm_label": ".builddom()",
+      "source_file": "src/ui/HudBar.ts",
+      "source_location": "L173"
+    },
+    {
+      "id": "src_ui_hudbar_hudbar_clearchatterunread",
+      "label": ".clearChatterUnread()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 32,
+      "community_name": "HudBar",
+      "file_type": "code",
+      "norm_label": ".clearchatterunread()",
+      "source_file": "src/ui/HudBar.ts",
+      "source_location": "L86"
+    },
+    {
+      "id": "src_ui_hudbar_hudbar_constructor",
+      "label": ".constructor()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 32,
+      "community_name": "HudBar",
+      "file_type": "code",
+      "norm_label": ".constructor()",
+      "source_file": "src/ui/HudBar.ts",
+      "source_location": "L59"
+    },
+    {
+      "id": "src_ui_hudbar_hudbar_destroy",
+      "label": ".destroy()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 32,
+      "community_name": "HudBar",
+      "file_type": "code",
+      "norm_label": ".destroy()",
+      "source_file": "src/ui/HudBar.ts",
+      "source_location": "L146"
+    },
+    {
+      "id": "src_ui_hudbar_hudbar_hide",
+      "label": ".hide()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 32,
+      "community_name": "HudBar",
+      "file_type": "code",
+      "norm_label": ".hide()",
+      "source_file": "src/ui/HudBar.ts",
+      "source_location": "L82"
+    },
+    {
+      "id": "src_ui_hudbar_hudbar_renderminievent",
+      "label": ".renderMiniEvent()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 32,
+      "community_name": "HudBar",
+      "file_type": "code",
+      "norm_label": ".renderminievent()",
+      "source_file": "src/ui/HudBar.ts",
+      "source_location": "L151"
+    },
+    {
+      "id": "src_ui_hudbar_hudbar_setactivespeedbtn",
+      "label": ".setActiveSpeedBtn()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 32,
+      "community_name": "HudBar",
+      "file_type": "code",
+      "norm_label": ".setactivespeedbtn()",
+      "source_file": "src/ui/HudBar.ts",
+      "source_location": "L162"
+    },
+    {
+      "id": "src_ui_hudbar_hudbar_show",
+      "label": ".show()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 32,
+      "community_name": "HudBar",
+      "file_type": "code",
+      "norm_label": ".show()",
+      "source_file": "src/ui/HudBar.ts",
+      "source_location": "L78"
+    },
+    {
+      "id": "src_ui_hudbar_hudbar_update",
+      "label": ".update()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 32,
+      "community_name": "HudBar",
+      "file_type": "code",
+      "norm_label": ".update()",
+      "source_file": "src/ui/HudBar.ts",
+      "source_location": "L91"
+    },
+    {
+      "id": "src_ui_dailysummarymodal_dailysummarymodal_close",
+      "label": ".close()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 33,
+      "community_name": "DailySummary",
+      "file_type": "code",
+      "norm_label": ".close()",
+      "source_file": "src/ui/DailySummaryModal.ts",
+      "source_location": "L42"
+    },
+    {
+      "id": "src_ui_dailysummarymodal_dailysummarymodal_constructor",
+      "label": ".constructor()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 33,
+      "community_name": "DailySummary",
+      "file_type": "code",
+      "norm_label": ".constructor()",
+      "source_file": "src/ui/DailySummaryModal.ts",
+      "source_location": "L17"
+    },
+    {
+      "id": "src_ui_dailysummarymodal_dailysummarymodal_destroy",
+      "label": ".destroy()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 33,
+      "community_name": "DailySummary",
+      "file_type": "code",
+      "norm_label": ".destroy()",
+      "source_file": "src/ui/DailySummaryModal.ts",
+      "source_location": "L132"
+    },
+    {
+      "id": "src_ui_dailysummarymodal_dailysummarymodal_open",
+      "label": ".open()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 33,
+      "community_name": "DailySummary",
+      "file_type": "code",
+      "norm_label": ".open()",
+      "source_file": "src/ui/DailySummaryModal.ts",
+      "source_location": "L27"
+    },
+    {
+      "id": "src_ui_dailysummarymodal_dailysummarymodal_render",
+      "label": ".render()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 33,
+      "community_name": "DailySummary",
+      "file_type": "code",
+      "norm_label": ".render()",
+      "source_file": "src/ui/DailySummaryModal.ts",
+      "source_location": "L46"
+    },
+    {
+      "id": "src_ui_dailysummarymodal_dailysummarymodal_update",
+      "label": ".update()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 33,
+      "community_name": "DailySummary",
+      "file_type": "code",
+      "norm_label": ".update()",
+      "source_file": "src/ui/DailySummaryModal.ts",
+      "source_location": "L36"
+    },
+    {
+      "id": "src_ui_postcardmodal_postcardmodal_destroy",
+      "label": ".destroy()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 34,
+      "community_name": "main.ts",
+      "file_type": "code",
+      "norm_label": ".destroy()",
+      "source_file": "src/ui/PostcardModal.ts",
+      "source_location": "L91"
+    },
+    {
+      "id": "src_ui_postcardmodal_postcardmodal_open",
+      "label": ".open()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 34,
+      "community_name": "main.ts",
+      "file_type": "code",
+      "norm_label": ".open()",
+      "source_file": "src/ui/PostcardModal.ts",
+      "source_location": "L29"
+    },
+    {
+      "id": "src_ui_postcardmodal_postcardmodal_render",
+      "label": ".render()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 34,
+      "community_name": "main.ts",
+      "file_type": "code",
+      "norm_label": ".render()",
+      "source_file": "src/ui/PostcardModal.ts",
+      "source_location": "L43"
+    },
+    {
+      "id": "src_ui_chatterfeed_chatterfeed_close",
+      "label": ".close()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 35,
+      "community_name": "ChatterFeed",
+      "file_type": "code",
+      "norm_label": ".close()",
+      "source_file": "src/ui/ChatterFeed.ts",
+      "source_location": "L38"
+    },
+    {
+      "id": "src_ui_chatterfeed_chatterfeed_constructor",
+      "label": ".constructor()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 35,
+      "community_name": "ChatterFeed",
+      "file_type": "code",
+      "norm_label": ".constructor()",
+      "source_file": "src/ui/ChatterFeed.ts",
+      "source_location": "L10"
+    },
+    {
+      "id": "src_ui_chatterfeed_chatterfeed_destroy",
+      "label": ".destroy()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 35,
+      "community_name": "ChatterFeed",
+      "file_type": "code",
+      "norm_label": ".destroy()",
+      "source_file": "src/ui/ChatterFeed.ts",
+      "source_location": "L49"
+    },
+    {
+      "id": "src_ui_chatterfeed_chatterfeed_open",
+      "label": ".open()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 35,
+      "community_name": "ChatterFeed",
+      "file_type": "code",
+      "norm_label": ".open()",
+      "source_file": "src/ui/ChatterFeed.ts",
+      "source_location": "L34"
+    },
+    {
+      "id": "src_ui_chatterfeed_chatterfeed_render",
+      "label": ".render()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 35,
+      "community_name": "ChatterFeed",
+      "file_type": "code",
+      "norm_label": ".render()",
+      "source_file": "src/ui/ChatterFeed.ts",
+      "source_location": "L54"
+    },
+    {
+      "id": "src_ui_chatterfeed_chatterfeed_toggle",
+      "label": ".toggle()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 35,
+      "community_name": "ChatterFeed",
+      "file_type": "code",
+      "norm_label": ".toggle()",
+      "source_file": "src/ui/ChatterFeed.ts",
+      "source_location": "L23"
+    },
+    {
+      "id": "src_ui_chatterfeed_chatterfeed_update",
+      "label": ".update()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 35,
+      "community_name": "ChatterFeed",
+      "file_type": "code",
+      "norm_label": ".update()",
+      "source_file": "src/ui/ChatterFeed.ts",
+      "source_location": "L42"
+    },
+    {
+      "id": "src_ui_tenantmodal_tenantmodal_destroy",
+      "label": ".destroy()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 36,
+      "community_name": ".render",
+      "file_type": "code",
+      "norm_label": ".destroy()",
+      "source_file": "src/ui/TenantModal.ts",
+      "source_location": "L217"
+    },
+    {
+      "id": "src_ui_tenantmodal_tenantmodal_hideinternal",
+      "label": ".hideInternal()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 36,
+      "community_name": ".render",
+      "file_type": "code",
+      "norm_label": ".hideinternal()",
+      "source_file": "src/ui/TenantModal.ts",
+      "source_location": "L49"
+    },
+    {
+      "id": "src_ui_tenantmodal_tenantmodal_open",
+      "label": ".open()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 36,
+      "community_name": ".render",
+      "file_type": "code",
+      "norm_label": ".open()",
+      "source_file": "src/ui/TenantModal.ts",
+      "source_location": "L35"
+    },
+    {
+      "id": "src_ui_tenantmodal_tenantmodal_render",
+      "label": ".render()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 36,
+      "community_name": ".render",
+      "file_type": "code",
+      "norm_label": ".render()",
+      "source_file": "src/ui/TenantModal.ts",
+      "source_location": "L54"
+    },
+    {
+      "id": "src_ui_tenantmodal_tenantmodal_update",
+      "label": ".update()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 36,
+      "community_name": ".render",
+      "file_type": "code",
+      "norm_label": ".update()",
+      "source_file": "src/ui/TenantModal.ts",
+      "source_location": "L43"
+    },
+    {
       "id": "src_render_chibirenderer_chibirenderer_constructor",
       "label": ".constructor()",
       "_callable": true,
       "_origin": "ast",
       "community": 4,
-      "community_name": "TowerRenderer.ts",
+      "community_name": "EngineSnapshot",
       "file_type": "code",
       "norm_label": ".constructor()",
       "source_file": "src/render/ChibiRenderer.ts",
@@ -3673,7 +3721,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 4,
-      "community_name": "TowerRenderer.ts",
+      "community_name": "EngineSnapshot",
       "file_type": "code",
       "norm_label": ".createvisual()",
       "source_file": "src/render/ChibiRenderer.ts",
@@ -3685,11 +3733,11 @@
       "_callable": true,
       "_origin": "ast",
       "community": 4,
-      "community_name": "TowerRenderer.ts",
+      "community_name": "EngineSnapshot",
       "file_type": "code",
       "norm_label": ".destroy()",
       "source_file": "src/render/ChibiRenderer.ts",
-      "source_location": "L127"
+      "source_location": "L138"
     },
     {
       "id": "src_render_chibirenderer_chibirenderer_update",
@@ -3697,7 +3745,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 4,
-      "community_name": "TowerRenderer.ts",
+      "community_name": "EngineSnapshot",
       "file_type": "code",
       "norm_label": ".update()",
       "source_file": "src/render/ChibiRenderer.ts",
@@ -3709,7 +3757,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 4,
-      "community_name": "TowerRenderer.ts",
+      "community_name": "EngineSnapshot",
       "file_type": "code",
       "norm_label": "parsehexcolor()",
       "source_file": "src/render/ChibiRenderer.ts",
@@ -3721,7 +3769,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 4,
-      "community_name": "TowerRenderer.ts",
+      "community_name": "EngineSnapshot",
       "file_type": "code",
       "norm_label": ".constructor()",
       "source_file": "src/render/ElevatorRenderer.ts",
@@ -3733,11 +3781,11 @@
       "_callable": true,
       "_origin": "ast",
       "community": 4,
-      "community_name": "TowerRenderer.ts",
+      "community_name": "EngineSnapshot",
       "file_type": "code",
       "norm_label": ".destroy()",
       "source_file": "src/render/ElevatorRenderer.ts",
-      "source_location": "L163"
+      "source_location": "L175"
     },
     {
       "id": "src_render_elevatorrenderer_elevatorrenderer_drawescalators",
@@ -3745,11 +3793,11 @@
       "_callable": true,
       "_origin": "ast",
       "community": 4,
-      "community_name": "TowerRenderer.ts",
+      "community_name": "EngineSnapshot",
       "file_type": "code",
       "norm_label": ".drawescalators()",
       "source_file": "src/render/ElevatorRenderer.ts",
-      "source_location": "L74"
+      "source_location": "L82"
     },
     {
       "id": "src_render_elevatorrenderer_elevatorrenderer_rebuildshafts",
@@ -3757,7 +3805,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 4,
-      "community_name": "TowerRenderer.ts",
+      "community_name": "EngineSnapshot",
       "file_type": "code",
       "norm_label": ".rebuildshafts()",
       "source_file": "src/render/ElevatorRenderer.ts",
@@ -3769,7 +3817,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 4,
-      "community_name": "TowerRenderer.ts",
+      "community_name": "EngineSnapshot",
       "file_type": "code",
       "norm_label": ".update()",
       "source_file": "src/render/ElevatorRenderer.ts",
@@ -3781,11 +3829,11 @@
       "_callable": true,
       "_origin": "ast",
       "community": 4,
-      "community_name": "TowerRenderer.ts",
+      "community_name": "EngineSnapshot",
       "file_type": "code",
       "norm_label": ".updatecabsandleds()",
       "source_file": "src/render/ElevatorRenderer.ts",
-      "source_location": "L100"
+      "source_location": "L102"
     },
     {
       "id": "src_render_stagemanager_stagemanager_bindinput",
@@ -3793,11 +3841,11 @@
       "_callable": true,
       "_origin": "ast",
       "community": 4,
-      "community_name": "TowerRenderer.ts",
+      "community_name": "EngineSnapshot",
       "file_type": "code",
       "norm_label": ".bindinput()",
       "source_file": "src/render/StageManager.ts",
-      "source_location": "L183"
+      "source_location": "L193"
     },
     {
       "id": "src_render_stagemanager_stagemanager_capturepostcardpng",
@@ -3805,11 +3853,11 @@
       "_callable": true,
       "_origin": "ast",
       "community": 4,
-      "community_name": "TowerRenderer.ts",
+      "community_name": "EngineSnapshot",
       "file_type": "code",
       "norm_label": ".capturepostcardpng()",
       "source_file": "src/render/StageManager.ts",
-      "source_location": "L132"
+      "source_location": "L142"
     },
     {
       "id": "src_render_stagemanager_stagemanager_constructor",
@@ -3817,7 +3865,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 4,
-      "community_name": "TowerRenderer.ts",
+      "community_name": "EngineSnapshot",
       "file_type": "code",
       "norm_label": ".constructor()",
       "source_file": "src/render/StageManager.ts",
@@ -3829,11 +3877,11 @@
       "_callable": true,
       "_origin": "ast",
       "community": 4,
-      "community_name": "TowerRenderer.ts",
+      "community_name": "EngineSnapshot",
       "file_type": "code",
       "norm_label": ".destroy()",
       "source_file": "src/render/StageManager.ts",
-      "source_location": "L261"
+      "source_location": "L271"
     },
     {
       "id": "src_render_stagemanager_stagemanager_focusfloor",
@@ -3841,11 +3889,11 @@
       "_callable": true,
       "_origin": "ast",
       "community": 4,
-      "community_name": "TowerRenderer.ts",
+      "community_name": "EngineSnapshot",
       "file_type": "code",
       "norm_label": ".focusfloor()",
       "source_file": "src/render/StageManager.ts",
-      "source_location": "L124"
+      "source_location": "L134"
     },
     {
       "id": "src_render_stagemanager_stagemanager_init",
@@ -3853,7 +3901,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 4,
-      "community_name": "TowerRenderer.ts",
+      "community_name": "EngineSnapshot",
       "file_type": "code",
       "norm_label": ".init()",
       "source_file": "src/render/StageManager.ts",
@@ -3865,7 +3913,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 4,
-      "community_name": "TowerRenderer.ts",
+      "community_name": "EngineSnapshot",
       "file_type": "code",
       "norm_label": ".rendersnapshot()",
       "source_file": "src/render/StageManager.ts",
@@ -3877,7 +3925,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 4,
-      "community_name": "TowerRenderer.ts",
+      "community_name": "EngineSnapshot",
       "file_type": "code",
       "norm_label": ".resetcamera()",
       "source_file": "src/render/StageManager.ts",
@@ -3889,7 +3937,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 4,
-      "community_name": "TowerRenderer.ts",
+      "community_name": "EngineSnapshot",
       "file_type": "code",
       "norm_label": ".setinteractionstate()",
       "source_file": "src/render/StageManager.ts",
@@ -3901,11 +3949,11 @@
       "_callable": true,
       "_origin": "ast",
       "community": 4,
-      "community_name": "TowerRenderer.ts",
+      "community_name": "EngineSnapshot",
       "file_type": "code",
       "norm_label": ".wasdraggesture()",
       "source_file": "src/render/StageManager.ts",
-      "source_location": "L257"
+      "source_location": "L267"
     },
     {
       "id": "src_render_stagemanager_stagemanager_zoomby",
@@ -3913,11 +3961,11 @@
       "_callable": true,
       "_origin": "ast",
       "community": 4,
-      "community_name": "TowerRenderer.ts",
+      "community_name": "EngineSnapshot",
       "file_type": "code",
       "norm_label": ".zoomby()",
       "source_file": "src/render/StageManager.ts",
-      "source_location": "L249"
+      "source_location": "L259"
     },
     {
       "id": "src_render_towerrenderer_floortobottomy",
@@ -3925,7 +3973,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 4,
-      "community_name": "TowerRenderer.ts",
+      "community_name": "EngineSnapshot",
       "file_type": "code",
       "norm_label": "floortobottomy()",
       "source_file": "src/render/TowerRenderer.ts",
@@ -3937,7 +3985,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 4,
-      "community_name": "TowerRenderer.ts",
+      "community_name": "EngineSnapshot",
       "file_type": "code",
       "norm_label": "floortocentery()",
       "source_file": "src/render/TowerRenderer.ts",
@@ -3949,7 +3997,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 4,
-      "community_name": "TowerRenderer.ts",
+      "community_name": "EngineSnapshot",
       "file_type": "code",
       "norm_label": "floortotopy()",
       "source_file": "src/render/TowerRenderer.ts",
@@ -3961,7 +4009,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 4,
-      "community_name": "TowerRenderer.ts",
+      "community_name": "EngineSnapshot",
       "file_type": "code",
       "norm_label": "getskin()",
       "source_file": "src/render/TowerRenderer.ts",
@@ -3973,7 +4021,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 4,
-      "community_name": "TowerRenderer.ts",
+      "community_name": "EngineSnapshot",
       "file_type": "code",
       "norm_label": "slottoworldx()",
       "source_file": "src/render/TowerRenderer.ts",
@@ -3985,7 +4033,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 4,
-      "community_name": "TowerRenderer.ts",
+      "community_name": "EngineSnapshot",
       "file_type": "code",
       "norm_label": ".clearlayer()",
       "source_file": "src/render/TowerRenderer.ts",
@@ -3997,7 +4045,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 4,
-      "community_name": "TowerRenderer.ts",
+      "community_name": "EngineSnapshot",
       "file_type": "code",
       "norm_label": ".constructor()",
       "source_file": "src/render/TowerRenderer.ts",
@@ -4009,11 +4057,11 @@
       "_callable": true,
       "_origin": "ast",
       "community": 4,
-      "community_name": "TowerRenderer.ts",
+      "community_name": "EngineSnapshot",
       "file_type": "code",
       "norm_label": ".destroy()",
       "source_file": "src/render/TowerRenderer.ts",
-      "source_location": "L428"
+      "source_location": "L549"
     },
     {
       "id": "src_render_towerrenderer_towerrenderer_drawemptyplotday1",
@@ -4021,11 +4069,11 @@
       "_callable": true,
       "_origin": "ast",
       "community": 4,
-      "community_name": "TowerRenderer.ts",
+      "community_name": "EngineSnapshot",
       "file_type": "code",
       "norm_label": ".drawemptyplotday1()",
       "source_file": "src/render/TowerRenderer.ts",
-      "source_location": "L144"
+      "source_location": "L161"
     },
     {
       "id": "src_render_towerrenderer_towerrenderer_drawemptyslottargets",
@@ -4033,11 +4081,11 @@
       "_callable": true,
       "_origin": "ast",
       "community": 4,
-      "community_name": "TowerRenderer.ts",
+      "community_name": "EngineSnapshot",
       "file_type": "code",
       "norm_label": ".drawemptyslottargets()",
       "source_file": "src/render/TowerRenderer.ts",
-      "source_location": "L235"
+      "source_location": "L287"
     },
     {
       "id": "src_render_towerrenderer_towerrenderer_drawfloorframe",
@@ -4045,11 +4093,23 @@
       "_callable": true,
       "_origin": "ast",
       "community": 4,
-      "community_name": "TowerRenderer.ts",
+      "community_name": "EngineSnapshot",
       "file_type": "code",
       "norm_label": ".drawfloorframe()",
       "source_file": "src/render/TowerRenderer.ts",
-      "source_location": "L188"
+      "source_location": "L245"
+    },
+    {
+      "id": "src_render_towerrenderer_towerrenderer_drawplant",
+      "label": ".drawPlant()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 4,
+      "community_name": "EngineSnapshot",
+      "file_type": "code",
+      "norm_label": ".drawplant()",
+      "source_file": "src/render/TowerRenderer.ts",
+      "source_location": "L543"
     },
     {
       "id": "src_render_towerrenderer_towerrenderer_drawroom",
@@ -4057,11 +4117,11 @@
       "_callable": true,
       "_origin": "ast",
       "community": 4,
-      "community_name": "TowerRenderer.ts",
+      "community_name": "EngineSnapshot",
       "file_type": "code",
       "norm_label": ".drawroom()",
       "source_file": "src/render/TowerRenderer.ts",
-      "source_location": "L257"
+      "source_location": "L309"
     },
     {
       "id": "src_render_towerrenderer_towerrenderer_drawroominterior",
@@ -4069,11 +4129,11 @@
       "_callable": true,
       "_origin": "ast",
       "community": 4,
-      "community_name": "TowerRenderer.ts",
+      "community_name": "EngineSnapshot",
       "file_type": "code",
       "norm_label": ".drawroominterior()",
       "source_file": "src/render/TowerRenderer.ts",
-      "source_location": "L366"
+      "source_location": "L435"
     },
     {
       "id": "src_render_towerrenderer_towerrenderer_rebuild",
@@ -4081,7 +4141,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 4,
-      "community_name": "TowerRenderer.ts",
+      "community_name": "EngineSnapshot",
       "file_type": "code",
       "norm_label": ".rebuild()",
       "source_file": "src/render/TowerRenderer.ts",
@@ -4093,7 +4153,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 4,
-      "community_name": "TowerRenderer.ts",
+      "community_name": "EngineSnapshot",
       "file_type": "code",
       "norm_label": ".setinteractionstate()",
       "source_file": "src/render/TowerRenderer.ts",
@@ -4105,7 +4165,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 4,
-      "community_name": "TowerRenderer.ts",
+      "community_name": "EngineSnapshot",
       "file_type": "code",
       "norm_label": ".update()",
       "source_file": "src/render/TowerRenderer.ts",
@@ -4820,42 +4880,6 @@
       "source_location": "L47"
     },
     {
-      "id": "src_platform_savestorage_savestorage_clearlocal",
-      "label": ".clearLocal()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 7,
-      "community_name": "SaveStorage.ts",
-      "file_type": "code",
-      "norm_label": ".clearlocal()",
-      "source_file": "src/platform/SaveStorage.ts",
-      "source_location": "L402"
-    },
-    {
-      "id": "src_platform_savestorage_storagebackend_removeitem",
-      "label": ".removeItem()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 7,
-      "community_name": "SaveStorage.ts",
-      "file_type": "code",
-      "norm_label": ".removeitem()",
-      "source_file": "src/platform/SaveStorage.ts",
-      "source_location": "L23"
-    },
-    {
-      "id": "src_platform_savestorage_storagebackend_setitem",
-      "label": ".setItem()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 7,
-      "community_name": "SaveStorage.ts",
-      "file_type": "code",
-      "norm_label": ".setitem()",
-      "source_file": "src/platform/SaveStorage.ts",
-      "source_location": "L22"
-    },
-    {
       "id": "tests_platform_savestorage_test_creatememorystorage",
       "label": "createMemoryStorage()",
       "_callable": true,
@@ -4961,7 +4985,7 @@
       "file_type": "code",
       "norm_label": ".destroy()",
       "source_file": "src/render/SkyBackdrop.ts",
-      "source_location": "L588"
+      "source_location": "L612"
     },
     {
       "id": "src_render_skybackdrop_skybackdrop_getblendedpalette",
@@ -5057,7 +5081,7 @@
       "file_type": "code",
       "norm_label": ".rebuildtrees()",
       "source_file": "src/render/SkyBackdrop.ts",
-      "source_location": "L494"
+      "source_location": "L518"
     },
     {
       "id": "src_render_skybackdrop_skybackdrop_resize",
@@ -5093,204 +5117,17 @@
       "file_type": "code",
       "norm_label": ".update()",
       "source_file": "src/render/SkyBackdrop.ts",
-      "source_location": "L525"
-    },
-    {
-      "id": "src_main",
-      "label": "main.ts",
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "main.ts",
-      "file_type": "code",
-      "norm_label": "main.ts",
-      "source_file": "src/main.ts",
-      "source_location": "L1"
-    },
-    {
-      "id": "src_ui_almanacmodal",
-      "label": "AlmanacModal.ts",
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "main.ts",
-      "file_type": "code",
-      "norm_label": "almanacmodal.ts",
-      "source_file": "src/ui/AlmanacModal.ts",
-      "source_location": "L1"
-    },
-    {
-      "id": "src_ui_chatterfeed",
-      "label": "ChatterFeed.ts",
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "main.ts",
-      "file_type": "code",
-      "norm_label": "chatterfeed.ts",
-      "source_file": "src/ui/ChatterFeed.ts",
-      "source_location": "L1"
-    },
-    {
-      "id": "src_ui_chibisvg",
-      "label": "chibiSvg.ts",
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "main.ts",
-      "file_type": "code",
-      "norm_label": "chibisvg.ts",
-      "source_file": "src/ui/chibiSvg.ts",
-      "source_location": "L1"
-    },
-    {
-      "id": "src_ui_dailysummarymodal",
-      "label": "DailySummaryModal.ts",
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "main.ts",
-      "file_type": "code",
-      "norm_label": "dailysummarymodal.ts",
-      "source_file": "src/ui/DailySummaryModal.ts",
-      "source_location": "L1"
-    },
-    {
-      "id": "src_ui_hudbar",
-      "label": "HudBar.ts",
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "main.ts",
-      "file_type": "code",
-      "norm_label": "hudbar.ts",
-      "source_file": "src/ui/HudBar.ts",
-      "source_location": "L1"
-    },
-    {
-      "id": "src_ui_hudbar_phase_icon",
-      "label": "PHASE_ICON",
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "main.ts",
-      "file_type": "code",
-      "norm_label": "phase_icon",
-      "source_file": "src/ui/HudBar.ts",
-      "source_location": "L15"
-    },
-    {
-      "id": "src_ui_hudbar_weather_icon",
-      "label": "WEATHER_ICON",
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "main.ts",
-      "file_type": "code",
-      "norm_label": "weather_icon",
-      "source_file": "src/ui/HudBar.ts",
-      "source_location": "L22"
-    },
-    {
-      "id": "src_ui_i18n",
-      "label": "i18n.ts",
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "main.ts",
-      "file_type": "code",
-      "norm_label": "i18n.ts",
-      "source_file": "src/ui/i18n.ts",
-      "source_location": "L1"
-    },
-    {
-      "id": "src_ui_i18n_dictionary",
-      "label": "DICTIONARY",
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "main.ts",
-      "file_type": "code",
-      "norm_label": "dictionary",
-      "source_file": "src/ui/i18n.ts",
-      "source_location": "L5"
-    },
-    {
-      "id": "src_ui_i18n_listeners",
-      "label": "listeners",
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "main.ts",
-      "file_type": "code",
-      "norm_label": "listeners",
-      "source_file": "src/ui/i18n.ts",
-      "source_location": "L369"
-    },
-    {
-      "id": "src_ui_modalstack",
-      "label": "ModalStack.ts",
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "main.ts",
-      "file_type": "code",
-      "norm_label": "modalstack.ts",
-      "source_file": "src/ui/ModalStack.ts",
-      "source_location": "L1"
-    },
-    {
-      "id": "src_ui_postcardmodal",
-      "label": "PostcardModal.ts",
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "main.ts",
-      "file_type": "code",
-      "norm_label": "postcardmodal.ts",
-      "source_file": "src/ui/PostcardModal.ts",
-      "source_location": "L1"
+      "source_location": "L549"
     },
     {
       "id": "src_ui_prestigemodal",
       "label": "PrestigeModal.ts",
       "_origin": "ast",
       "community": 0,
-      "community_name": "main.ts",
+      "community_name": "ModalStack",
       "file_type": "code",
       "norm_label": "prestigemodal.ts",
       "source_file": "src/ui/PrestigeModal.ts",
-      "source_location": "L1"
-    },
-    {
-      "id": "src_ui_settingssavemodal",
-      "label": "SettingsSaveModal.ts",
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "main.ts",
-      "file_type": "code",
-      "norm_label": "settingssavemodal.ts",
-      "source_file": "src/ui/SettingsSaveModal.ts",
-      "source_location": "L1"
-    },
-    {
-      "id": "src_ui_tenantmodal",
-      "label": "TenantModal.ts",
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "main.ts",
-      "file_type": "code",
-      "norm_label": "tenantmodal.ts",
-      "source_file": "src/ui/TenantModal.ts",
-      "source_location": "L1"
-    },
-    {
-      "id": "src_ui_titlescreen",
-      "label": "TitleScreen.ts",
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "main.ts",
-      "file_type": "code",
-      "norm_label": "titlescreen.ts",
-      "source_file": "src/ui/TitleScreen.ts",
-      "source_location": "L1"
-    },
-    {
-      "id": "src_ui_tutorialoverlay",
-      "label": "TutorialOverlay.ts",
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "main.ts",
-      "file_type": "code",
-      "norm_label": "tutorialoverlay.ts",
-      "source_file": "src/ui/TutorialOverlay.ts",
       "source_location": "L1"
     },
     {
@@ -5611,6 +5448,39 @@
       "norm_label": "vite",
       "source_file": "package.json",
       "source_location": "L53"
+    },
+    {
+      "id": "src_ui_builddock",
+      "label": "BuildDock.ts",
+      "_origin": "ast",
+      "community": 11,
+      "community_name": "BuildDock.ts",
+      "file_type": "code",
+      "norm_label": "builddock.ts",
+      "source_file": "src/ui/BuildDock.ts",
+      "source_location": "L1"
+    },
+    {
+      "id": "src_ui_builddock_room_icons",
+      "label": "ROOM_ICONS",
+      "_origin": "ast",
+      "community": 11,
+      "community_name": "BuildDock.ts",
+      "file_type": "code",
+      "norm_label": "room_icons",
+      "source_file": "src/ui/BuildDock.ts",
+      "source_location": "L23"
+    },
+    {
+      "id": "src_ui_builddock_room_order",
+      "label": "ROOM_ORDER",
+      "_origin": "ast",
+      "community": 11,
+      "community_name": "BuildDock.ts",
+      "file_type": "code",
+      "norm_label": "room_order",
+      "source_file": "src/ui/BuildDock.ts",
+      "source_location": "L41"
     },
     {
       "id": "android_app_src_androidtest_java_com_getcapacitor_myapp_exampleinstrumentedtest",
@@ -6548,39 +6418,6 @@
       "source_location": "L1"
     },
     {
-      "id": "src_ui_builddock",
-      "label": "BuildDock.ts",
-      "_origin": "ast",
-      "community": 2,
-      "community_name": "types.ts",
-      "file_type": "code",
-      "norm_label": "builddock.ts",
-      "source_file": "src/ui/BuildDock.ts",
-      "source_location": "L1"
-    },
-    {
-      "id": "src_ui_builddock_room_icons",
-      "label": "ROOM_ICONS",
-      "_origin": "ast",
-      "community": 2,
-      "community_name": "types.ts",
-      "file_type": "code",
-      "norm_label": "room_icons",
-      "source_file": "src/ui/BuildDock.ts",
-      "source_location": "L23"
-    },
-    {
-      "id": "src_ui_builddock_room_order",
-      "label": "ROOM_ORDER",
-      "_origin": "ast",
-      "community": 2,
-      "community_name": "types.ts",
-      "file_type": "code",
-      "norm_label": "room_order",
-      "source_file": "src/ui/BuildDock.ts",
-      "source_location": "L41"
-    },
-    {
       "id": "tests_core_catalog_test",
       "label": "catalog.test.ts",
       "_origin": "ast",
@@ -6917,11 +6754,198 @@
       "source_location": "L295"
     },
     {
+      "id": "src_ui_chatterfeed",
+      "label": "ChatterFeed.ts",
+      "_origin": "ast",
+      "community": 30,
+      "community_name": "i18n.ts",
+      "file_type": "code",
+      "norm_label": "chatterfeed.ts",
+      "source_file": "src/ui/ChatterFeed.ts",
+      "source_location": "L1"
+    },
+    {
+      "id": "src_ui_hudbar",
+      "label": "HudBar.ts",
+      "_origin": "ast",
+      "community": 30,
+      "community_name": "i18n.ts",
+      "file_type": "code",
+      "norm_label": "hudbar.ts",
+      "source_file": "src/ui/HudBar.ts",
+      "source_location": "L1"
+    },
+    {
+      "id": "src_ui_hudbar_phase_icon",
+      "label": "PHASE_ICON",
+      "_origin": "ast",
+      "community": 30,
+      "community_name": "i18n.ts",
+      "file_type": "code",
+      "norm_label": "phase_icon",
+      "source_file": "src/ui/HudBar.ts",
+      "source_location": "L15"
+    },
+    {
+      "id": "src_ui_hudbar_weather_icon",
+      "label": "WEATHER_ICON",
+      "_origin": "ast",
+      "community": 30,
+      "community_name": "i18n.ts",
+      "file_type": "code",
+      "norm_label": "weather_icon",
+      "source_file": "src/ui/HudBar.ts",
+      "source_location": "L22"
+    },
+    {
+      "id": "src_ui_i18n",
+      "label": "i18n.ts",
+      "_origin": "ast",
+      "community": 30,
+      "community_name": "i18n.ts",
+      "file_type": "code",
+      "norm_label": "i18n.ts",
+      "source_file": "src/ui/i18n.ts",
+      "source_location": "L1"
+    },
+    {
+      "id": "src_ui_i18n_dictionary",
+      "label": "DICTIONARY",
+      "_origin": "ast",
+      "community": 30,
+      "community_name": "i18n.ts",
+      "file_type": "code",
+      "norm_label": "dictionary",
+      "source_file": "src/ui/i18n.ts",
+      "source_location": "L5"
+    },
+    {
+      "id": "src_ui_i18n_listeners",
+      "label": "listeners",
+      "_origin": "ast",
+      "community": 30,
+      "community_name": "i18n.ts",
+      "file_type": "code",
+      "norm_label": "listeners",
+      "source_file": "src/ui/i18n.ts",
+      "source_location": "L369"
+    },
+    {
+      "id": "src_ui_settingssavemodal",
+      "label": "SettingsSaveModal.ts",
+      "_origin": "ast",
+      "community": 30,
+      "community_name": "i18n.ts",
+      "file_type": "code",
+      "norm_label": "settingssavemodal.ts",
+      "source_file": "src/ui/SettingsSaveModal.ts",
+      "source_location": "L1"
+    },
+    {
+      "id": "src_ui_titlescreen",
+      "label": "TitleScreen.ts",
+      "_origin": "ast",
+      "community": 30,
+      "community_name": "i18n.ts",
+      "file_type": "code",
+      "norm_label": "titlescreen.ts",
+      "source_file": "src/ui/TitleScreen.ts",
+      "source_location": "L1"
+    },
+    {
+      "id": "src_ui_almanacmodal",
+      "label": "AlmanacModal.ts",
+      "_origin": "ast",
+      "community": 31,
+      "community_name": "t",
+      "file_type": "code",
+      "norm_label": "almanacmodal.ts",
+      "source_file": "src/ui/AlmanacModal.ts",
+      "source_location": "L1"
+    },
+    {
+      "id": "src_ui_chibisvg",
+      "label": "chibiSvg.ts",
+      "_origin": "ast",
+      "community": 31,
+      "community_name": "t",
+      "file_type": "code",
+      "norm_label": "chibisvg.ts",
+      "source_file": "src/ui/chibiSvg.ts",
+      "source_location": "L1"
+    },
+    {
+      "id": "src_ui_tenantmodal",
+      "label": "TenantModal.ts",
+      "_origin": "ast",
+      "community": 31,
+      "community_name": "t",
+      "file_type": "code",
+      "norm_label": "tenantmodal.ts",
+      "source_file": "src/ui/TenantModal.ts",
+      "source_location": "L1"
+    },
+    {
+      "id": "src_ui_tutorialoverlay",
+      "label": "TutorialOverlay.ts",
+      "_origin": "ast",
+      "community": 31,
+      "community_name": "t",
+      "file_type": "code",
+      "norm_label": "tutorialoverlay.ts",
+      "source_file": "src/ui/TutorialOverlay.ts",
+      "source_location": "L1"
+    },
+    {
+      "id": "src_ui_dailysummarymodal",
+      "label": "DailySummaryModal.ts",
+      "_origin": "ast",
+      "community": 33,
+      "community_name": "DailySummary",
+      "file_type": "code",
+      "norm_label": "dailysummarymodal.ts",
+      "source_file": "src/ui/DailySummaryModal.ts",
+      "source_location": "L1"
+    },
+    {
+      "id": "src_main",
+      "label": "main.ts",
+      "_origin": "ast",
+      "community": 34,
+      "community_name": "main.ts",
+      "file_type": "code",
+      "norm_label": "main.ts",
+      "source_file": "src/main.ts",
+      "source_location": "L1"
+    },
+    {
+      "id": "src_ui_modalstack",
+      "label": "ModalStack.ts",
+      "_origin": "ast",
+      "community": 34,
+      "community_name": "main.ts",
+      "file_type": "code",
+      "norm_label": "modalstack.ts",
+      "source_file": "src/ui/ModalStack.ts",
+      "source_location": "L1"
+    },
+    {
+      "id": "src_ui_postcardmodal",
+      "label": "PostcardModal.ts",
+      "_origin": "ast",
+      "community": 34,
+      "community_name": "main.ts",
+      "file_type": "code",
+      "norm_label": "postcardmodal.ts",
+      "source_file": "src/ui/PostcardModal.ts",
+      "source_location": "L1"
+    },
+    {
       "id": "src_render_chibirenderer",
       "label": "ChibiRenderer.ts",
       "_origin": "ast",
       "community": 4,
-      "community_name": "TowerRenderer.ts",
+      "community_name": "EngineSnapshot",
       "file_type": "code",
       "norm_label": "chibirenderer.ts",
       "source_file": "src/render/ChibiRenderer.ts",
@@ -6932,7 +6956,7 @@
       "label": "ElevatorRenderer.ts",
       "_origin": "ast",
       "community": 4,
-      "community_name": "TowerRenderer.ts",
+      "community_name": "EngineSnapshot",
       "file_type": "code",
       "norm_label": "elevatorrenderer.ts",
       "source_file": "src/render/ElevatorRenderer.ts",
@@ -6943,7 +6967,7 @@
       "label": "STATUS_COLOR",
       "_origin": "ast",
       "community": 4,
-      "community_name": "TowerRenderer.ts",
+      "community_name": "EngineSnapshot",
       "file_type": "code",
       "norm_label": "status_color",
       "source_file": "src/render/ElevatorRenderer.ts",
@@ -6954,7 +6978,7 @@
       "label": "FxPool.ts",
       "_origin": "ast",
       "community": 4,
-      "community_name": "TowerRenderer.ts",
+      "community_name": "EngineSnapshot",
       "file_type": "code",
       "norm_label": "fxpool.ts",
       "source_file": "src/render/FxPool.ts",
@@ -6965,7 +6989,7 @@
       "label": "StageManager.ts",
       "_origin": "ast",
       "community": 4,
-      "community_name": "TowerRenderer.ts",
+      "community_name": "EngineSnapshot",
       "file_type": "code",
       "norm_label": "stagemanager.ts",
       "source_file": "src/render/StageManager.ts",
@@ -6976,7 +7000,7 @@
       "label": "TowerRenderer.ts",
       "_origin": "ast",
       "community": 4,
-      "community_name": "TowerRenderer.ts",
+      "community_name": "EngineSnapshot",
       "file_type": "code",
       "norm_label": "towerrenderer.ts",
       "source_file": "src/render/TowerRenderer.ts",
@@ -6987,7 +7011,7 @@
       "label": "B1_OFFSET_Y",
       "_origin": "ast",
       "community": 4,
-      "community_name": "TowerRenderer.ts",
+      "community_name": "EngineSnapshot",
       "file_type": "code",
       "norm_label": "b1_offset_y",
       "source_file": "src/render/TowerRenderer.ts",
@@ -6998,7 +7022,7 @@
       "label": "FLOOR_HEIGHT",
       "_origin": "ast",
       "community": 4,
-      "community_name": "TowerRenderer.ts",
+      "community_name": "EngineSnapshot",
       "file_type": "code",
       "norm_label": "floor_height",
       "source_file": "src/render/TowerRenderer.ts",
@@ -7009,7 +7033,7 @@
       "label": "SLOT_WIDTH",
       "_origin": "ast",
       "community": 4,
-      "community_name": "TowerRenderer.ts",
+      "community_name": "EngineSnapshot",
       "file_type": "code",
       "norm_label": "slot_width",
       "source_file": "src/render/TowerRenderer.ts",
@@ -7020,7 +7044,7 @@
       "label": "pixi.js",
       "_origin": "ast",
       "community": 4,
-      "community_name": "TowerRenderer.ts",
+      "community_name": "EngineSnapshot",
       "file_type": "concept",
       "norm_label": "pixi.js",
       "source_file": "package.json",
@@ -7967,19 +7991,9 @@
       "source_location": "L19"
     },
     {
-      "id": "src_style",
-      "label": "src_style",
-      "community": 0,
-      "community_name": "main.ts",
-      "external": true,
-      "file_type": "concept",
-      "norm_label": "src_style",
-      "source_file": "",
-      "type": "external"
-    },
-    {
       "id": "assert",
       "label": "assert",
+      "_origin": "semantic",
       "community": 12,
       "community_name": "ExampleInstrumentedTest.java",
       "external": true,
@@ -7991,6 +8005,7 @@
     {
       "id": "context",
       "label": "context",
+      "_origin": "semantic",
       "community": 12,
       "community_name": "ExampleInstrumentedTest.java",
       "external": true,
@@ -8002,6 +8017,7 @@
     {
       "id": "instrumentationregistry",
       "label": "instrumentationregistry",
+      "_origin": "semantic",
       "community": 12,
       "community_name": "ExampleInstrumentedTest.java",
       "external": true,
@@ -8013,6 +8029,7 @@
     {
       "id": "ref_node_child_process",
       "label": "ref_node_child_process",
+      "_origin": "semantic",
       "community": 15,
       "community_name": "ui_layout.spec.ts",
       "external": true,
@@ -8024,6 +8041,7 @@
     {
       "id": "ref_node_timers",
       "label": "ref_node_timers",
+      "_origin": "semantic",
       "community": 15,
       "community_name": "ui_layout.spec.ts",
       "external": true,
@@ -8035,11 +8053,24 @@
     {
       "id": "ref_node_path",
       "label": "ref_node_path",
+      "_origin": "semantic",
       "community": 19,
       "community_name": "main.cjs",
       "external": true,
       "file_type": "concept",
       "norm_label": "ref_node_path",
+      "source_file": "",
+      "type": "external"
+    },
+    {
+      "id": "src_style",
+      "label": "src_style",
+      "_origin": "semantic",
+      "community": 34,
+      "community_name": "main.ts",
+      "external": true,
+      "file_type": "concept",
+      "norm_label": "src_style",
       "source_file": "",
       "type": "external"
     }
@@ -9914,7 +9945,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/render/ElevatorRenderer.ts",
-      "source_location": "L79",
+      "source_location": "L87",
       "weight": 1.0
     },
     {
@@ -9926,7 +9957,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/render/ElevatorRenderer.ts",
-      "source_location": "L80",
+      "source_location": "L88",
       "weight": 1.0
     },
     {
@@ -9938,7 +9969,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/render/ElevatorRenderer.ts",
-      "source_location": "L81",
+      "source_location": "L89",
       "weight": 1.0
     },
     {
@@ -10034,7 +10065,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/render/ElevatorRenderer.ts",
-      "source_location": "L104",
+      "source_location": "L106",
       "weight": 1.0
     },
     {
@@ -10046,7 +10077,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/render/ElevatorRenderer.ts",
-      "source_location": "L126",
+      "source_location": "L128",
       "weight": 1.0
     },
     {
@@ -10058,7 +10089,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/render/ElevatorRenderer.ts",
-      "source_location": "L129",
+      "source_location": "L131",
       "weight": 1.0
     },
     {
@@ -10070,7 +10101,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/render/ElevatorRenderer.ts",
-      "source_location": "L157",
+      "source_location": "L169",
       "weight": 1.0
     },
     {
@@ -10226,7 +10257,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/render/SkyBackdrop.ts",
-      "source_location": "L491",
+      "source_location": "L515",
       "weight": 1.0
     },
     {
@@ -10274,7 +10305,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/render/SkyBackdrop.ts",
-      "source_location": "L527",
+      "source_location": "L551",
       "weight": 1.0
     },
     {
@@ -10286,7 +10317,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/render/StageManager.ts",
-      "source_location": "L213",
+      "source_location": "L223",
       "weight": 1.0
     },
     {
@@ -10298,7 +10329,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/render/StageManager.ts",
-      "source_location": "L142",
+      "source_location": "L152",
       "weight": 1.0
     },
     {
@@ -10310,7 +10341,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/render/StageManager.ts",
-      "source_location": "L153",
+      "source_location": "L163",
       "weight": 1.0
     },
     {
@@ -10322,7 +10353,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/render/StageManager.ts",
-      "source_location": "L172",
+      "source_location": "L182",
       "weight": 1.0
     },
     {
@@ -10346,7 +10377,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/render/StageManager.ts",
-      "source_location": "L127",
+      "source_location": "L137",
       "weight": 1.0
     },
     {
@@ -10466,7 +10497,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/render/TowerRenderer.ts",
-      "source_location": "L236",
+      "source_location": "L288",
       "weight": 1.0
     },
     {
@@ -10478,7 +10509,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/render/TowerRenderer.ts",
-      "source_location": "L197",
+      "source_location": "L254",
       "weight": 1.0
     },
     {
@@ -10490,7 +10521,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/render/TowerRenderer.ts",
-      "source_location": "L263",
+      "source_location": "L315",
       "weight": 1.0
     },
     {
@@ -10502,7 +10533,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/render/TowerRenderer.ts",
-      "source_location": "L264",
+      "source_location": "L316",
       "weight": 1.0
     },
     {
@@ -10514,7 +10545,19 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/render/TowerRenderer.ts",
-      "source_location": "L299",
+      "source_location": "L359",
+      "weight": 1.0
+    },
+    {
+      "source": "src_render_towerrenderer_towerrenderer_drawroominterior",
+      "target": "src_render_towerrenderer_towerrenderer_drawplant",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "src/render/TowerRenderer.ts",
+      "source_location": "L455",
       "weight": 1.0
     },
     {
@@ -10538,7 +10581,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/render/TowerRenderer.ts",
-      "source_location": "L107",
+      "source_location": "L106",
       "weight": 1.0
     },
     {
@@ -10550,7 +10593,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/render/TowerRenderer.ts",
-      "source_location": "L108",
+      "source_location": "L107",
       "weight": 1.0
     },
     {
@@ -10562,7 +10605,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/render/TowerRenderer.ts",
-      "source_location": "L114",
+      "source_location": "L113",
       "weight": 1.0
     },
     {
@@ -10574,7 +10617,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/render/TowerRenderer.ts",
-      "source_location": "L140",
+      "source_location": "L157",
       "weight": 1.0
     },
     {
@@ -11198,7 +11241,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/ui/HudBar.ts",
-      "source_location": "L305",
+      "source_location": "L297",
       "weight": 1.0
     },
     {
@@ -11210,7 +11253,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/ui/HudBar.ts",
-      "source_location": "L291",
+      "source_location": "L283",
       "weight": 1.0
     },
     {
@@ -11630,7 +11673,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/ui/TitleScreen.ts",
-      "source_location": "L26",
+      "source_location": "L30",
       "weight": 1.0
     },
     {
@@ -11642,43 +11685,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/ui/TitleScreen.ts",
-      "source_location": "L28",
-      "weight": 1.0
-    },
-    {
-      "source": "src_ui_titlescreen_titlescreen_render",
-      "target": "src_ui_chibisvg_renderchibiportraitsvg",
-      "relation": "calls",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "context": "call",
-      "source_file": "src/ui/TitleScreen.ts",
-      "source_location": "L145",
-      "weight": 1.0
-    },
-    {
-      "source": "src_ui_titlescreen_titlescreen_render",
-      "target": "src_ui_i18n_setlang",
-      "relation": "calls",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "context": "call",
-      "source_file": "src/ui/TitleScreen.ts",
-      "source_location": "L215",
-      "weight": 1.0
-    },
-    {
-      "source": "src_ui_titlescreen_titlescreen_render",
-      "target": "src_ui_titlescreen_titlescreen_render",
-      "relation": "calls",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "context": "call",
-      "source_file": "src/ui/TitleScreen.ts",
-      "source_location": "L223",
+      "source_location": "L32",
       "weight": 1.0
     },
     {
@@ -11690,7 +11697,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/ui/TitleScreen.ts",
-      "source_location": "L64",
+      "source_location": "L232",
       "weight": 1.0
     },
     {
@@ -11702,7 +11709,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/ui/TitleScreen.ts",
-      "source_location": "L67",
+      "source_location": "L236",
       "weight": 1.0
     },
     {
@@ -11714,7 +11721,43 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/ui/TitleScreen.ts",
-      "source_location": "L70",
+      "source_location": "L239",
+      "weight": 1.0
+    },
+    {
+      "source": "src_ui_titlescreen_titlescreen_render",
+      "target": "src_ui_titlescreen_titlescreen_renderscenerysvg",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "src/ui/TitleScreen.ts",
+      "source_location": "L244",
+      "weight": 1.0
+    },
+    {
+      "source": "src_ui_titlescreen_titlescreen_render",
+      "target": "src_ui_i18n_setlang",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "src/ui/TitleScreen.ts",
+      "source_location": "L348",
+      "weight": 1.0
+    },
+    {
+      "source": "src_ui_titlescreen_titlescreen_render",
+      "target": "src_ui_titlescreen_titlescreen_render",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "src/ui/TitleScreen.ts",
+      "source_location": "L356",
       "weight": 1.0
     },
     {
@@ -11726,7 +11769,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/ui/TitleScreen.ts",
-      "source_location": "L42",
+      "source_location": "L46",
       "weight": 1.0
     },
     {
@@ -11738,7 +11781,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/ui/TitleScreen.ts",
-      "source_location": "L37",
+      "source_location": "L41",
       "weight": 1.0
     },
     {
@@ -11750,7 +11793,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/ui/TitleScreen.ts",
-      "source_location": "L47",
+      "source_location": "L51",
       "weight": 1.0
     },
     {
@@ -12363,7 +12406,7 @@
       "confidence_score": 1.0,
       "context": "field",
       "source_file": "src/ui/TitleScreen.ts",
-      "source_location": "L15",
+      "source_location": "L19",
       "weight": 1.0
     },
     {
@@ -15284,7 +15327,7 @@
     },
     {
       "source": "src_ui_titlescreen",
-      "target": "src_ui_chibisvg_renderchibiportraitsvg",
+      "target": "src_ui_i18n_formatyen",
       "relation": "imports",
       "_origin": "ast",
       "confidence": "EXTRACTED",
@@ -15296,18 +15339,6 @@
     },
     {
       "source": "src_ui_titlescreen",
-      "target": "src_ui_i18n_formatyen",
-      "relation": "imports",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "context": "import",
-      "source_file": "src/ui/TitleScreen.ts",
-      "source_location": "L3",
-      "weight": 1.0
-    },
-    {
-      "source": "src_ui_titlescreen",
       "target": "src_ui_i18n_getlang",
       "relation": "imports",
       "_origin": "ast",
@@ -15315,7 +15346,7 @@
       "confidence_score": 1.0,
       "context": "import",
       "source_file": "src/ui/TitleScreen.ts",
-      "source_location": "L3",
+      "source_location": "L2",
       "weight": 1.0
     },
     {
@@ -15327,7 +15358,7 @@
       "confidence_score": 1.0,
       "context": "import",
       "source_file": "src/ui/TitleScreen.ts",
-      "source_location": "L3",
+      "source_location": "L2",
       "weight": 1.0
     },
     {
@@ -15339,7 +15370,7 @@
       "confidence_score": 1.0,
       "context": "import",
       "source_file": "src/ui/TitleScreen.ts",
-      "source_location": "L3",
+      "source_location": "L2",
       "weight": 1.0
     },
     {
@@ -15351,7 +15382,7 @@
       "confidence_score": 1.0,
       "context": "import",
       "source_file": "src/ui/TitleScreen.ts",
-      "source_location": "L3",
+      "source_location": "L2",
       "weight": 1.0
     },
     {
@@ -17013,18 +17044,6 @@
     },
     {
       "source": "src_ui_titlescreen",
-      "target": "src_ui_chibisvg",
-      "relation": "imports_from",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "context": "import",
-      "source_file": "src/ui/TitleScreen.ts",
-      "source_location": "L2",
-      "weight": 1.0
-    },
-    {
-      "source": "src_ui_titlescreen",
       "target": "src_ui_i18n",
       "relation": "imports_from",
       "_origin": "ast",
@@ -17032,7 +17051,7 @@
       "confidence_score": 1.0,
       "context": "import",
       "source_file": "src/ui/TitleScreen.ts",
-      "source_location": "L3",
+      "source_location": "L2",
       "weight": 1.0
     },
     {
@@ -18139,7 +18158,7 @@
       "confidence_score": 1.0,
       "context": "parameter_type",
       "source_file": "src/render/ElevatorRenderer.ts",
-      "source_location": "L74",
+      "source_location": "L82",
       "weight": 1.0
     },
     {
@@ -18175,7 +18194,7 @@
       "confidence_score": 1.0,
       "context": "parameter_type",
       "source_file": "src/render/ElevatorRenderer.ts",
-      "source_location": "L100",
+      "source_location": "L102",
       "weight": 1.0
     },
     {
@@ -18271,7 +18290,7 @@
       "confidence_score": 1.0,
       "context": "parameter_type",
       "source_file": "src/render/TowerRenderer.ts",
-      "source_location": "L235",
+      "source_location": "L287",
       "weight": 1.0
     },
     {
@@ -18283,7 +18302,7 @@
       "confidence_score": 1.0,
       "context": "parameter_type",
       "source_file": "src/render/TowerRenderer.ts",
-      "source_location": "L188",
+      "source_location": "L245",
       "weight": 1.0
     },
     {
@@ -18295,7 +18314,7 @@
       "confidence_score": 1.0,
       "context": "parameter_type",
       "source_file": "src/render/TowerRenderer.ts",
-      "source_location": "L257",
+      "source_location": "L309",
       "weight": 1.0
     },
     {
@@ -18307,7 +18326,7 @@
       "confidence_score": 1.0,
       "context": "parameter_type",
       "source_file": "src/render/TowerRenderer.ts",
-      "source_location": "L366",
+      "source_location": "L435",
       "weight": 1.0
     },
     {
@@ -18595,7 +18614,7 @@
       "confidence_score": 1.0,
       "context": "parameter_type",
       "source_file": "src/ui/TitleScreen.ts",
-      "source_location": "L35",
+      "source_location": "L39",
       "weight": 1.0
     },
     {
@@ -22123,7 +22142,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/ui/TitleScreen.ts",
-      "source_location": "L12",
+      "source_location": "L16",
       "weight": 1.0
     },
     {
@@ -22134,7 +22153,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/ui/TitleScreen.ts",
-      "source_location": "L5",
+      "source_location": "L4",
       "weight": 1.0
     },
     {
@@ -23993,7 +24012,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/render/ChibiRenderer.ts",
-      "source_location": "L127",
+      "source_location": "L138",
       "weight": 1.0
     },
     {
@@ -24037,7 +24056,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/render/ElevatorRenderer.ts",
-      "source_location": "L100",
+      "source_location": "L102",
       "weight": 1.0
     },
     {
@@ -24048,7 +24067,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/render/ElevatorRenderer.ts",
-      "source_location": "L163",
+      "source_location": "L175",
       "weight": 1.0
     },
     {
@@ -24092,7 +24111,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/render/ElevatorRenderer.ts",
-      "source_location": "L74",
+      "source_location": "L82",
       "weight": 1.0
     },
     {
@@ -24301,7 +24320,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/render/SkyBackdrop.ts",
-      "source_location": "L494",
+      "source_location": "L518",
       "weight": 1.0
     },
     {
@@ -24312,7 +24331,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/render/SkyBackdrop.ts",
-      "source_location": "L525",
+      "source_location": "L549",
       "weight": 1.0
     },
     {
@@ -24323,7 +24342,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/render/SkyBackdrop.ts",
-      "source_location": "L588",
+      "source_location": "L612",
       "weight": 1.0
     },
     {
@@ -24345,7 +24364,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/render/StageManager.ts",
-      "source_location": "L124",
+      "source_location": "L134",
       "weight": 1.0
     },
     {
@@ -24356,7 +24375,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/render/StageManager.ts",
-      "source_location": "L132",
+      "source_location": "L142",
       "weight": 1.0
     },
     {
@@ -24367,7 +24386,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/render/StageManager.ts",
-      "source_location": "L183",
+      "source_location": "L193",
       "weight": 1.0
     },
     {
@@ -24378,7 +24397,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/render/StageManager.ts",
-      "source_location": "L249",
+      "source_location": "L259",
       "weight": 1.0
     },
     {
@@ -24389,7 +24408,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/render/StageManager.ts",
-      "source_location": "L257",
+      "source_location": "L267",
       "weight": 1.0
     },
     {
@@ -24400,7 +24419,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/render/StageManager.ts",
-      "source_location": "L261",
+      "source_location": "L271",
       "weight": 1.0
     },
     {
@@ -24455,7 +24474,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/render/TowerRenderer.ts",
-      "source_location": "L144",
+      "source_location": "L161",
       "weight": 1.0
     },
     {
@@ -24466,7 +24485,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/render/TowerRenderer.ts",
-      "source_location": "L188",
+      "source_location": "L245",
       "weight": 1.0
     },
     {
@@ -24477,7 +24496,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/render/TowerRenderer.ts",
-      "source_location": "L235",
+      "source_location": "L287",
       "weight": 1.0
     },
     {
@@ -24488,7 +24507,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/render/TowerRenderer.ts",
-      "source_location": "L257",
+      "source_location": "L309",
       "weight": 1.0
     },
     {
@@ -24499,18 +24518,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/render/TowerRenderer.ts",
-      "source_location": "L366",
-      "weight": 1.0
-    },
-    {
-      "source": "src_render_towerrenderer_towerrenderer",
-      "target": "src_render_towerrenderer_towerrenderer_destroy",
-      "relation": "method",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "src/render/TowerRenderer.ts",
-      "source_location": "L428",
+      "source_location": "L435",
       "weight": 1.0
     },
     {
@@ -24533,6 +24541,28 @@
       "confidence_score": 1.0,
       "source_file": "src/render/TowerRenderer.ts",
       "source_location": "L54",
+      "weight": 1.0
+    },
+    {
+      "source": "src_render_towerrenderer_towerrenderer",
+      "target": "src_render_towerrenderer_towerrenderer_drawplant",
+      "relation": "method",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/render/TowerRenderer.ts",
+      "source_location": "L543",
+      "weight": 1.0
+    },
+    {
+      "source": "src_render_towerrenderer_towerrenderer",
+      "target": "src_render_towerrenderer_towerrenderer_destroy",
+      "relation": "method",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/render/TowerRenderer.ts",
+      "source_location": "L549",
       "weight": 1.0
     },
     {
@@ -24950,7 +24980,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/ui/HudBar.ts",
-      "source_location": "L284",
+      "source_location": "L276",
       "weight": 1.0
     },
     {
@@ -24961,7 +24991,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/ui/HudBar.ts",
-      "source_location": "L304",
+      "source_location": "L296",
       "weight": 1.0
     },
     {
@@ -25302,62 +25332,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/ui/TitleScreen.ts",
-      "source_location": "L19",
-      "weight": 1.0
-    },
-    {
-      "source": "src_ui_titlescreen_titlescreen",
-      "target": "src_ui_titlescreen_titlescreen_setsavesummary",
-      "relation": "method",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "src/ui/TitleScreen.ts",
-      "source_location": "L35",
-      "weight": 1.0
-    },
-    {
-      "source": "src_ui_titlescreen_titlescreen",
-      "target": "src_ui_titlescreen_titlescreen_setmuted",
-      "relation": "method",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "src/ui/TitleScreen.ts",
-      "source_location": "L40",
-      "weight": 1.0
-    },
-    {
-      "source": "src_ui_titlescreen_titlescreen",
-      "target": "src_ui_titlescreen_titlescreen_show",
-      "relation": "method",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "src/ui/TitleScreen.ts",
-      "source_location": "L45",
-      "weight": 1.0
-    },
-    {
-      "source": "src_ui_titlescreen_titlescreen",
-      "target": "src_ui_titlescreen_titlescreen_hide",
-      "relation": "method",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "src/ui/TitleScreen.ts",
-      "source_location": "L54",
-      "weight": 1.0
-    },
-    {
-      "source": "src_ui_titlescreen_titlescreen",
-      "target": "src_ui_titlescreen_titlescreen_destroy",
-      "relation": "method",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "src/ui/TitleScreen.ts",
-      "source_location": "L58",
+      "source_location": "L23",
       "weight": 1.0
     },
     {
@@ -25368,7 +25343,73 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/ui/TitleScreen.ts",
-      "source_location": "L63",
+      "source_location": "L231",
+      "weight": 1.0
+    },
+    {
+      "source": "src_ui_titlescreen_titlescreen",
+      "target": "src_ui_titlescreen_titlescreen_setsavesummary",
+      "relation": "method",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/ui/TitleScreen.ts",
+      "source_location": "L39",
+      "weight": 1.0
+    },
+    {
+      "source": "src_ui_titlescreen_titlescreen",
+      "target": "src_ui_titlescreen_titlescreen_setmuted",
+      "relation": "method",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/ui/TitleScreen.ts",
+      "source_location": "L44",
+      "weight": 1.0
+    },
+    {
+      "source": "src_ui_titlescreen_titlescreen",
+      "target": "src_ui_titlescreen_titlescreen_show",
+      "relation": "method",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/ui/TitleScreen.ts",
+      "source_location": "L49",
+      "weight": 1.0
+    },
+    {
+      "source": "src_ui_titlescreen_titlescreen",
+      "target": "src_ui_titlescreen_titlescreen_hide",
+      "relation": "method",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/ui/TitleScreen.ts",
+      "source_location": "L58",
+      "weight": 1.0
+    },
+    {
+      "source": "src_ui_titlescreen_titlescreen",
+      "target": "src_ui_titlescreen_titlescreen_destroy",
+      "relation": "method",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/ui/TitleScreen.ts",
+      "source_location": "L62",
+      "weight": 1.0
+    },
+    {
+      "source": "src_ui_titlescreen_titlescreen",
+      "target": "src_ui_titlescreen_titlescreen_renderscenerysvg",
+      "relation": "method",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/ui/TitleScreen.ts",
+      "source_location": "L67",
       "weight": 1.0
     },
     {

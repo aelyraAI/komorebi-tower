@@ -116,9 +116,19 @@ export class StageManager {
     const w = this.app.screen.width;
     const h = this.app.screen.height;
     const plotPx = (this.lastSnapshot?.plotWidth ?? 6) * SLOT_WIDTH;
-    this.cameraZoom = Math.max(0.45, Math.min(1.05, (w * 0.86) / plotPx));
+    const maxFloor = this.lastSnapshot
+      ? this.lastSnapshot.floors.reduce((m, f) => (f.built && f.floorIndex > m ? f.floorIndex : m), 1)
+      : 1;
+    const isShortLandscape = h < 500;
+    const topReserve = isShortLandscape ? 56 : 76;
+    const bottomReserve = isShortLandscape ? 116 : 144;
+    const towerH = Math.max(220, maxFloor * FLOOR_HEIGHT + 80);
+    const availH = Math.max(150, h - topReserve - bottomReserve);
+    const fitW = (w * 0.74) / plotPx;
+    const fitH = availH / towerH;
+    this.cameraZoom = Math.max(0.42, Math.min(1.05, fitW, fitH));
     this.cameraX = w * 0.5;
-    this.cameraY = h * 0.72;
+    this.cameraY = h - bottomReserve;
   }
 
   public focusFloor(floorIndex: number): void {

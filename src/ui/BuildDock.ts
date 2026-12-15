@@ -81,14 +81,14 @@ export class BuildDock {
     this.element.setAttribute('data-testid', 'build-dock');
 
     this.element.innerHTML = `
-      <div data-ref="context-banner" class="pointer-events-auto hidden max-w-2xl w-full kt-panel rounded-2xl px-3 py-2 flex flex-wrap items-center justify-between gap-2"></div>
+      <div data-ref="context-banner" class="pointer-events-auto hidden max-w-2xl w-full kt-panel rounded-2xl px-3 py-1.5 flex flex-wrap items-center justify-between gap-2"></div>
 
-      <div class="pointer-events-auto w-full max-w-5xl kt-panel rounded-3xl p-2 flex flex-col gap-1.5">
+      <div class="pointer-events-auto w-full max-w-4xl kt-panel rounded-2xl p-1.5 flex flex-col gap-1">
         <div class="flex items-center justify-between gap-1.5">
           <div data-ref="category-strip" class="kt-scroll-x flex items-center gap-1 flex-1"></div>
           <div data-ref="floor-strip" class="flex items-center gap-1 shrink-0"></div>
         </div>
-        <div data-ref="room-strip" class="kt-scroll-x flex items-stretch gap-1.5 pb-0.5"></div>
+        <div data-ref="room-strip" class="kt-scroll-x flex items-stretch gap-1 pb-0.5"></div>
       </div>
     `;
 

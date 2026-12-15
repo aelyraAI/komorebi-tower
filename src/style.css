@@ -220,12 +220,82 @@ textarea:focus-visible {
   animation: ktFloatGentle 3.2s ease-in-out infinite;
 }
 
+/* Prevent flex squeezing of dock category & room buttons */
+[data-testid="build-dock"] [data-cat],
+[data-testid="build-dock"] [data-room-type],
+[data-testid="build-dock"] [data-floor-action] {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
 /* Compact adjustments for short landscape viewports (e.g. 844x390) */
-@media (max-height: 450px) and (orientation: landscape) {
+@media (max-height: 500px) {
   .kt-safe-top {
     padding-top: calc(4px + var(--sat));
   }
   .kt-safe-bottom {
     padding-bottom: calc(4px + var(--sab));
+  }
+  [data-testid="hud-bar"] > div {
+    flex-wrap: nowrap !important;
+    overflow-x: auto;
+    scrollbar-width: none;
+    gap: 4px !important;
+  }
+  [data-testid="hud-bar"] > div > div {
+    flex-wrap: nowrap !important;
+    flex-shrink: 0;
+    gap: 4px !important;
+  }
+  [data-testid="hud-bar"] .kt-pill {
+    padding: 2px 7px !important;
+    gap: 4px !important;
+    border-radius: 12px !important;
+    font-size: 11px !important;
+  }
+  [data-testid="hud-day"] [data-ref="day-text"] {
+    font-size: 11px !important;
+  }
+  [data-testid="hud-day"] [data-ref="phase-weather"] {
+    font-size: 9.5px !important;
+  }
+  [data-testid="hud-bar"] .kt-btn,
+  [data-testid="hud-bar"] .kt-touch {
+    min-height: 44px !important;
+    min-width: 44px !important;
+    padding: 0 6px !important;
+    font-size: 11px !important;
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+  [data-testid="build-dock"] {
+    gap: 4px !important;
+  }
+  [data-testid="build-dock"] > div:last-child {
+    padding: 4px 6px !important;
+    gap: 3px !important;
+    border-radius: 14px !important;
+  }
+  [data-testid="build-dock"] [data-cat],
+  [data-testid="build-dock"] [data-floor-action] {
+    min-height: 44px !important;
+    padding: 2px 8px !important;
+    font-size: 11px !important;
+  }
+  [data-testid="build-dock"] [data-room-type] {
+    min-height: 44px !important;
+    min-width: 108px !important;
+    padding: 2px 8px !important;
+    font-size: 10.5px !important;
+    line-height: 1.12 !important;
+    gap: 0px !important;
+  }
+  [data-testid="tutorial-overlay"] {
+    bottom: 106px !important;
+  }
+  [data-testid="tutorial-overlay"] > div {
+    padding: 8px 12px !important;
+    max-width: 340px !important;
+    font-size: 12px !important;
   }
 }

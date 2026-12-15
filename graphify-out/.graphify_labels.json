@@ -1,16 +1,16 @@
 {
-  "0": "main.ts",
+  "0": "ModalStack",
   "1": "TowerGrid",
   "2": "types.ts",
   "3": "bootstrap",
-  "4": "TowerRenderer.ts",
+  "4": "EngineSnapshot",
   "5": "AudioManager",
   "6": "Komorebi Tower — Visual Game Design Document (`DESIGN.md`)",
   "7": "SaveStorage.ts",
   "8": "SkyBackdrop",
   "9": "compilerOptions",
   "10": "package.json",
-  "11": "BuildDock",
+  "11": "BuildDock.ts",
   "12": "ExampleInstrumentedTest.java",
   "13": "devDependencies",
   "14": "scripts",
@@ -28,5 +28,12 @@
   "26": "android/build.gradle",
   "27": "capacitor.settings.gradle",
   "28": "settings.gradle",
-  "29": "variables.gradle"
+  "29": "variables.gradle",
+  "30": "i18n.ts",
+  "31": "t",
+  "32": "HudBar",
+  "33": "DailySummary",
+  "34": "main.ts",
+  "35": "ChatterFeed",
+  "36": ".render"
 }

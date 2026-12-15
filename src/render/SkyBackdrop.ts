@@ -488,6 +488,30 @@ export class SkyBackdrop {
     g.rect(bx - 15, -14, 4, 14).fill(0x334155);
     g.rect(bx + 11, -14, 4, 14).fill(0x334155);
 
+    // Suburban Japanese town houses & utility poles flanking far left & right (02_day1_empty_plot.jpg)
+    const houses = [
+      { x: leftEdge - 460, w: 96, h: 72, wall: 0xfef3c7, roof: 0xb45309 },
+      { x: leftEdge - 340, w: 84, h: 64, wall: 0xe0f2fe, roof: 0x475569 },
+      { x: rightEdge + 260, w: 92, h: 76, wall: 0xffe4e6, roof: 0xbe123c },
+      { x: rightEdge + 375, w: 102, h: 68, wall: 0xfef3c7, roof: 0x0f766e },
+    ];
+    for (const h of houses) {
+      g.rect(h.x, -h.h - 6, h.w, h.h).fill(h.wall).stroke({ width: 1.5, color: 0x64748b });
+      g.poly([h.x - 6, -h.h - 6, h.x + h.w * 0.5, -h.h - 32, h.x + h.w + 6, -h.h - 6])
+        .fill(h.roof)
+        .stroke({ width: 1.5, color: 0x334155 });
+      g.rect(h.x + 14, -h.h + 14, 20, 20).fill(0xbae6fd).stroke({ width: 1.2, color: 0x475569 });
+      g.rect(h.x + h.w - 34, -h.h + 14, 20, 20).fill(0xbae6fd).stroke({ width: 1.2, color: 0x475569 });
+    }
+    // Utility poles & sagging power lines
+    for (const px of [leftEdge - 385, rightEdge + 230]) {
+      g.rect(px - 3, -145, 6, 145).fill(0x64748b);
+      g.rect(px - 16, -135, 32, 4).fill(0x475569);
+      g.moveTo(px - 14, -135)
+        .quadraticCurveTo(px - 90, -118, px - 170, -134)
+        .stroke({ width: 1.2, color: 0x475569, alpha: 0.65 });
+    }
+
     this.rebuildTrees();
   }
 

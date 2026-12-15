@@ -172,54 +172,35 @@ export class HudBar {
 
   private buildDom(): void {
     this.element.innerHTML = `
-      <!-- Primary Top Bar (Landscape single row / Portrait 2 compact rows) -->
-      <div class="flex flex-wrap items-center justify-between gap-1.5 w-full">
-        <!-- Left Cluster: Day + Phase/Weather -->
-        <div class="pointer-events-auto kt-pill rounded-2xl px-2.5 py-1.5 flex items-center gap-2 min-h-[44px]" data-testid="hud-day">
-          <div class="leading-tight">
-            <div data-ref="day-text" class="text-xs sm:text-sm font-black text-slate-900 whitespace-nowrap">DAY 01 · 06:00</div>
-            <div data-ref="phase-weather" class="text-[10px] sm:text-[11px] font-bold text-slate-600 whitespace-nowrap">🌅 Pagi · ☀️ Cerah</div>
-          </div>
-        </div>
-
-        <!-- Middle Stats Cluster (Star, Pop, Power) -->
-        <div class="pointer-events-auto flex items-center gap-1 sm:gap-1.5 order-3 sm:order-2">
-          <div class="kt-pill rounded-2xl px-2.5 py-1.5 min-h-[44px] flex items-center gap-1 text-xs sm:text-sm font-black text-amber-800 whitespace-nowrap" data-testid="hud-star">
-            <span data-ref="star-text">★ 1.0</span>
-          </div>
-          <div class="kt-pill rounded-2xl px-2.5 py-1.5 min-h-[44px] flex items-center gap-1 text-xs sm:text-sm font-extrabold text-slate-800 whitespace-nowrap">
-            <span data-ref="pop-text">👥 0</span>
-          </div>
-          <div data-ref="power-pill" class="kt-pill rounded-2xl px-2.5 py-1.5 min-h-[44px] flex items-center gap-1 text-xs sm:text-sm font-extrabold text-slate-800 whitespace-nowrap">
-            <span data-ref="power-text">⚡ 0/10</span>
-          </div>
-        </div>
-
-        <!-- Right Cluster: Money + Speed Controls -->
-        <div class="pointer-events-auto flex items-center gap-1.5 order-2 sm:order-3">
-          <div class="kt-pill rounded-2xl px-2.5 py-1.5 min-h-[44px] flex items-center text-xs sm:text-sm font-black text-emerald-800 whitespace-nowrap" data-testid="hud-money">
-            <span data-ref="money-text">¥ 25,000</span>
-          </div>
-
-          <div class="kt-pill rounded-2xl p-0.5 flex items-center gap-0.5" role="group" aria-label="Simulation speed">
-            <button type="button" data-ref="speed-1" data-testid="btn-speed-1x" class="kt-touch px-2.5 rounded-xl border text-xs font-black transition cursor-pointer">1x</button>
-            <button type="button" data-ref="speed-2" data-testid="btn-speed-2x" class="kt-touch px-2.5 rounded-xl border text-xs font-black transition cursor-pointer">2x</button>
-            <button type="button" data-ref="speed-0" data-testid="btn-speed-pause" class="kt-touch px-2.5 rounded-xl border text-xs font-black transition cursor-pointer">⏸</button>
-          </div>
-        </div>
-      </div>
-
-      <!-- Secondary Quick-Action Row: Left (Chatter + Event) & Right (Camera, Almanac, Postcard, Settings) -->
-      <div class="flex items-start justify-between gap-2 w-full">
+      <!-- Landscape-First Top Bar matching 03_gameplay_sideview.jpg -->
+      <div class="flex flex-wrap items-start justify-between gap-1.5 w-full">
+        <!-- Top-Left Cluster: Day/Clock + Weather + Star/Pop/Power -->
         <div class="pointer-events-auto flex flex-wrap items-center gap-1.5">
+          <div class="kt-pill rounded-2xl px-3 py-1.5 flex items-center gap-2 min-h-[44px]" data-testid="hud-day">
+            <div class="leading-tight">
+              <div data-ref="day-text" class="text-xs sm:text-sm font-black text-slate-900 whitespace-nowrap">DAY 01 · 06:00</div>
+              <div data-ref="phase-weather" class="text-[10px] sm:text-[11px] font-bold text-slate-600 whitespace-nowrap">🌅 Pagi · ☀️ Cerah</div>
+            </div>
+          </div>
+
+          <div class="kt-pill rounded-2xl px-2.5 py-1.5 min-h-[44px] flex items-center gap-2 text-xs sm:text-sm font-black whitespace-nowrap">
+            <span data-testid="hud-star" data-ref="star-text" class="text-amber-800">★ 1.0</span>
+            <span class="text-slate-300">|</span>
+            <span data-ref="pop-text" class="text-slate-800 font-extrabold">👥 0</span>
+            <span class="text-slate-300">|</span>
+            <span data-ref="power-pill" class="px-1.5 py-0.5 rounded-lg border border-transparent text-slate-800 font-extrabold">
+              <span data-ref="power-text">⚡ 0/10</span>
+            </span>
+          </div>
+
           <button
             type="button"
             data-ref="btn-chatter"
             data-testid="btn-toggle-chatter"
-            class="relative kt-btn kt-btn-cream px-2.5 sm:px-3 text-xs rounded-2xl"
+            class="relative kt-btn kt-btn-cream px-2.5 text-xs rounded-2xl"
           >
             <span>💬</span>
-            <span class="hidden md:inline" data-label="chatter">Chatter</span>
+            <span class="hidden lg:inline" data-label="chatter">Chatter</span>
             <span data-ref="chatter-badge" class="hidden -top-1 -right-1 absolute min-w-[18px] h-[18px] px-1 rounded-full bg-rose-500 text-white text-[10px] font-black flex items-center justify-center">0</span>
           </button>
 
@@ -228,29 +209,40 @@ export class HudBar {
               type="button"
               data-ref="btn-mini-event"
               data-testid="btn-mini-event"
-              class="kt-btn kt-btn-amber px-2.5 sm:px-3 text-xs rounded-2xl animate-pulse"
+              class="kt-btn kt-btn-amber px-2.5 text-xs rounded-2xl animate-pulse"
             >
               <span>✨</span>
-              <span data-ref="mini-event-title" class="max-w-[130px] sm:max-w-[200px] truncate">Event</span>
+              <span data-ref="mini-event-title" class="max-w-[120px] sm:max-w-[180px] truncate">Event</span>
             </button>
           </div>
         </div>
 
-        <div class="pointer-events-auto flex items-center gap-1 sm:gap-1.5">
+        <!-- Top-Right Cluster: Money + Speed + Camera + Utility Icons -->
+        <div class="pointer-events-auto flex flex-wrap items-center gap-1 sm:gap-1.5 justify-end">
+          <div class="kt-pill rounded-2xl px-3 py-1.5 min-h-[44px] flex items-center text-xs sm:text-sm font-black text-emerald-800 whitespace-nowrap" data-testid="hud-money">
+            <span data-ref="money-text">¥ 25,000</span>
+          </div>
+
+          <div class="kt-pill rounded-2xl p-0.5 flex items-center gap-0.5" role="group" aria-label="Simulation speed">
+            <button type="button" data-ref="speed-1" data-testid="btn-speed-1x" class="kt-touch px-2.5 rounded-xl border text-xs font-black transition cursor-pointer">1x</button>
+            <button type="button" data-ref="speed-2" data-testid="btn-speed-2x" class="kt-touch px-2.5 rounded-xl border text-xs font-black transition cursor-pointer">2x</button>
+            <button type="button" data-ref="speed-0" data-testid="btn-speed-pause" class="kt-touch px-2.5 rounded-xl border text-xs font-black transition cursor-pointer">⏸</button>
+          </div>
+
           <button type="button" data-ref="btn-cam-1f" data-testid="btn-cam-1f" class="kt-btn kt-btn-cream px-2.5 text-xs rounded-2xl">1F</button>
           <button type="button" data-ref="btn-cam-top" data-testid="btn-cam-top" class="kt-btn kt-btn-cream px-2.5 text-xs rounded-2xl">⬆</button>
           <button type="button" data-ref="btn-prestige" data-testid="btn-open-prestige" class="hidden kt-btn kt-btn-amber px-2.5 text-xs rounded-2xl">🏙️</button>
-          <button type="button" data-ref="btn-almanac" data-testid="btn-open-almanac" class="kt-btn kt-btn-cream px-2.5 sm:px-3 text-xs rounded-2xl">
+          <button type="button" data-ref="btn-almanac" data-testid="btn-open-almanac" class="kt-btn kt-btn-cream px-2.5 text-xs rounded-2xl">
             <span>📖</span>
-            <span class="hidden md:inline" data-label="almanac">Almanac</span>
+            <span class="hidden xl:inline" data-label="almanac">Almanac</span>
           </button>
-          <button type="button" data-ref="btn-postcard" data-testid="btn-open-postcard" class="kt-btn kt-btn-cream px-2.5 sm:px-3 text-xs rounded-2xl">
+          <button type="button" data-ref="btn-postcard" data-testid="btn-open-postcard" class="kt-btn kt-btn-cream px-2.5 text-xs rounded-2xl">
             <span>📷</span>
-            <span class="hidden md:inline" data-label="postcard">Postcard</span>
+            <span class="hidden xl:inline" data-label="postcard">Postcard</span>
           </button>
-          <button type="button" data-ref="btn-settings" data-testid="btn-open-settings" class="kt-btn kt-btn-cream px-2.5 sm:px-3 text-xs rounded-2xl">
+          <button type="button" data-ref="btn-settings" data-testid="btn-open-settings" class="kt-btn kt-btn-cream px-2.5 text-xs rounded-2xl">
             <span>⚙️</span>
-            <span class="hidden md:inline" data-label="settings">Menu</span>
+            <span class="hidden xl:inline" data-label="settings">Menu</span>
           </button>
         </div>
       </div>
