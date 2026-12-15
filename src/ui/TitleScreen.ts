@@ -24,7 +24,7 @@ export class TitleScreen {
     this.callbacks = callbacks;
     this.element = document.createElement('div');
     this.element.className =
-      'fixed inset-0 z-40 flex flex-col justify-between overflow-hidden kt-safe-top kt-safe-bottom bg-gradient-to-b from-sky-400 via-sky-200 to-amber-50';
+      'fixed inset-0 z-40 flex flex-col justify-between overflow-hidden kt-safe-top kt-safe-bottom bg-transparent';
     this.element.setAttribute('data-testid', 'title-screen');
 
     this.unsubscribeLang = onLangChange(() => {
@@ -66,14 +66,10 @@ export class TitleScreen {
 
   private renderBackdrop(): string {
     return `
-      <div class="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
-        <img
-          src="./assets/art/title_bg.jpg"
-          alt=""
-          class="w-full h-full object-cover object-bottom select-none"
-          draggable="false"
-        />
-      </div>
+      <div
+        class="pointer-events-none absolute inset-0 bg-gradient-to-b from-sky-900/15 via-transparent to-slate-950/35"
+        aria-hidden="true"
+      ></div>
     `;
   }
 

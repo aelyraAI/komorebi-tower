@@ -1,0 +1,213 @@
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
+
+export const SLOT_3D = 2.6;
+export const FLOOR_3D = 2.4;
+export const DEPTH_3D = 2.0;
+
+export function slotTo3dX(slotX: number, plotWidth: number): number {
+  return (slotX - plotWidth * 0.5) * SLOT_3D;
+}
+
+export function floorTo3dBottomY(floorIndex: number): number {
+  if (floorIndex < 0) {
+    return floorIndex * FLOOR_3D - 0.16;
+  }
+  return (floorIndex - 1) * FLOOR_3D;
+}
+
+export function floorTo3dCenterY(floorIndex: number): number {
+  return floorTo3dBottomY(floorIndex) + FLOOR_3D * 0.5;
+}
+
+export function chibiPrefabForRole(role: string): string {
+  const r = role.toLowerCase();
+  if (r.includes('vip') || r.includes('vlogger') || r.includes('kritik') || r.includes('exec')) {
+    return 'Chibi_vip';
+  }
+  if (r.includes('barista') || r.includes('chef') || r.includes('baker') || r.includes('kasir')) {
+    return 'Chibi_barista';
+  }
+  if (r.includes('office') || r.includes('kantor') || r.includes('dev') || r.includes('analyst')) {
+    return 'Chibi_office';
+  }
+  if (r.includes('gamer') || r.includes('arcade') || r.includes('pelajar')) {
+    return 'Chibi_gamer';
+  }
+  if (r.includes('worker') || r.includes('arsitek') || r.includes('teknisi')) {
+    return 'Chibi_worker';
+  }
+  return 'Chibi_resident';
+}
+
+export class ThreeToonKit {
+  public readonly gradientMap: THREE.DataTexture;
+  public readonly inkMaterial: THREE.MeshBasicMaterial;
+  public readonly glassMaterial: THREE.MeshPhysicalMaterial;
+
+  private prefabs = new Map<string, THREE.Object3D>();
+  private toonMaterialCache = new Map<string, THREE.MeshToonMaterial>();
+  private emissiveMaterialCache = new Map<string, THREE.MeshBasicMaterial>();
+  private loaded = false;
+
+  constructor() {
+    const ramp = new Uint8Array([
+      148, 148, 148, 255,
+      224, 224, 224, 255,
+      255, 255, 255, 255,
+    ]);
+    this.gradientMap = new THREE.DataTexture(ramp, 3, 1, THREE.RGBAFormat);
+    this.gradientMap.minFilter = THREE.NearestFilter;
+    this.gradientMap.magFilter = THREE.NearestFilter;
+    this.gradientMap.generateMipmaps = false;
+    this.gradientMap.needsUpdate = true;
+
+    this.inkMaterial = new THREE.MeshBasicMaterial({
+      color: 0x261a14,
+      side: THREE.FrontSide,
+    });
+
+    this.glassMaterial = new THREE.MeshPhysicalMaterial({
+      color: 0xbfe9ff,
+      transparent: true,
+      opacity: 0.34,
+      roughness: 0.08,
+      metalness: 0.05,
+      depthWrite: false,
+    });
+  }
+
+  public isLoaded(): boolean {
+    return this.loaded;
+  }
+
+  public async load(url = './assets/models/komorebi_kit.glb'): Promise<void> {
+    if (this.loaded) return;
+    const loader = new GLTFLoader();
+    const gltf = await loader.loadAsync(url);
+
+    for (const child of gltf.scene.children) {
+      this.applyToonMaterials(child);
+      this.prefabs.set(child.name, child);
+    }
+    this.loaded = true;
+  }
+
+  private getToonMaterial(color: THREE.Color): THREE.MeshToonMaterial {
+    const hex = color.getHexString();
+    const existing = this.toonMaterialCache.get(hex);
+    if (existing) return existing;
+    const mat = new THREE.MeshToonMaterial({
+      color: color.clone(),
+      gradientMap: this.gradientMap,
+    });
+    this.toonMaterialCache.set(hex, mat);
+    return mat;
+  }
+
+  private getEmissiveMaterial(color: THREE.Color): THREE.MeshBasicMaterial {
+    const hex = color.getHexString();
+    const existing = this.emissiveMaterialCache.get(hex);
+    if (existing) return existing;
+    const mat = new THREE.MeshBasicMaterial({
+      color: color.clone(),
+    });
+    this.emissiveMaterialCache.set(hex, mat);
+    return mat;
+  }
+
+  private applyToonMaterials(root: THREE.Object3D): void {
+    root.traverse((obj) => {
+      if (!(obj instanceof THREE.Mesh) || !obj.material) return;
+      const src = obj.material as THREE.MeshStandardMaterial;
+      const matName = src.name || '';
+      const baseColor = src.color ? src.color.clone() : new THREE.Color(0xffffff);
+
+      if (matName.includes('InkOutline')) {
+        obj.material = this.inkMaterial;
+        obj.castShadow = false;
+        obj.receiveShadow = false;
+      } else if (matName.includes('Glass')) {
+        obj.material = this.glassMaterial;
+        obj.castShadow = false;
+        obj.receiveShadow = false;
+      } else if (
+        matName.includes('Bulb')
+        || matName.includes('Neon')
+        || matName.includes('ShaftLed')
+        || matName.includes('ExpressLed')
+      ) {
+        obj.material = this.getEmissiveMaterial(baseColor);
+        obj.castShadow = false;
+        obj.receiveShadow = false;
+      } else {
+        obj.material = this.getToonMaterial(baseColor);
+        obj.castShadow = true;
+        obj.receiveShadow = true;
+      }
+    });
+  }
+
+  public clonePrefab(name: string): THREE.Group | null {
+    const proto = this.prefabs.get(name);
+    if (!proto) return null;
+    const wrapper = new THREE.Group();
+    const cloned = proto.clone(true);
+    cloned.position.set(0, 0, 0);
+    wrapper.add(cloned);
+    return wrapper;
+  }
+
+  public getPrefabNames(): string[] {
+    return Array.from(this.prefabs.keys());
+  }
+
+  public dispose(): void {
+    this.gradientMap.dispose();
+    this.inkMaterial.dispose();
+    this.glassMaterial.dispose();
+    for (const m of this.toonMaterialCache.values()) m.dispose();
+    for (const m of this.emissiveMaterialCache.values()) m.dispose();
+    this.toonMaterialCache.clear();
+    this.emissiveMaterialCache.clear();
+    this.prefabs.clear();
+  }
+}
+
+export interface CanvasBadgeOptions {
+  text: string;
+  bgColor: string;
+  textColor: string;
+  borderColor?: string;
+  fontSize?: number;
+  width?: number;
+  height?: number;
+  radius?: number;
+}
+
+export function drawBadgeCanvas(canvas: HTMLCanvasElement, opts: CanvasBadgeOptions): void {
+  const w = opts.width ?? 256;
+  const h = opts.height ?? 64;
+  if (canvas.width !== w) canvas.width = w;
+  if (canvas.height !== h) canvas.height = h;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+
+  ctx.clearRect(0, 0, w, h);
+  const r = opts.radius ?? Math.min(20, h * 0.42);
+  ctx.beginPath();
+  ctx.roundRect(4, 4, w - 8, h - 8, r);
+  ctx.fillStyle = opts.bgColor;
+  ctx.fill();
+  if (opts.borderColor) {
+    ctx.lineWidth = 4;
+    ctx.strokeStyle = opts.borderColor;
+    ctx.stroke();
+  }
+
+  ctx.fillStyle = opts.textColor;
+  ctx.font = `800 ${opts.fontSize ?? 28}px "Nunito", "Segoe UI", sans-serif`;
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText(opts.text, w / 2, h / 2 + 1, w - 24);
+}

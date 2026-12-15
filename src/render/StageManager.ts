@@ -1,286 +1,487 @@
-import { Application, Container, Graphics, Text } from 'pixi.js';
+import * as THREE from 'three';
 import type { EngineSnapshot, RoomType } from '@core/types';
 import { ChibiRenderer } from './ChibiRenderer';
 import { ElevatorRenderer } from './ElevatorRenderer';
 import { FxPool } from './FxPool';
 import { SkyBackdrop } from './SkyBackdrop';
-import { preloadAnimeTextures } from './SpriteAssets';
 import {
-  FLOOR_HEIGHT,
-  SLOT_WIDTH,
+  FLOOR_3D,
+  SLOT_3D,
+  ThreeToonKit,
+  floorTo3dCenterY,
+  slotTo3dX,
+} from './ThreeToonKit';
+import {
   TowerRenderer,
-  floorToCenterY,
-  floorToTopY,
-  slotToWorldX,
+  type TowerHitAction,
   type TowerRendererCallbacks,
 } from './TowerRenderer';
 
+const MIN_ZOOM = 0.52;
+const MAX_ZOOM = 2.25;
+const DRAG_THRESHOLD_PX = 8;
+
+function buildTitleDemoSnapshot(tSec: number): EngineSnapshot {
+  const f1 = 1 + ((Math.sin(tSec * 0.55) + 1) * 0.5) * 3;
+  const walkA = 0.8 + ((Math.sin(tSec * 0.48) + 1) * 0.5) * 4.4;
+  const walkB = 5.2 - ((Math.sin(tSec * 0.42 + 1.1) + 1) * 0.5) * 4.2;
+  const walkC = 1.1 + ((Math.sin(tSec * 0.62 + 2.2) + 1) * 0.5) * 3.8;
+
+  return {
+    day: 7,
+    minuteOfDay: 10 * 60 + 25,
+    phase: 'morning',
+    weather: 'sakura',
+    speed: 1,
+    money: 48200,
+    starRating: 4,
+    population: 18,
+    powerUsed: 12,
+    powerCapacity: 24,
+    plotWidth: 6,
+    floors: [
+      { floorIndex: 1, built: true },
+      { floorIndex: 2, built: true },
+      { floorIndex: 3, built: true },
+      { floorIndex: 4, built: true },
+    ],
+    rooms: [
+      { id: 'd_lobby', type: 'lobby', floor: 1, startSlot: 0, widthSlots: 2, level: 2, tenantId: null, incidentActive: false },
+      { id: 'd_elev', type: 'elevator', floor: 1, startSlot: 2, widthSlots: 1, level: 2, tenantId: null, incidentActive: false },
+      { id: 'd_cafe', type: 'cafe', floor: 1, startSlot: 3, widthSlots: 2, level: 2, tenantId: null, incidentActive: false },
+      { id: 'd_mini', type: 'minimarket', floor: 1, startSlot: 5, widthSlots: 1, level: 1, tenantId: null, incidentActive: false },
+      { id: 'd_apt', type: 'apartment', floor: 2, startSlot: 0, widthSlots: 2, level: 2, tenantId: 't1', incidentActive: false },
+      { id: 'd_off', type: 'office', floor: 2, startSlot: 3, widthSlots: 2, level: 2, tenantId: 't2', incidentActive: false },
+      { id: 'd_arc', type: 'arcade', floor: 3, startSlot: 0, widthSlots: 2, level: 1, tenantId: null, incidentActive: false },
+      { id: 'd_rest', type: 'restaurant', floor: 3, startSlot: 3, widthSlots: 2, level: 2, tenantId: null, incidentActive: false },
+      { id: 'd_pent', type: 'penthouse', floor: 4, startSlot: 0, widthSlots: 2, level: 2, tenantId: 't3', incidentActive: false },
+      { id: 'd_rgard', type: 'rooftop_garden', floor: 4, startSlot: 3, widthSlots: 2, level: 1, tenantId: null, incidentActive: false },
+      { id: 'd_rsign', type: 'rooftop_sign', floor: 4, startSlot: 5, widthSlots: 1, level: 1, tenantId: null, incidentActive: false },
+    ],
+    elevators: [
+      {
+        id: 'd_elev',
+        startSlot: 2,
+        isExpress: false,
+        level: 2,
+        currentFloorFloat: f1,
+        targetFloor: 4,
+        direction: 1,
+        doorTimerSec: 0,
+        capacity: 6,
+        passengers: ['c1', 'c2'],
+        queueByFloor: { 2: [{ chibiId: 'q1', toFloor: 4, waitedSec: 2 }] },
+      },
+    ],
+    chibis: [
+      { id: 'dc1', profileId: 'p1', name: 'Hana', role: 'worker', isResident: false, homeRoomId: null, state: 'walking', floor: 1, slotX: walkA, targetFloor: 1, targetSlotX: 5, targetRoomId: null, mood: 95, bubbleText: null, elevatorShaftId: null, escalatorPath: [], hairColor: '#8d6e63', outfitColor: '#f59e0b', hairStyle: 'bob', stayTimerSec: 5 },
+      { id: 'dc2', profileId: 'p2', name: 'Ren', role: 'barista', isResident: false, homeRoomId: null, state: 'walking', floor: 2, slotX: walkB, targetFloor: 2, targetSlotX: 1, targetRoomId: null, mood: 92, bubbleText: null, elevatorShaftId: null, escalatorPath: [], hairColor: '#1e293b', outfitColor: '#10b981', hairStyle: 'short', stayTimerSec: 5 },
+      { id: 'dc3', profileId: 'p3', name: 'Mika', role: 'gamer', isResident: true, homeRoomId: null, state: 'walking', floor: 3, slotX: walkC, targetFloor: 3, targetSlotX: 4, targetRoomId: null, mood: 96, bubbleText: null, elevatorShaftId: null, escalatorPath: [], hairColor: '#ec4899', outfitColor: '#6366f1', hairStyle: 'twin', stayTimerSec: 5 },
+      { id: 'dc4', profileId: 'p4', name: 'Sora', role: 'vip', isResident: false, homeRoomId: null, state: 'in_room', floor: 4, slotX: 1.0, targetFloor: 4, targetSlotX: 1.0, targetRoomId: null, mood: 99, bubbleText: null, elevatorShaftId: null, escalatorPath: [], hairColor: '#fbbf24', outfitColor: '#8b5cf6', hairStyle: 'long', stayTimerSec: 5 },
+    ],
+    chatterFeed: [],
+    activeMiniEvent: null,
+    pendingDailySummary: null,
+    unlockedSkins: ['cozy_brick', 'sakura_modern'],
+    activeFacadeSkin: 'cozy_brick',
+    almanac: [],
+    milestones: [],
+    cityGrantAvailable: false,
+    synergy: { rentBonus: 0, cafeMorningMultiplier: 1, noisePenaltyCount: 0, starBonus: 0 },
+    fxEvents: [],
+  };
+}
+
 export class StageManager {
-  private app: Application | null = null;
-  private world = new Container();
+  public readonly kit = new ThreeToonKit();
+  public skyBackdrop!: SkyBackdrop;
+  public towerRenderer!: TowerRenderer;
+  public elevatorRenderer!: ElevatorRenderer;
+  public chibiRenderer!: ChibiRenderer;
+  public fxPool!: FxPool;
 
-  private sky = new SkyBackdrop();
-  private tower: TowerRenderer;
-  private elevator = new ElevatorRenderer();
-  private chibis = new ChibiRenderer();
-  private fx = new FxPool();
+  private renderer!: THREE.WebGLRenderer;
+  private scene!: THREE.Scene;
+  private camera!: THREE.OrthographicCamera;
+  private raycaster = new THREE.Raycaster();
+  private ndc = new THREE.Vector2();
 
-  private cameraX = 640;
-  private cameraY = 520;
-  private cameraZoom = 1.0;
+  private container: HTMLElement | null = null;
+  private callbacks: TowerRendererCallbacks;
+  private onTick: ((dtSec: number) => EngineSnapshot) | null = null;
+  private rafId: number | null = null;
+  private lastTimestamp = 0;
+  private destroyed = false;
 
-  private isDragging = false;
-  private dragMoved = false;
-  private lastPointerX = 0;
-  private lastPointerY = 0;
-  private activePointers = new Map<number, { x: number; y: number }>();
-  private lastPinchDist = 0;
-
+  private titleBackdropMode = true;
   private lastSnapshot: EngineSnapshot | null = null;
-  private onTickCallback: ((dtSec: number) => EngineSnapshot) | null = null;
+
+  // Camera state in 3D world space (centered around X=0, ground Y=0)
+  private camX = 0;
+  private camY = 2.6;
+  private camZoom = 1.0;
+
+  // Pointer & pinch tracking
+  private activePointers = new Map<number, { x: number; y: number }>();
+  private primaryPointerId: number | null = null;
+  private downClientX = 0;
+  private downClientY = 0;
+  private lastClientX = 0;
+  private lastClientY = 0;
+  private dragTriggered = false;
+  private lastPinchDistance: number | null = null;
+  private resizeObserver: ResizeObserver | null = null;
 
   constructor(callbacks: TowerRendererCallbacks = {}) {
-    this.tower = new TowerRenderer(callbacks);
+    this.callbacks = callbacks;
   }
 
-  public async init(container: HTMLElement, onTick: (dtSec: number) => EngineSnapshot): Promise<void> {
-    this.onTickCallback = onTick;
-
-    const app = new Application();
-    await app.init({
-      resizeTo: container,
-      antialias: true,
-      background: '#73c2f6',
-      resolution: Math.min(window.devicePixelRatio || 1, 2),
-      autoDensity: true,
-      preserveDrawingBuffer: true,
-    });
-
-    this.app = app;
-    container.appendChild(app.canvas);
-    Object.assign(window, { __komorebiApp: app });
-
-    await preloadAnimeTextures();
-    this.sky.refreshArt();
-
-    this.world.label = 'WorldCamera';
-    this.world.addChild(
-      this.sky.groundContainer,
-      this.tower.container,
-      this.elevator.container,
-      this.chibis.container,
-      this.fx.container,
-    );
-
-    app.stage.addChild(this.sky.skyContainer, this.world, this.sky.weatherContainer);
-
-    this.resetCamera();
-    this.bindInput(app);
-    this.sky.resize(app.screen.width, app.screen.height);
-
-    app.renderer.on('resize', () => {
-      if (!this.app) return;
-      this.sky.resize(this.app.screen.width, this.app.screen.height);
+  public setTitleBackdropMode(enabled: boolean): void {
+    this.titleBackdropMode = enabled;
+    this.towerRenderer?.setShowcaseOnly(enabled);
+    if (enabled) {
+      this.camX = 0;
+      this.camY = 6.2;
+      this.camZoom = 0.88;
+    } else {
       this.resetCamera();
+    }
+  }
+
+  public async init(
+    container: HTMLElement,
+    onTick: (dtSec: number) => EngineSnapshot,
+  ): Promise<void> {
+    this.container = container;
+    this.onTick = onTick;
+
+    const width = Math.max(320, container.clientWidth || window.innerWidth);
+    const height = Math.max(240, container.clientHeight || window.innerHeight);
+
+    this.renderer = new THREE.WebGLRenderer({
+      antialias: true,
+      alpha: false,
+      preserveDrawingBuffer: true,
+      powerPreference: 'high-performance',
+    });
+    this.renderer.setSize(width, height);
+    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    this.renderer.outputColorSpace = THREE.SRGBColorSpace;
+    this.renderer.shadowMap.enabled = true;
+    this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    this.renderer.domElement.style.touchAction = 'none';
+    this.renderer.domElement.style.display = 'block';
+    this.renderer.domElement.style.width = '100%';
+    this.renderer.domElement.style.height = '100%';
+
+    container.replaceChildren(this.renderer.domElement);
+
+    this.scene = new THREE.Scene();
+    this.camera = new THREE.OrthographicCamera(-10, 10, 10, -10, 0.1, 140);
+
+    await this.kit.load('./assets/models/komorebi_kit.glb');
+
+    this.skyBackdrop = new SkyBackdrop(this.kit, this.scene);
+    this.towerRenderer = new TowerRenderer(this.kit, this.callbacks);
+    this.towerRenderer.setShowcaseOnly(this.titleBackdropMode);
+    this.elevatorRenderer = new ElevatorRenderer(this.kit);
+    this.chibiRenderer = new ChibiRenderer(this.kit);
+    this.fxPool = new FxPool();
+
+    this.scene.add(this.skyBackdrop.group);
+    this.scene.add(this.towerRenderer.group);
+    this.scene.add(this.elevatorRenderer.group);
+    this.scene.add(this.chibiRenderer.group);
+    this.scene.add(this.fxPool.group);
+
+    this.bindInputEvents();
+    this.bindResizeObserver();
+
+    if (this.titleBackdropMode) {
+      this.camX = 0;
+      this.camY = 6.2;
+      this.camZoom = 0.88;
+    } else {
+      this.resetCamera();
+    }
+    this.syncCameraMatrices();
+
+    Object.assign(window, {
+      __komorebiApp: {
+        renderer: this.renderer,
+        scene: this.scene,
+        camera: this.camera,
+      },
     });
 
-    app.ticker.add((ticker) => {
-      const dtSec = Math.min(0.1, ticker.deltaMS / 1000);
-      if (!this.onTickCallback) return;
-      const snap = this.onTickCallback(dtSec);
-      this.renderSnapshot(snap, dtSec);
-    });
+    this.lastTimestamp = performance.now();
+    this.startLoop();
+  }
+
+  private startLoop(): void {
+    const tickFrame = (now: number) => {
+      if (this.destroyed) return;
+      const dtSec = Math.min(0.05, Math.max(0.001, (now - this.lastTimestamp) / 1000));
+      this.lastTimestamp = now;
+
+      const liveSnap = this.onTick?.(dtSec);
+      const snapToRender = this.titleBackdropMode
+        ? buildTitleDemoSnapshot(now * 0.001)
+        : liveSnap;
+
+      if (snapToRender) {
+        this.lastSnapshot = snapToRender;
+        this.renderSnapshot(snapToRender, dtSec);
+      }
+
+      if (this.titleBackdropMode) {
+        this.camX = Math.sin(now * 0.00028) * 1.1;
+        this.camY = 6.1 + Math.cos(now * 0.00022) * 0.35;
+      }
+
+      this.syncCameraMatrices();
+      this.renderer.render(this.scene, this.camera);
+      this.rafId = window.requestAnimationFrame(tickFrame);
+    };
+
+    this.rafId = window.requestAnimationFrame(tickFrame);
   }
 
   public setInteractionState(activeTool: RoomType | null, selectedRoomId: string | null): void {
-    this.tower.setInteractionState(activeTool, selectedRoomId);
+    this.towerRenderer?.setInteractionState(activeTool, selectedRoomId);
   }
 
   public renderSnapshot(snap: EngineSnapshot, dtSec = 0): void {
     this.lastSnapshot = snap;
-    this.sky.setState(snap.phase, snap.weather, snap.minuteOfDay, snap.plotWidth);
-    this.sky.update(dtSec, this.cameraX, this.cameraY, this.cameraZoom);
-
-    this.tower.update(snap);
-    this.elevator.update(snap, dtSec);
-    this.chibis.update(snap, dtSec);
-    this.fx.processEvents(
+    this.skyBackdrop.update(snap.phase, snap.weather, snap.plotWidth, dtSec, this.camX, this.camY);
+    this.towerRenderer.update(snap, dtSec);
+    this.elevatorRenderer.update(snap, dtSec);
+    this.chibiRenderer.update(snap, dtSec);
+    this.fxPool.processEvents(
       snap.fxEvents,
-      (slotX) => slotToWorldX(slotX, snap.plotWidth),
-      (floor) => floorToCenterY(floor),
+      (slotX) => slotTo3dX(slotX, snap.plotWidth),
+      (fl) => floorTo3dCenterY(fl),
     );
-    this.fx.update(dtSec);
+    this.fxPool.update(dtSec);
+  }
 
-    this.world.position.set(this.cameraX, this.cameraY);
-    this.world.scale.set(this.cameraZoom);
+  private syncCameraMatrices(): void {
+    const w = this.container?.clientWidth || window.innerWidth;
+    const h = this.container?.clientHeight || window.innerHeight;
+    const aspect = Math.max(0.3, w / Math.max(1, h));
+
+    // Base visible world height tuned so landscape shows ~5.5 floors above BuildDock & portrait shows generous tower height
+    const isShortLandscape = h < 500;
+    const baseViewHeight = isShortLandscape ? 13.8 : aspect < 1 ? 22.0 : 15.8;
+    const halfH = (baseViewHeight * 0.5) / this.camZoom;
+    const halfW = halfH * aspect;
+
+    this.camera.left = -halfW;
+    this.camera.right = halfW;
+    this.camera.top = halfH;
+    this.camera.bottom = -halfH;
+    this.camera.updateProjectionMatrix();
+
+    // Gentle 2.5D isometric tilt so side cutaway shows tactile architectural depth
+    const tiltOffsetX = this.titleBackdropMode ? 1.8 : 1.15;
+    const tiltOffsetY = this.titleBackdropMode ? 1.7 : 1.45;
+    this.camera.position.set(this.camX + tiltOffsetX, this.camY + tiltOffsetY, 36);
+    this.camera.lookAt(this.camX, this.camY, 0);
   }
 
   public resetCamera(): void {
-    if (!this.app) return;
-    const w = this.app.screen.width;
-    const h = this.app.screen.height;
-    const plotPx = (this.lastSnapshot?.plotWidth ?? 6) * SLOT_WIDTH;
-    const maxFloor = this.lastSnapshot
-      ? this.lastSnapshot.floors.reduce((m, f) => (f.built && f.floorIndex > m ? f.floorIndex : m), 1)
-      : 1;
-    const isShortLandscape = h < 500;
-    const topReserve = isShortLandscape ? 64 : 84;
-    const bottomReserve = isShortLandscape ? 116 : 152;
-    const towerH = Math.max(220, maxFloor * FLOOR_HEIGHT + 80);
-    const availH = Math.max(150, h - topReserve - bottomReserve);
-    const fitW = (w * 0.74) / plotPx;
-    const fitH = availH / towerH;
-    this.cameraZoom = Math.max(0.42, Math.min(1.05, fitW, fitH));
-    this.cameraX = w * 0.5;
-    this.cameraY = h - bottomReserve;
+    const h = this.container?.clientHeight || window.innerHeight;
+    const w = this.container?.clientWidth || window.innerWidth;
+    const snap = this.lastSnapshot;
+    const builtFloors = snap?.floors.filter((f) => f.built).map((f) => f.floorIndex) ?? [1];
+    const maxF = Math.max(1, ...builtFloors);
+
+    this.camX = 0;
+    this.camZoom = w < 640 && h > 600 ? 0.92 : 1.0;
+
+    // Shift camera target downward slightly so Floor 1 clears the bottom BuildDock cleanly
+    if (h < 500) {
+      this.camY = Math.min(maxF * FLOOR_3D * 0.36 - 0.65, 2.8);
+    } else {
+      this.camY = Math.min(maxF * FLOOR_3D * 0.4 - 0.25, 4.0);
+    }
+    if (this.camera) {
+      this.syncCameraMatrices();
+    }
   }
 
   public focusFloor(floorIndex: number): void {
-    if (!this.app) return;
-    const h = this.app.screen.height;
-    const floorCenterWorldY = floorToCenterY(floorIndex);
-    this.cameraX = this.app.screen.width * 0.5;
-    this.cameraY = h * 0.54 - floorCenterWorldY * this.cameraZoom;
+    this.camY = floorTo3dCenterY(floorIndex);
+    this.clampCameraPosition();
+    this.syncCameraMatrices();
   }
 
   public async capturePostcardPng(): Promise<string> {
-    if (!this.app) return '';
-    const app = this.app;
-    const prevX = this.cameraX;
-    const prevY = this.cameraY;
-    const prevZoom = this.cameraZoom;
-
-    const snap = this.lastSnapshot;
-    const maxFloor = snap ? snap.floors.reduce((m, f) => (f.built && f.floorIndex > m ? f.floorIndex : m), 1) : 1;
-    const hasB1 = snap ? snap.floors.some((f) => f.floorIndex === -1 && f.built) : false;
-    const topWorldY = floorToTopY(maxFloor) - 48;
-    const botWorldY = hasB1 ? FLOOR_HEIGHT + 40 : 42;
-    const towerH = Math.max(240, botWorldY - topWorldY);
-    const towerW = ((snap?.plotWidth ?? 6) + 1.4) * SLOT_WIDTH;
-
-    const fitZoom = Math.min((app.screen.width * 0.9) / towerW, (app.screen.height * 0.84) / towerH, 1.15);
-    this.cameraZoom = Math.max(0.25, fitZoom);
-    this.cameraX = app.screen.width * 0.5;
-    this.cameraY = app.screen.height * 0.5 - ((topWorldY + botWorldY) * 0.5) * this.cameraZoom;
-
-    if (snap) {
-      this.renderSnapshot(snap, 0);
-    }
-
-    // Temporary Komorebi Tower postcard watermark badge
-    const badge = new Container();
-    const bg = new Graphics().roundRect(0, 0, 210, 32, 10).fill({ color: 0x0f172a, alpha: 0.78 });
-    const txt = new Text({
-      text: `KOMOREBI TOWER · DAY ${snap?.day ?? 1}`,
-      style: { fontFamily: 'Nunito, sans-serif', fontSize: 12, fontWeight: '900', fill: 0xfef3c7 },
-    });
-    txt.position.set(14, 8);
-    badge.addChild(bg, txt);
-    badge.position.set(app.screen.width - 226, app.screen.height - 48);
-    app.stage.addChild(badge);
-
-    app.renderer.render(app.stage);
-    const dataUrl = app.canvas.toDataURL('image/png');
-
-    app.stage.removeChild(badge);
-    badge.destroy({ children: true });
-
-    this.cameraX = prevX;
-    this.cameraY = prevY;
-    this.cameraZoom = prevZoom;
-    if (snap) {
-      this.renderSnapshot(snap, 0);
-    }
-    return dataUrl;
-  }
-
-  private bindInput(app: Application): void {
-    const canvas = app.canvas;
-    app.stage.eventMode = 'static';
-    app.stage.hitArea = app.screen;
-
-    canvas.addEventListener('contextmenu', (e) => e.preventDefault());
-
-    canvas.addEventListener('pointerdown', (e: PointerEvent) => {
-      this.activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
-      if (this.activePointers.size === 1) {
-        this.isDragging = true;
-        this.dragMoved = false;
-        this.lastPointerX = e.clientX;
-        this.lastPointerY = e.clientY;
-      } else if (this.activePointers.size === 2) {
-        this.isDragging = false;
-        const pts = Array.from(this.activePointers.values());
-        this.lastPinchDist = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y);
-      }
-    });
-
-    window.addEventListener('pointermove', (e: PointerEvent) => {
-      if (!this.activePointers.has(e.pointerId)) return;
-      this.activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
-
-      if (this.activePointers.size === 2) {
-        const pts = Array.from(this.activePointers.values());
-        const dist = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y);
-        if (this.lastPinchDist > 0) {
-          const factor = dist / this.lastPinchDist;
-          this.zoomBy(factor, (pts[0].x + pts[1].x) * 0.5, (pts[0].y + pts[1].y) * 0.5);
-        }
-        this.lastPinchDist = dist;
-        return;
-      }
-
-      if (this.isDragging) {
-        const dx = e.clientX - this.lastPointerX;
-        const dy = e.clientY - this.lastPointerY;
-        if (Math.hypot(dx, dy) > 4) this.dragMoved = true;
-        this.cameraX += dx;
-        this.cameraY += dy;
-        this.lastPointerX = e.clientX;
-        this.lastPointerY = e.clientY;
-      }
-    });
-
-    const endPointer = (e: PointerEvent) => {
-      this.activePointers.delete(e.pointerId);
-      if (this.activePointers.size < 2) this.lastPinchDist = 0;
-      if (this.activePointers.size === 0) this.isDragging = false;
-    };
-    window.addEventListener('pointerup', endPointer);
-    window.addEventListener('pointercancel', endPointer);
-
-    canvas.addEventListener(
-      'wheel',
-      (e: WheelEvent) => {
-        e.preventDefault();
-        const factor = e.deltaY < 0 ? 1.09 : 0.91;
-        this.zoomBy(factor, e.clientX, e.clientY);
-      },
-      { passive: false },
-    );
-  }
-
-  private zoomBy(factor: number, originX: number, originY: number): void {
-    const nextZoom = Math.max(0.35, Math.min(1.85, this.cameraZoom * factor));
-    const scaleRatio = nextZoom / this.cameraZoom;
-    this.cameraX = originX - (originX - this.cameraX) * scaleRatio;
-    this.cameraY = originY - (originY - this.cameraY) * scaleRatio;
-    this.cameraZoom = nextZoom;
+    this.renderer.render(this.scene, this.camera);
+    return this.renderer.domElement.toDataURL('image/png');
   }
 
   public wasDragGesture(): boolean {
-    return this.dragMoved;
+    return this.dragTriggered;
+  }
+
+  private clampCameraPosition(): void {
+    const plotW = (this.lastSnapshot?.plotWidth ?? 6) * SLOT_3D;
+    const maxPanX = plotW * 0.75 + 4;
+    this.camX = Math.max(-maxPanX, Math.min(maxPanX, this.camX));
+    this.camY = Math.max(-4.5, Math.min(48, this.camY));
+  }
+
+  private getPinchDistance(): number {
+    const pts = Array.from(this.activePointers.values());
+    if (pts.length < 2) return 0;
+    return Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y);
+  }
+
+  private handleTapAt(clientX: number, clientY: number): void {
+    if (this.titleBackdropMode || !this.renderer || !this.towerRenderer) return;
+    const rect = this.renderer.domElement.getBoundingClientRect();
+    if (rect.width <= 0 || rect.height <= 0) return;
+
+    this.ndc.x = ((clientX - rect.left) / rect.width) * 2 - 1;
+    this.ndc.y = -((clientY - rect.top) / rect.height) * 2 + 1;
+
+    this.raycaster.setFromCamera(this.ndc, this.camera);
+    const hits = this.raycaster.intersectObjects(this.towerRenderer.hitTargets, false);
+    if (hits.length === 0) return;
+
+    // Prioritize specific UI/plot/build_floor/room/empty_slot hits
+    for (const h of hits) {
+      const action = h.object.userData?.hitAction as TowerHitAction | undefined;
+      if (action) {
+        this.towerRenderer.handleHit(action);
+        return;
+      }
+    }
+  }
+
+  private onPointerDown = (e: PointerEvent): void => {
+    this.activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (this.activePointers.size === 1) {
+      this.primaryPointerId = e.pointerId;
+      this.downClientX = e.clientX;
+      this.downClientY = e.clientY;
+      this.lastClientX = e.clientX;
+      this.lastClientY = e.clientY;
+      this.dragTriggered = false;
+      this.lastPinchDistance = null;
+    } else if (this.activePointers.size === 2) {
+      this.dragTriggered = true;
+      this.lastPinchDistance = this.getPinchDistance();
+    }
+  };
+
+  private onPointerMove = (e: PointerEvent): void => {
+    if (!this.activePointers.has(e.pointerId)) return;
+    this.activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+
+    if (this.activePointers.size === 2) {
+      const dist = this.getPinchDistance();
+      if (this.lastPinchDistance && this.lastPinchDistance > 10) {
+        const factor = dist / this.lastPinchDistance;
+        this.camZoom = Math.max(MIN_ZOOM, Math.min(MAX_ZOOM, this.camZoom * factor));
+        this.syncCameraMatrices();
+      }
+      this.lastPinchDistance = dist;
+      this.dragTriggered = true;
+      return;
+    }
+
+    if (e.pointerId !== this.primaryPointerId || this.titleBackdropMode) return;
+
+    const totalMoved = Math.hypot(e.clientX - this.downClientX, e.clientY - this.downClientY);
+    if (totalMoved > DRAG_THRESHOLD_PX) {
+      this.dragTriggered = true;
+    }
+
+    if (this.dragTriggered) {
+      const dxPx = e.clientX - this.lastClientX;
+      const dyPx = e.clientY - this.lastClientY;
+      const h = Math.max(1, this.container?.clientHeight || window.innerHeight);
+      const worldPerPx = (this.camera.top - this.camera.bottom) / h;
+
+      this.camX -= dxPx * worldPerPx;
+      this.camY += dyPx * worldPerPx;
+      this.clampCameraPosition();
+      this.syncCameraMatrices();
+    }
+
+    this.lastClientX = e.clientX;
+    this.lastClientY = e.clientY;
+  };
+
+  private onPointerUp = (e: PointerEvent): void => {
+    const wasPrimary = e.pointerId === this.primaryPointerId && this.activePointers.size <= 1;
+    this.activePointers.delete(e.pointerId);
+    if (this.activePointers.size < 2) {
+      this.lastPinchDistance = null;
+    }
+    if (wasPrimary) {
+      if (!this.dragTriggered) {
+        this.handleTapAt(e.clientX, e.clientY);
+      }
+      this.primaryPointerId = null;
+    }
+  };
+
+  private onWheel = (e: WheelEvent): void => {
+    if (this.titleBackdropMode) return;
+    e.preventDefault();
+    const factor = e.deltaY < 0 ? 1.1 : 0.91;
+    this.camZoom = Math.max(MIN_ZOOM, Math.min(MAX_ZOOM, this.camZoom * factor));
+    this.syncCameraMatrices();
+  };
+
+  private bindInputEvents(): void {
+    const dom = this.renderer.domElement;
+    dom.addEventListener('pointerdown', this.onPointerDown);
+    window.addEventListener('pointermove', this.onPointerMove);
+    window.addEventListener('pointerup', this.onPointerUp);
+    window.addEventListener('pointercancel', this.onPointerUp);
+    dom.addEventListener('wheel', this.onWheel, { passive: false });
+  }
+
+  private bindResizeObserver(): void {
+    if (!this.container) return;
+    const onResize = () => {
+      if (!this.container || !this.renderer) return;
+      const w = Math.max(320, this.container.clientWidth || window.innerWidth);
+      const h = Math.max(240, this.container.clientHeight || window.innerHeight);
+      this.renderer.setSize(w, h);
+      this.syncCameraMatrices();
+    };
+    this.resizeObserver = new ResizeObserver(onResize);
+    this.resizeObserver.observe(this.container);
+    window.addEventListener('resize', onResize);
   }
 
   public destroy(): void {
-    this.sky.destroy();
-    this.tower.destroy();
-    this.elevator.destroy();
-    this.chibis.destroy();
-    this.fx.destroy();
-    if (this.app) {
-      this.app.destroy({ removeView: true, releaseGlobalResources: true });
-      this.app = null;
+    this.destroyed = true;
+    if (this.rafId !== null) {
+      window.cancelAnimationFrame(this.rafId);
+      this.rafId = null;
     }
+    this.resizeObserver?.disconnect();
+    const dom = this.renderer?.domElement;
+    if (dom) {
+      dom.removeEventListener('pointerdown', this.onPointerDown);
+      dom.removeEventListener('wheel', this.onWheel);
+    }
+    window.removeEventListener('pointermove', this.onPointerMove);
+    window.removeEventListener('pointerup', this.onPointerUp);
+    window.removeEventListener('pointercancel', this.onPointerUp);
+
+    this.skyBackdrop?.dispose();
+    this.towerRenderer?.dispose();
+    this.elevatorRenderer?.dispose();
+    this.chibiRenderer?.dispose();
+    this.fxPool?.dispose();
+    this.kit.dispose();
+    this.renderer?.dispose();
   }
 }

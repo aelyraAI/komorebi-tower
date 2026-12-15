@@ -1,5 +1,6 @@
-import { Container, Graphics, Text } from 'pixi.js';
+import * as THREE from 'three';
 import type { FxEvent } from '@core/types';
+import { drawBadgeCanvas } from './ThreeToonKit';
 
 interface FloatingTextSlot {
   active: boolean;
@@ -8,7 +9,8 @@ interface FloatingTextSlot {
   startX: number;
   startY: number;
   vy: number;
-  label: Text;
+  sprite: THREE.Sprite;
+  texture: THREE.CanvasTexture;
 }
 
 interface ParticleSlot {
@@ -17,73 +19,81 @@ interface ParticleSlot {
   duration: number;
   x: number;
   y: number;
+  z: number;
   vx: number;
   vy: number;
   gravity: number;
-  baseScale: number;
-  graphic: Graphics;
+  mesh: THREE.Mesh;
 }
 
-const MAX_TEXT_POOL = 36;
-const MAX_PARTICLE_POOL = 84;
+const MAX_TEXT_POOL = 32;
+const MAX_PARTICLE_POOL = 72;
 const MAX_SEEN_EVENTS = 250;
 
 export class FxPool {
-  public readonly container = new Container();
+  public readonly group = new THREE.Group();
 
   private textPool: FloatingTextSlot[] = [];
   private particlePool: ParticleSlot[] = [];
   private seenEventIds = new Set<string>();
   private seenQueue: string[] = [];
+  private sharedGeo = new THREE.SphereGeometry(0.11, 8, 8);
+  private sharedGoldMat = new THREE.MeshBasicMaterial({ color: 0xfde047, transparent: true });
+  private sharedDustMat = new THREE.MeshBasicMaterial({ color: 0xfef3c7, transparent: true });
+  private sharedAlertMat = new THREE.MeshBasicMaterial({ color: 0xef4444, transparent: true });
 
   constructor() {
-    this.container.label = 'FxPool';
+    this.group.name = 'FxPool';
     this.warmPools();
   }
 
   private warmPools(): void {
     for (let i = 0; i < MAX_TEXT_POOL; i++) {
-      const label = new Text({
-        text: '',
-        style: {
-          fontFamily: '"Nunito", "Segoe UI", sans-serif',
-          fontSize: 16,
-          fontWeight: '800',
-          fill: 0xfef08a,
-          stroke: { color: 0x1e293b, width: 3.5 },
-        },
+      const canvas = document.createElement('canvas');
+      drawBadgeCanvas(canvas, {
+        text: '+¥100',
+        bgColor: 'rgba(15, 23, 42, 0.85)',
+        textColor: '#fef08a',
+        borderColor: '#f59e0b',
+        fontSize: 30,
+        width: 192,
+        height: 56,
       });
-      label.anchor.set(0.5);
-      label.visible = false;
-      this.container.addChild(label);
+      const texture = new THREE.CanvasTexture(canvas);
+      texture.colorSpace = THREE.SRGBColorSpace;
+      const sprite = new THREE.Sprite(
+        new THREE.SpriteMaterial({ map: texture, transparent: true, depthTest: false }),
+      );
+      sprite.scale.set(1.85, 0.54, 1);
+      sprite.visible = false;
+      this.group.add(sprite);
       this.textPool.push({
         active: false,
         elapsed: 0,
         duration: 1.15,
         startX: 0,
         startY: 0,
-        vy: -38,
-        label,
+        vy: 1.65,
+        sprite,
+        texture,
       });
     }
 
     for (let i = 0; i < MAX_PARTICLE_POOL; i++) {
-      const graphic = new Graphics()
-        .circle(0, 0, 4)
-        .fill(0xfde047);
-      graphic.visible = false;
-      this.container.addChild(graphic);
+      const mesh = new THREE.Mesh(this.sharedGeo, this.sharedGoldMat);
+      mesh.visible = false;
+      this.group.add(mesh);
       this.particlePool.push({
         active: false,
         elapsed: 0,
         duration: 0.7,
         x: 0,
         y: 0,
+        z: 1.1,
         vx: 0,
         vy: 0,
         gravity: 0,
-        baseScale: 1,
-        graphic,
+        mesh,
       });
     }
   }
@@ -94,161 +104,127 @@ export class FxPool {
     floorToCenterY: (floor: number) => number,
   ): void {
     for (const ev of events) {
-      if (this.seenEventIds.has(ev.id)) {
-        continue;
-      }
+      if (this.seenEventIds.has(ev.id)) continue;
       this.seenEventIds.add(ev.id);
       this.seenQueue.push(ev.id);
       if (this.seenQueue.length > MAX_SEEN_EVENTS) {
-        const oldest = this.seenQueue.shift();
-        if (oldest) {
-          this.seenEventIds.delete(oldest);
-        }
+        const old = this.seenQueue.shift();
+        if (old) this.seenEventIds.delete(old);
       }
 
       const wx = slotToX(ev.slotX);
       const wy = floorToCenterY(ev.floor);
 
       if (ev.type === 'coin') {
-        const amount = ev.value ?? 0;
-        const text = ev.text ?? (amount > 0 ? `+¥${amount.toLocaleString()}` : '+¥');
-        this.spawnFloatingText(wx, wy - 16, text, 0xfde047);
-        this.spawnBurst(wx, wy - 8, 5, 0xfacc15, 48, 30);
+        this.spawnText(wx, wy + 0.4, `+¥${ev.value ?? 100}`, '#14532d', '#fef08a', '#fbbf24');
+        this.spawnBurst(wx, wy + 0.3, 6, this.sharedGoldMat);
       } else if (ev.type === 'star') {
-        const text = ev.text ?? '★ +Star!';
-        this.spawnFloatingText(wx, wy - 20, text, 0xf9a8d4);
-        this.spawnBurst(wx, wy - 12, 8, 0xf472b6, 64, 10);
+        this.spawnText(wx, wy + 0.6, ev.text ?? '★ RANK UP!', '#7c2d12', '#fef08a', '#f97316');
+        this.spawnBurst(wx, wy + 0.4, 10, this.sharedGoldMat);
       } else if (ev.type === 'scaffolding') {
-        this.spawnDustBurst(wx, wy + 18, 10);
+        this.spawnBurst(wx, wy, 7, this.sharedDustMat);
       } else if (ev.type === 'alert') {
-        this.spawnFloatingText(wx, wy - 22, ev.text ?? '!', 0xfca5a5);
+        this.spawnText(wx, wy + 0.5, ev.text ?? '⚠', '#7f1d1d', '#fecaca', '#ef4444');
+        this.spawnBurst(wx, wy + 0.4, 5, this.sharedAlertMat);
       }
     }
   }
 
-  public spawnFloatingText(x: number, y: number, text: string, colorHex: number): void {
+  private spawnText(
+    x: number,
+    y: number,
+    text: string,
+    bgColor: string,
+    textColor: string,
+    borderColor: string,
+  ): void {
     const slot = this.textPool.find((s) => !s.active) ?? this.textPool[0];
     if (!slot) return;
-
+    const canvas = slot.texture.image as HTMLCanvasElement;
+    drawBadgeCanvas(canvas, {
+      text,
+      bgColor,
+      textColor,
+      borderColor,
+      fontSize: 30,
+      width: 220,
+      height: 58,
+    });
+    slot.texture.needsUpdate = true;
     slot.active = true;
     slot.elapsed = 0;
     slot.duration = 1.2;
     slot.startX = x;
     slot.startY = y;
-    slot.vy = -42;
-
-    slot.label.text = text;
-    slot.label.style.fill = colorHex;
-    slot.label.position.set(x, y);
-    slot.label.alpha = 1;
-    slot.label.scale.set(0.85);
-    slot.label.visible = true;
+    slot.vy = 1.65;
+    slot.sprite.position.set(x, y, 1.35);
+    slot.sprite.visible = true;
+    (slot.sprite.material as THREE.SpriteMaterial).opacity = 1;
   }
 
-  public spawnBurst(
-    x: number,
-    y: number,
-    count: number,
-    colorHex: number,
-    speed: number,
-    gravity: number,
-  ): void {
+  private spawnBurst(x: number, y: number, count: number, mat: THREE.MeshBasicMaterial): void {
     let spawned = 0;
-    for (const slot of this.particlePool) {
-      if (slot.active) continue;
-      const angle = -Math.PI * 0.15 - Math.random() * Math.PI * 0.7;
-      const mag = speed * (0.55 + Math.random() * 0.65);
-
-      slot.active = true;
-      slot.elapsed = 0;
-      slot.duration = 0.55 + Math.random() * 0.35;
-      slot.x = x + (Math.random() - 0.5) * 14;
-      slot.y = y + (Math.random() - 0.5) * 10;
-      slot.vx = Math.cos(angle) * mag;
-      slot.vy = Math.sin(angle) * mag;
-      slot.gravity = gravity;
-      slot.baseScale = 0.65 + Math.random() * 0.65;
-
-      slot.graphic.tint = colorHex;
-      slot.graphic.position.set(slot.x, slot.y);
-      slot.graphic.scale.set(slot.baseScale);
-      slot.graphic.alpha = 1;
-      slot.graphic.visible = true;
-
-      spawned++;
-      if (spawned >= count) break;
-    }
-  }
-
-  public spawnDustBurst(x: number, y: number, count: number): void {
-    let spawned = 0;
-    for (const slot of this.particlePool) {
-      if (slot.active) continue;
-      const dir = Math.random() < 0.5 ? -1 : 1;
-
-      slot.active = true;
-      slot.elapsed = 0;
-      slot.duration = 0.65 + Math.random() * 0.35;
-      slot.x = x + (Math.random() - 0.5) * 60;
-      slot.y = y + (Math.random() - 0.5) * 16;
-      slot.vx = dir * (18 + Math.random() * 34);
-      slot.vy = -(14 + Math.random() * 24);
-      slot.gravity = -8;
-      slot.baseScale = 1.2 + Math.random() * 0.9;
-
-      slot.graphic.tint = 0xe2e8f0;
-      slot.graphic.position.set(slot.x, slot.y);
-      slot.graphic.scale.set(slot.baseScale);
-      slot.graphic.alpha = 0.85;
-      slot.graphic.visible = true;
-
+    for (const p of this.particlePool) {
+      if (p.active) continue;
+      const angle = (spawned / Math.max(1, count)) * Math.PI * 2 + Math.random() * 0.4;
+      const spd = 1.6 + Math.random() * 1.8;
+      p.active = true;
+      p.elapsed = 0;
+      p.duration = 0.55 + Math.random() * 0.25;
+      p.x = x;
+      p.y = y;
+      p.z = 1.1 + Math.random() * 0.3;
+      p.vx = Math.cos(angle) * spd;
+      p.vy = Math.sin(angle) * spd + 1.2;
+      p.gravity = -4.8;
+      p.mesh.material = mat;
+      p.mesh.position.set(p.x, p.y, p.z);
+      p.mesh.scale.setScalar(1);
+      p.mesh.visible = true;
       spawned++;
       if (spawned >= count) break;
     }
   }
 
   public update(dtSec: number): void {
-    for (const slot of this.textPool) {
-      if (!slot.active) continue;
-      slot.elapsed += dtSec;
-      const t = slot.elapsed / slot.duration;
-      if (t >= 1) {
-        slot.active = false;
-        slot.label.visible = false;
+    for (const t of this.textPool) {
+      if (!t.active) continue;
+      t.elapsed += dtSec;
+      const ratio = t.elapsed / t.duration;
+      if (ratio >= 1) {
+        t.active = false;
+        t.sprite.visible = false;
         continue;
       }
-
-      const easeOut = 1 - (1 - t) * (1 - t);
-      slot.label.position.set(slot.startX, slot.startY + slot.vy * easeOut);
-      const popScale = t < 0.2 ? 0.85 + (t / 0.2) * 0.25 : 1.1 - (t - 0.2) * 0.12;
-      slot.label.scale.set(popScale);
-      slot.label.alpha = t > 0.65 ? Math.max(0, 1 - (t - 0.65) / 0.35) : 1;
+      t.sprite.position.y = t.startY + t.vy * t.elapsed;
+      (t.sprite.material as THREE.SpriteMaterial).opacity = Math.max(0, 1 - ratio * ratio);
     }
 
-    for (const slot of this.particlePool) {
-      if (!slot.active) continue;
-      slot.elapsed += dtSec;
-      const t = slot.elapsed / slot.duration;
-      if (t >= 1) {
-        slot.active = false;
-        slot.graphic.visible = false;
+    for (const p of this.particlePool) {
+      if (!p.active) continue;
+      p.elapsed += dtSec;
+      const ratio = p.elapsed / p.duration;
+      if (ratio >= 1) {
+        p.active = false;
+        p.mesh.visible = false;
         continue;
       }
-
-      slot.vy += slot.gravity * dtSec;
-      slot.x += slot.vx * dtSec;
-      slot.y += slot.vy * dtSec;
-      slot.graphic.position.set(slot.x, slot.y);
-      slot.graphic.alpha = 1 - t;
-      slot.graphic.scale.set(slot.baseScale * (1 - t * 0.45));
+      p.vy += p.gravity * dtSec;
+      p.x += p.vx * dtSec;
+      p.y += p.vy * dtSec;
+      p.mesh.position.set(p.x, p.y, p.z);
+      p.mesh.scale.setScalar(Math.max(0.05, 1 - ratio));
     }
   }
 
-  public destroy(): void {
-    this.seenEventIds.clear();
-    this.seenQueue.length = 0;
-    this.container.destroy({ children: true });
-    this.textPool.length = 0;
-    this.particlePool.length = 0;
+  public dispose(): void {
+    for (const t of this.textPool) {
+      t.texture.dispose();
+      (t.sprite.material as THREE.SpriteMaterial).dispose();
+    }
+    this.sharedGeo.dispose();
+    this.sharedGoldMat.dispose();
+    this.sharedDustMat.dispose();
+    this.sharedAlertMat.dispose();
   }
 }

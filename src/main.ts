@@ -77,6 +77,7 @@ async function bootstrap(): Promise<void> {
       hudBar.show();
       buildDock.show();
       tutorial.start();
+      stageManager.setTitleBackdropMode(false);
       stageManager.resetCamera();
       const snap = engine.getSnapshot();
       hudBar.update(snap);
@@ -95,6 +96,7 @@ async function bootstrap(): Promise<void> {
       hudBar.show();
       buildDock.show();
       tutorial.hide();
+      stageManager.setTitleBackdropMode(false);
       stageManager.resetCamera();
       const snap = engine.getSnapshot();
       hudBar.update(snap);
@@ -368,6 +370,7 @@ async function bootstrap(): Promise<void> {
       buildDock.hide();
       chatterFeed.close();
       tutorial.hide();
+      stageManager.setTitleBackdropMode(true);
       titleScreen.setSaveSummary(engine.exportSave());
       titleScreen.show();
     },

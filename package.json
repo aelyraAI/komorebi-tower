@@ -38,7 +38,7 @@
     "@capacitor/app": "^6.0.3",
     "@capacitor/core": "^6.2.4",
     "@capacitor/preferences": "^6.0.4",
-    "pixi.js": "^8.10.2"
+    "three": "^0.187.0"
   },
   "devDependencies": {
     "@capacitor/android": "^6.2.4",
@@ -46,6 +46,7 @@
     "@playwright/test": "^1.52.0",
     "@tailwindcss/vite": "^4.1.7",
     "@types/node": "^22.15.0",
+    "@types/three": "^0.187.0",
     "electron": "^45.7.0",
     "electron-builder": "^26.18.0",
     "tailwindcss": "^4.1.7",

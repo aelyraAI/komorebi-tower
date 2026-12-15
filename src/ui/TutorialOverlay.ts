@@ -87,7 +87,7 @@ export class TutorialOverlay {
       <aside class="pointer-events-auto flex items-end gap-2 max-w-md w-full kt-pop-in">
         <div class="shrink-0 -mb-1 drop-shadow-md">
           <img
-            src="./assets/art/chibi/hana_bust.png"
+            src="./assets/renders/hana_portrait.png"
             alt="Arsitek Hana"
             class="w-20 h-24 sm:w-24 sm:h-28 object-contain select-none"
             draggable="false"
