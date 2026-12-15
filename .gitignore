@@ -11,3 +11,6 @@ builds/
 playwright-report/
 test-results/
 android/local.properties
+*.env
+*.apk
+*.aab

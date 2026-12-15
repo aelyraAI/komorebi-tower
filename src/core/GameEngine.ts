@@ -8,7 +8,6 @@ import {
   FLOOR_BUILD_COST,
   INITIAL_MILESTONES,
   INITIAL_MONEY,
-  INITIAL_PLOT_WIDTH,
   ROOM_CATALOG,
   TENANT_CANDIDATES,
 } from './catalog';
@@ -234,7 +233,8 @@ export class GameEngine {
     if (!existing) return { ok: false, reason: 'ROOM_NOT_FOUND' };
     if (existing.level >= 3) return { ok: false, reason: 'MAX_LEVEL' };
 
-    const nextCost = ROOM_CATALOG[existing.type].levels[existing.level].upgradeCost;
+    const nextLevel = ROOM_CATALOG[existing.type].levels[existing.level as 1 | 2];
+    const nextCost = nextLevel.upgradeCost;
     if (this.money < nextCost) {
       return { ok: false, reason: 'INSUFFICIENT_FUNDS' };
     }

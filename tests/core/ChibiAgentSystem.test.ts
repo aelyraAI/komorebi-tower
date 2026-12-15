@@ -105,7 +105,7 @@ describe('ChibiAgentSystem (Task 5)', () => {
     const chibis = new ChibiAgentSystem(() => 0.3);
 
     // Spawn 18 visitors at 1F all wanting 5F so later riders wait > 12s (red queue)
-    const spawned = [];
+    const spawned: NonNullable<ReturnType<ChibiAgentSystem['spawnStreetVisitor']>>[] = [];
     for (let i = 0; i < 18; i++) {
       const a = chibis.spawnStreetVisitor(grid, 'afternoon', 'sunny', cafe5F.data!.room.id);
       if (a) spawned.push(a);
