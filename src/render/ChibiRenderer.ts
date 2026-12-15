@@ -87,16 +87,24 @@ export class ChibiRenderer {
     body.rect(1, -6, 3.5, 6).fill(0x334155);
     // Outfit torso (2-head chibi proportion)
     body.roundRect(-7, -18, 14, 13, 4).fill(outfitCol).stroke({ width: 1.4, color: 0x1e293b });
-    // Big anime head
-    body.circle(0, -28, 10.5).fill(hairCol);
-    body.circle(0, -26.5, 9).fill(0xffe5d0).stroke({ width: 1.4, color: 0x1e293b });
-    // Bangs
-    body.arc(0, -29, 9.5, Math.PI, 0).fill(hairCol);
-    // Expressive eyes
-    body.ellipse(-3.5, -26, 1.5, 2).fill(0x0f172a);
-    body.ellipse(3.5, -26, 1.5, 2).fill(0x0f172a);
-    body.circle(-4, -26.8, 0.6).fill(0xffffff);
-    body.circle(3, -26.8, 0.6).fill(0xffffff);
+    // Back hair (behind face)
+    body.circle(0, -28.5, 10.6).fill(hairCol);
+    // Warm anime face (in front of back hair)
+    body.circle(0, -26, 8.8).fill(0xffe4cc).stroke({ width: 1.4, color: 0x1e293b });
+    // Bangs (top crown only, never covering eyes/cheeks)
+    body.ellipse(0, -32.2, 8.6, 4.2).fill(hairCol);
+    body.circle(-5.5, -29.5, 3.2).fill(hairCol);
+    body.circle(5.5, -29.5, 3.2).fill(hairCol);
+    // Blush cheeks
+    body.ellipse(-5.2, -23.6, 1.8, 1.0).fill({ color: 0xfda4af, alpha: 0.85 });
+    body.ellipse(5.2, -23.6, 1.8, 1.0).fill({ color: 0xfda4af, alpha: 0.85 });
+    // Expressive anime eyes + sparkle
+    body.ellipse(-3.3, -25.6, 1.5, 2.0).fill(0x0f172a);
+    body.ellipse(3.3, -25.6, 1.5, 2.0).fill(0x0f172a);
+    body.circle(-3.8, -26.3, 0.65).fill(0xffffff);
+    body.circle(2.8, -26.3, 0.65).fill(0xffffff);
+    // Tiny smile
+    body.moveTo(-1.6, -22.2).quadraticCurveTo(0, -20.8, 1.6, -22.2).stroke({ width: 1.2, color: 0x9a3412 });
 
     const bubbleBg = new Graphics()
       .roundRect(-14, -56, 28, 16, 6)

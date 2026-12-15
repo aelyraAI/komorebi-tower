@@ -99,7 +99,10 @@ export class SettingsSaveModal {
             <button type="button" data-action="export-copy" class="kt-btn kt-btn-cream text-xs">${t('settings.exportCopy')}</button>
             <button type="button" data-action="export-download" class="kt-btn kt-btn-sky text-xs">${t('settings.exportDownload')}</button>
           </div>
-          <textarea data-ref="import-text" rows="2" placeholder="${t('settings.importPlaceholder')}" class="w-full rounded-xl border border-amber-200 p-2 text-xs font-mono bg-white text-slate-800"></textarea>
+          <label class="block text-[11px] font-bold text-slate-700">
+            <span class="sr-only">${t('settings.importBtn')}</span>
+            <textarea data-ref="import-text" aria-label="${t('settings.importBtn')}" rows="2" placeholder="${t('settings.importPlaceholder')}" class="w-full rounded-xl border border-amber-200 p-2 text-xs font-mono bg-white text-slate-800"></textarea>
+          </label>
           <div class="flex flex-wrap items-center justify-between gap-2">
             <button type="button" data-action="import-json" class="kt-btn kt-btn-amber text-xs">${t('settings.importBtn')}</button>
             <button type="button" data-action="to-title" class="kt-btn kt-btn-cream text-xs">${t('settings.toTitle')}</button>

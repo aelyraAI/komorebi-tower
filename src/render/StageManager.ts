@@ -77,6 +77,7 @@ export class StageManager {
     app.renderer.on('resize', () => {
       if (!this.app) return;
       this.sky.resize(this.app.screen.width, this.app.screen.height);
+      this.resetCamera();
     });
 
     app.ticker.add((ticker) => {
