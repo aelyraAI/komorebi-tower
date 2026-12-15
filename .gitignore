@@ -10,3 +10,4 @@ desktop/dist/
 builds/
 playwright-report/
 test-results/
+android/local.properties
