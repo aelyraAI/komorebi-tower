@@ -6,8 +6,8 @@
     "semantic_hash": ""
   },
   "android/app/capacitor.build.gradle": {
-    "mtime": 1797349341.7668166,
-    "seen": 1797349467.395812,
+    "mtime": 1797350587.0476139,
+    "seen": 1797350719.1409066,
     "ast_hash": "1f8862013776b7a3cba8006cd43258e1",
     "semantic_hash": ""
   },
@@ -36,8 +36,8 @@
     "semantic_hash": ""
   },
   "android/capacitor.settings.gradle": {
-    "mtime": 1797349341.7668166,
-    "seen": 1797349467.3958178,
+    "mtime": 1797350587.0476139,
+    "seen": 1797350719.1409135,
     "ast_hash": "33ed8a9bcb1cb579ff402e4441ceba0e",
     "semantic_hash": ""
   },
@@ -156,15 +156,15 @@
     "semantic_hash": ""
   },
   "src/render/ChibiRenderer.ts": {
-    "mtime": 1797349009.6084318,
-    "seen": 1797349467.3958342,
-    "ast_hash": "c974dbd26975031ed561cd3f7a7c0517",
+    "mtime": 1797350242.8278053,
+    "seen": 1797350719.1409297,
+    "ast_hash": "b04da2d100bb1a9c3b64fe8d673f494f",
     "semantic_hash": ""
   },
   "src/render/ElevatorRenderer.ts": {
-    "mtime": 1797349009.583366,
-    "seen": 1797349467.395835,
-    "ast_hash": "2837d9f14d9ce171d193839b3a41a81a",
+    "mtime": 1797350263.6807153,
+    "seen": 1797350719.1409304,
+    "ast_hash": "78651729eba67a9d0b865208aa3c25c7",
     "semantic_hash": ""
   },
   "src/render/FxPool.ts": {
@@ -174,21 +174,21 @@
     "semantic_hash": ""
   },
   "src/render/SkyBackdrop.ts": {
-    "mtime": 1797349062.5256908,
-    "seen": 1797349467.3958359,
-    "ast_hash": "91ccc6b42224ed6a974ce6da6c92da06",
+    "mtime": 1797350489.2343762,
+    "seen": 1797350719.1409318,
+    "ast_hash": "7f819bc8d0d6ff208e1c4afe2e199c2d",
     "semantic_hash": ""
   },
   "src/render/StageManager.ts": {
-    "mtime": 1797349286.0004282,
-    "seen": 1797349467.3958364,
-    "ast_hash": "8af003d1b3755aa85a9e9c45b43e6dd3",
+    "mtime": 1797350489.2973406,
+    "seen": 1797350719.1409335,
+    "ast_hash": "33b77863e5b35e8d1cfd3f058123f49b",
     "semantic_hash": ""
   },
   "src/render/TowerRenderer.ts": {
-    "mtime": 1797349009.5555246,
-    "seen": 1797349467.3958368,
-    "ast_hash": "df1c5f46705fd9c95a252e173efe01b7",
+    "mtime": 1797350547.6981342,
+    "seen": 1797350719.1409345,
+    "ast_hash": "4c6d5971885dad204dc7e74031d855bb",
     "semantic_hash": ""
   },
   "src/ui/AlmanacModal.ts": {
@@ -252,15 +252,15 @@
     "semantic_hash": ""
   },
   "src/ui/TitleScreen.ts": {
-    "mtime": 1797349181.6972466,
-    "seen": 1797349467.3958437,
-    "ast_hash": "a0dc3fa62d947813fe05958b6deec314",
+    "mtime": 1797350392.599131,
+    "seen": 1797350719.140942,
+    "ast_hash": "d59eff7a00cb4c766bc2263a09e2e1aa",
     "semantic_hash": ""
   },
   "src/ui/TutorialOverlay.ts": {
-    "mtime": 1797349181.7034507,
-    "seen": 1797349467.3958447,
-    "ast_hash": "ea8fbf1d1bbebb618d5a0b50276caac7",
+    "mtime": 1797350403.2032304,
+    "seen": 1797350719.1409426,
+    "ast_hash": "44ace17365b067dd233883b6b0315258",
     "semantic_hash": ""
   },
   "src/ui/chibiSvg.ts": {
@@ -609,6 +609,192 @@
     "mtime": 1797347817.7930253,
     "seen": 1797348874.654101,
     "ast_hash": "6b6bbc2474918933c69f5b2938bffcc2",
+    "semantic_hash": ""
+  },
+  "src/render/AnimeArtAtlas.ts": {
+    "mtime": 1797350420.979834,
+    "seen": 1797350719.1409285,
+    "ast_hash": "44fe47a38b24e6e4cafdced272d5f150",
+    "semantic_hash": ""
+  },
+  "src/render/SpriteAssets.ts": {
+    "mtime": 1797350489.1552901,
+    "seen": 1797350719.1409326,
+    "ast_hash": "0a53591c0a8976008b119ff9b5ff5718",
+    "semantic_hash": ""
+  },
+  "public/assets/art/chibi/barista.png": {
+    "mtime": 1797350169.0860698,
+    "seen": 1797350719.1409755,
+    "ast_hash": "06603f19827d64ed5c0cf70fa00d02f0",
+    "semantic_hash": ""
+  },
+  "public/assets/art/chibi/gamer.png": {
+    "mtime": 1797350169.0911186,
+    "seen": 1797350719.1409762,
+    "ast_hash": "cfee9e6d4886fdeeb1000dd88b61471c",
+    "semantic_hash": ""
+  },
+  "public/assets/art/chibi/hana_bust.png": {
+    "mtime": 1797350169.0992038,
+    "seen": 1797350719.1409764,
+    "ast_hash": "e90d0e6c016ffa4e6c1988f1e4eddfde",
+    "semantic_hash": ""
+  },
+  "public/assets/art/chibi/office.png": {
+    "mtime": 1797350169.0880845,
+    "seen": 1797350719.140977,
+    "ast_hash": "36881b58146a301683d6ddcbfbf481ec",
+    "semantic_hash": ""
+  },
+  "public/assets/art/chibi/resident.png": {
+    "mtime": 1797350169.0926242,
+    "seen": 1797350719.1409774,
+    "ast_hash": "ddef47bda23a6b67e849ca1a5541b45e",
+    "semantic_hash": ""
+  },
+  "public/assets/art/chibi/vip.png": {
+    "mtime": 1797350169.0895908,
+    "seen": 1797350719.1409779,
+    "ast_hash": "bf95baf21de7453249ce8cdb13ffba50",
+    "semantic_hash": ""
+  },
+  "public/assets/art/chibi/worker.png": {
+    "mtime": 1797350169.0846925,
+    "seen": 1797350719.140978,
+    "ast_hash": "412dcf6ab7d70f271e706eb512166cf1",
+    "semantic_hash": ""
+  },
+  "public/assets/art/day1_empty_scene.jpg": {
+    "mtime": 1797350148.7320051,
+    "seen": 1797350719.1409786,
+    "ast_hash": "ba99ec287fee6be5a28adb0a6aeaad4c",
+    "semantic_hash": ""
+  },
+  "public/assets/art/rooms/apartment.png": {
+    "mtime": 1797350110.920011,
+    "seen": 1797350719.140979,
+    "ast_hash": "5a9accefe1a8cbb7a1967d92d116e30e",
+    "semantic_hash": ""
+  },
+  "public/assets/art/rooms/apartment_2.png": {
+    "mtime": 1797350110.9235413,
+    "seen": 1797350719.1409795,
+    "ast_hash": "edeaa4744f8c3e08c2412c16dd2d30f5",
+    "semantic_hash": ""
+  },
+  "public/assets/art/rooms/cafe_lv1.png": {
+    "mtime": 1797350148.599765,
+    "seen": 1797350719.14098,
+    "ast_hash": "0c4d075b38cc1fcd0fe4fe322060a773",
+    "semantic_hash": ""
+  },
+  "public/assets/art/rooms/cafe_lv3.png": {
+    "mtime": 1797350148.603276,
+    "seen": 1797350719.1409805,
+    "ast_hash": "87c3f24ffcb700d6a10683c95d01f66a",
+    "semantic_hash": ""
+  },
+  "public/assets/art/rooms/crane_hook.png": {
+    "mtime": 1797350110.9538653,
+    "seen": 1797350719.140981,
+    "ast_hash": "007bee9f346f1eb2bb4d5058e0a36a2d",
+    "semantic_hash": ""
+  },
+  "public/assets/art/rooms/elevator_cab.png": {
+    "mtime": 1797350110.9493594,
+    "seen": 1797350719.1409814,
+    "ast_hash": "3e5ba5e4659e9f282f205d2220f202e1",
+    "semantic_hash": ""
+  },
+  "public/assets/art/rooms/elevator_door.png": {
+    "mtime": 1797350148.603276,
+    "seen": 1797350719.140982,
+    "ast_hash": "510c9b1926d114e5997e6eb7146cbe13",
+    "semantic_hash": ""
+  },
+  "public/assets/art/rooms/escalator_floor.png": {
+    "mtime": 1797350110.934185,
+    "seen": 1797350719.1409824,
+    "ast_hash": "41589e6a88ff9ffda90e20c1972e3c3c",
+    "semantic_hash": ""
+  },
+  "public/assets/art/rooms/komorebi_sign.png": {
+    "mtime": 1797350148.6047823,
+    "seen": 1797350719.1409829,
+    "ast_hash": "d7b9b63dfe36c06adcb42b6409b84096",
+    "semantic_hash": ""
+  },
+  "public/assets/art/rooms/lobby.png": {
+    "mtime": 1797350110.9104395,
+    "seen": 1797350719.1409833,
+    "ast_hash": "ecafcb3793415636e1038227a1921006",
+    "semantic_hash": ""
+  },
+  "public/assets/art/rooms/minimarket.png": {
+    "mtime": 1797350110.932662,
+    "seen": 1797350719.1409838,
+    "ast_hash": "c51ee8545b8f1de55831d3ab09a6c257",
+    "semantic_hash": ""
+  },
+  "public/assets/art/rooms/office.png": {
+    "mtime": 1797350110.9275796,
+    "seen": 1797350719.1409843,
+    "ast_hash": "803fe4c6152e1bdd9d7895552658d730",
+    "semantic_hash": ""
+  },
+  "public/assets/art/rooms/office_2.png": {
+    "mtime": 1797350110.9311173,
+    "seen": 1797350719.1409845,
+    "ast_hash": "6b1596cf144853609468b28fd83137a9",
+    "semantic_hash": ""
+  },
+  "public/assets/art/rooms/power_room.png": {
+    "mtime": 1797350110.9366941,
+    "seen": 1797350719.140985,
+    "ast_hash": "816f1e7b30268a53246774e399e4b017",
+    "semantic_hash": ""
+  },
+  "public/assets/art/rooms/rooftop_garden.png": {
+    "mtime": 1797350110.9412227,
+    "seen": 1797350719.1409855,
+    "ast_hash": "f97a4916a163871844c3385059d96f82",
+    "semantic_hash": ""
+  },
+  "public/assets/art/rooms/scaffolding.png": {
+    "mtime": 1797350110.947851,
+    "seen": 1797350719.1409862,
+    "ast_hash": "c59d441f4433781e0af08bb229a8716e",
+    "semantic_hash": ""
+  },
+  "public/assets/art/rooms/solar_roof.png": {
+    "mtime": 1797350110.9443085,
+    "seen": 1797350719.1409867,
+    "ast_hash": "2f326ceb04b7f0d052d888ff405fe6a2",
+    "semantic_hash": ""
+  },
+  "public/assets/art/rooms/storage_b1.png": {
+    "mtime": 1797350110.938713,
+    "seen": 1797350719.140987,
+    "ast_hash": "bdf1582301e59111547df06e8b742b14",
+    "semantic_hash": ""
+  },
+  "public/assets/art/side_left.png": {
+    "mtime": 1797350472.9139485,
+    "seen": 1797350719.1409874,
+    "ast_hash": "1f494aa4b4827b718fab05b9aae5a3e7",
+    "semantic_hash": ""
+  },
+  "public/assets/art/side_right.png": {
+    "mtime": 1797350472.9244041,
+    "seen": 1797350719.1409879,
+    "ast_hash": "bdb30b17c49f2e3bea4481a28d270f9d",
+    "semantic_hash": ""
+  },
+  "public/assets/art/title_bg.jpg": {
+    "mtime": 1797350472.8158739,
+    "seen": 1797350719.1409883,
+    "ast_hash": "5ec1f3696c11b2635d13dd178cf46b58",
     "semantic_hash": ""
   }
 }

@@ -1,5 +1,7 @@
-import { Container, FillGradient, Graphics } from 'pixi.js';
+import { Container, FillGradient, Graphics, Sprite } from 'pixi.js';
 import type { GamePhase, WeatherType } from '@core/types';
+import { getHouseArtTexture, getTreeArtTexture } from './AnimeArtAtlas';
+import { getArtTexture } from './SpriteAssets';
 
 interface CloudItem {
   graphic: Graphics;
@@ -142,7 +144,7 @@ export class SkyBackdrop {
 
   private groundGraphics = new Graphics();
   private lampGlowGraphics = new Graphics();
-  private treeGraphics = new Graphics();
+  private treeContainer = new Container();
 
   private lastPaletteKey = '';
 
@@ -160,12 +162,16 @@ export class SkyBackdrop {
       this.cityNearLayer,
     );
 
-    this.groundContainer.addChild(this.groundGraphics, this.treeGraphics, this.lampGlowGraphics);
+    this.groundContainer.addChild(this.groundGraphics, this.treeContainer, this.lampGlowGraphics);
 
     this.initStars();
     this.initClouds();
     this.initCitySilhouettes();
     this.initWeatherPools();
+    this.rebuildGround();
+  }
+
+  public refreshArt(): void {
     this.rebuildGround();
   }
 
@@ -447,23 +453,20 @@ export class SkyBackdrop {
       g.roundRect(sx + 38, 96 + (Math.abs(sx) % 4) * 12, 18, 6, 3).fill(0x5a4230);
     }
 
-    // Sidewalk & curb
+    // Sidewalk & asphalt foreground street (matching 03_gameplay_sideview.jpg)
     g.rect(-totalHalfSpan, 0, totalHalfSpan * 2, 14).fill(0xd6d3d1);
     g.rect(-totalHalfSpan, 0, totalHalfSpan * 2, 3).fill(0xf5f5f4);
     g.rect(-totalHalfSpan, 12, totalHalfSpan * 2, 3).fill(0x78716c);
 
-    // Paving tile seams on sidewalk
     for (let x = -totalHalfSpan; x < totalHalfSpan; x += 64) {
       g.moveTo(x, 0).lineTo(x, 14).stroke({ width: 1, color: 0xa8a29e });
     }
 
-    // Grassy verge flanking the tower plot
     const leftEdge = -halfPlot;
     const rightEdge = halfPlot;
     g.rect(-totalHalfSpan, -6, totalHalfSpan - halfPlot, 6).fill(0x65a30d);
     g.rect(rightEdge, -6, totalHalfSpan - halfPlot, 6).fill(0x65a30d);
 
-    // Street lamps flanking the tower
     const lampPositions = [leftEdge - 66, rightEdge + 66, leftEdge - 260, rightEdge + 260];
     this.lampGlowGraphics.clear();
     for (const lx of lampPositions) {
@@ -471,7 +474,6 @@ export class SkyBackdrop {
       g.roundRect(lx - 11, -98, 22, 8, 4).fill(0x475569);
       g.circle(lx, -90, 5).fill(0xfef08a);
 
-      // Warm night cone
       this.lampGlowGraphics
         .moveTo(lx - 6, -88)
         .lineTo(lx - 38, 0)
@@ -481,37 +483,6 @@ export class SkyBackdrop {
         .fill({ color: 0xfde047, alpha: 0.2 });
     }
 
-    // Cozy street bench on left
-    const bx = leftEdge - 125;
-    g.rect(bx - 18, -14, 36, 5).fill(0xb45309);
-    g.rect(bx - 16, -24, 32, 6).fill(0xd97706);
-    g.rect(bx - 15, -14, 4, 14).fill(0x334155);
-    g.rect(bx + 11, -14, 4, 14).fill(0x334155);
-
-    // Suburban Japanese town houses & utility poles flanking far left & right (02_day1_empty_plot.jpg)
-    const houses = [
-      { x: leftEdge - 460, w: 96, h: 72, wall: 0xfef3c7, roof: 0xb45309 },
-      { x: leftEdge - 340, w: 84, h: 64, wall: 0xe0f2fe, roof: 0x475569 },
-      { x: rightEdge + 260, w: 92, h: 76, wall: 0xffe4e6, roof: 0xbe123c },
-      { x: rightEdge + 375, w: 102, h: 68, wall: 0xfef3c7, roof: 0x0f766e },
-    ];
-    for (const h of houses) {
-      g.rect(h.x, -h.h - 6, h.w, h.h).fill(h.wall).stroke({ width: 1.5, color: 0x64748b });
-      g.poly([h.x - 6, -h.h - 6, h.x + h.w * 0.5, -h.h - 32, h.x + h.w + 6, -h.h - 6])
-        .fill(h.roof)
-        .stroke({ width: 1.5, color: 0x334155 });
-      g.rect(h.x + 14, -h.h + 14, 20, 20).fill(0xbae6fd).stroke({ width: 1.2, color: 0x475569 });
-      g.rect(h.x + h.w - 34, -h.h + 14, 20, 20).fill(0xbae6fd).stroke({ width: 1.2, color: 0x475569 });
-    }
-    // Utility poles & sagging power lines
-    for (const px of [leftEdge - 385, rightEdge + 230]) {
-      g.rect(px - 3, -145, 6, 145).fill(0x64748b);
-      g.rect(px - 16, -135, 32, 4).fill(0x475569);
-      g.moveTo(px - 14, -135)
-        .quadraticCurveTo(px - 90, -118, px - 170, -134)
-        .stroke({ width: 1.2, color: 0x475569, alpha: 0.65 });
-    }
-
     this.rebuildTrees();
   }
 
@@ -519,30 +490,64 @@ export class SkyBackdrop {
     const plotPx = this.currentPlotWidth * 128;
     const halfPlot = plotPx / 2;
     const isSakura = this.currentWeather === 'sakura';
-    const leafMain = isSakura ? 0xf9a8d4 : 0x4ade80;
-    const leafShade = isSakura ? 0xf472b6 : 0x22c55e;
-    const leafLight = isSakura ? 0xfce7f3 : 0x86efac;
+    const isNight = this.currentPhase === 'night' || this.currentPhase === 'evening';
 
-    const tg = this.treeGraphics;
-    tg.clear();
+    const old = this.treeContainer.removeChildren();
+    for (const child of old) child.destroy({ children: true });
+
+    // Illustrated side streetscape wings from 03_gameplay_sideview.jpg
+    const leftWingTex = getArtTexture('scene_side_left');
+    const rightWingTex = getArtTexture('scene_side_right');
+    if (leftWingTex && rightWingTex) {
+      const wingL = new Sprite(leftWingTex);
+      wingL.anchor.set(1, 0.905);
+      wingL.position.set(-halfPlot - 8, 14);
+      wingL.width = 185;
+      wingL.height = 290;
+      wingL.tint = isNight ? 0x64748b : 0xffffff;
+
+      const wingR = new Sprite(rightWingTex);
+      wingR.anchor.set(0, 0.905);
+      wingR.position.set(halfPlot + 8, 14);
+      wingR.width = 185;
+      wingR.height = 290;
+      wingR.tint = isNight ? 0x64748b : 0xffffff;
+
+      this.treeContainer.addChild(wingL, wingR);
+    }
+
+    // Cel-shaded anime houses & extra trees farther out beyond the side wings
+    const houseConfigs: Array<{ x: number; v: 0 | 1 }> = [
+      { x: -halfPlot - 360, v: 0 },
+      { x: -halfPlot - 520, v: 1 },
+      { x: halfPlot + 235, v: 1 },
+      { x: halfPlot + 395, v: 0 },
+    ];
+    for (const hc of houseConfigs) {
+      const hTex = getHouseArtTexture(hc.v, isNight);
+      const hSp = new Sprite(hTex);
+      hSp.anchor.set(0, 1);
+      hSp.position.set(hc.x, 4);
+      hSp.width = 138;
+      hSp.height = 120;
+      this.treeContainer.addChild(hSp);
+    }
 
     const treePositions = [
-      { x: -halfPlot - 185, s: 1.05 },
-      { x: -halfPlot - 335, s: 0.85 },
-      { x: halfPlot + 185, s: 1.0 },
-      { x: halfPlot + 340, s: 0.9 },
+      { x: -halfPlot - 320, s: 0.95, v: 0 as const },
+      { x: -halfPlot - 480, s: 0.88, v: 1 as const },
+      { x: halfPlot + 320, s: 0.95, v: 1 as const },
+      { x: halfPlot + 470, s: 0.88, v: 0 as const },
     ];
-
     for (const tp of treePositions) {
-      const s = tp.s;
-      const x = tp.x;
-      // Trunk
-      tg.rect(x - 7 * s, -68 * s, 14 * s, 68 * s).fill(0x7c4a2d);
-      // Canopy circles
-      tg.circle(x - 22 * s, -72 * s, 26 * s).fill(leafShade);
-      tg.circle(x + 22 * s, -70 * s, 24 * s).fill(leafShade);
-      tg.circle(x, -94 * s, 32 * s).fill(leafMain);
-      tg.circle(x - 8 * s, -104 * s, 18 * s).fill(leafLight);
+      const tTex = getTreeArtTexture(tp.v);
+      const tSp = new Sprite(tTex);
+      tSp.anchor.set(0.5, 1);
+      tSp.position.set(tp.x, 2);
+      tSp.scale.set(tp.s);
+      if (isSakura) tSp.tint = 0xfbcfe8;
+      else if (isNight) tSp.tint = 0x64748b;
+      this.treeContainer.addChild(tSp);
     }
   }
 

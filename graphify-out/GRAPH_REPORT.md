@@ -1,28 +1,28 @@
 # Graph Report - KomorebiTower  (2026-12-15)
 
 ## Corpus Check
-- 62 files · ~178,612 words
+- 64 files · ~244,861 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 19 file(s) not represented in the graph (top: .xml 10, (none) 3, .properties 2)
 
 ## Summary
-- 677 nodes · 1645 edges · 37 communities (22 shown, 15 thin omitted)
-- Extraction: 91% EXTRACTED · 9% INFERRED · 0% AMBIGUOUS · INFERRED: 146 edges (avg confidence: 0.84)
+- 698 nodes · 1719 edges · 31 communities (17 shown, 14 thin omitted)
+- Extraction: 92% EXTRACTED · 8% INFERRED · 0% AMBIGUOUS · INFERRED: 146 edges (avg confidence: 0.84)
 - Token cost: 0 input · 0 output
 
 ## Community Hubs (Navigation)
-- ModalStack
+- main.ts
 - TowerGrid
 - types.ts
 - bootstrap
-- EngineSnapshot
+- TowerRenderer.ts
 - AudioManager
 - Komorebi Tower — Visual Game Design Document (`DESIGN.md`)
 - SaveStorage.ts
-- SkyBackdrop
+- AnimeArtAtlas.ts
 - compilerOptions
 - package.json
-- BuildDock.ts
+- BuildDock
 - ExampleInstrumentedTest.java
 - devDependencies
 - scripts
@@ -34,13 +34,7 @@
 - dependencies
 - MainActivity.java
 - capacitor.config.ts
-- i18n.ts
-- t
-- HudBar
-- DailySummary
-- main.ts
-- ChatterFeed
-- .render
+- TitleScreen
 
 ## God Nodes (most connected - your core abstractions)
 1. `bootstrap()` - 82 edges
@@ -51,7 +45,7 @@
 6. `ModalStack` - 28 edges
 7. `ElevatorSystem` - 27 edges
 8. `t()` - 27 edges
-9. `RoomType` - 23 edges
+9. `RoomType` - 24 edges
 10. `ActionResult` - 22 edges
 
 ## Surprising Connections (you probably didn't know these)
@@ -61,35 +55,35 @@
   docs/superpowers/plans/2026-12-15-komorebi-tower-implementation.md → src/platform/AudioManager.ts
 - `Task 5: Chibi Agent AI, Traits, Mood & Chatter` --references--> `EscalatorSystem`  [INFERRED]
   docs/superpowers/plans/2026-12-15-komorebi-tower-implementation.md → src/core/EscalatorSystem.ts
+- `Task 10: Adaptive Anime UI (`ID/EN`), Tutorial Hana & All Retention Modals` --references--> `GameEngine`  [INFERRED]
+  docs/superpowers/plans/2026-12-15-komorebi-tower-implementation.md → src/core/GameEngine.ts
 - `Task 4: Vertical Logistics — Elevator SCAN Dispatcher & Escalator System` --references--> `TowerGrid`  [INFERRED]
   docs/superpowers/plans/2026-12-15-komorebi-tower-implementation.md → src/core/TowerGrid.ts
-- `Task 2: Core Data Types & Static Game Catalog` --references--> `RoomType`  [INFERRED]
-  docs/superpowers/plans/2026-12-15-komorebi-tower-implementation.md → src/core/types.ts
 
 ## Import Cycles
 - None detected.
 
-## Communities (37 total, 15 thin omitted)
+## Communities (31 total, 14 thin omitted)
 
-### Community 0 - "ModalStack"
-Cohesion: 0.16
-Nodes (4): ModalStack, PrestigeModal, PrestigeModalCallbacks, SettingsSaveModal
+### Community 0 - "main.ts"
+Cohesion: 0.06
+Nodes (34): DailySummary, EngineSnapshot, LanguageCode, AlmanacModal, renderChibiPortraitSvg(), DailySummaryModal, DailySummaryModalCallbacks, HudBar (+26 more)
 
 ### Community 1 - "TowerGrid"
 Cohesion: 0.07
 Nodes (23): Review Focus, Task 11: Playwright Multi-Viewport QA & `unslop-anything` Audit, Task 12: Play Store (Capacitor Android) + PC Desktop Build, GitHub & Build Hub Sync, Task 1: Project Scaffold, Git Repo, Tailwind & Vitest Setup, Task 2: Core Data Types & Static Game Catalog, Task 3: TowerGrid, Power Budget, Synergies & Critical Guards, Task 4: Vertical Logistics — Elevator SCAN Dispatcher & Escalator System, Task 5: Chibi Agent AI, Traits, Mood & Chatter (+15 more)
 
 ### Community 2 - "types.ts"
-Cohesion: 0.09
-Nodes (42): vitest, B1_BUILD_COST, CITY_GRANT_AMOUNT, CITY_GRANT_COOLDOWN_DAYS, DAY_END_MINUTE, DAY_REAL_SECONDS_1X, DAY_START_MINUTE, EXPAND_10_COST (+34 more)
+Cohesion: 0.07
+Nodes (48): vitest, B1_BUILD_COST, CITY_GRANT_AMOUNT, CITY_GRANT_COOLDOWN_DAYS, DAY_END_MINUTE, DAY_REAL_SECONDS_1X, DAY_START_MINUTE, EXPAND_10_COST (+40 more)
 
 ### Community 3 - "bootstrap"
-Cohesion: 0.08
-Nodes (10): Task 10: Adaptive Anime UI (`ID/EN`), Tutorial Hana & All Retention Modals, GameEngine, ActionResult, MiniEvent, SavePayloadV1, bootstrap(), SaveStorage, StorageBackend (+2 more)
+Cohesion: 0.10
+Nodes (8): GameEngine, ActionResult, FacadeSkinId, MiniEvent, bootstrap(), AlmanacModalCallbacks, ChatterFeed, TutorialOverlay
 
-### Community 4 - "EngineSnapshot"
-Cohesion: 0.09
-Nodes (20): pixi.js, EngineSnapshot, ChibiRenderer, ChibiVisual, parseHexColor(), ElevatorRenderer, STATUS_COLOR, FloatingTextSlot (+12 more)
+### Community 4 - "TowerRenderer.ts"
+Cohesion: 0.08
+Nodes (25): pixi.js, ChibiRenderer, ChibiVisual, ROLE_TEX_KEY, ElevatorRenderer, STATUS_COLOR, FloatingTextSlot, ParticleSlot (+17 more)
 
 ### Community 5 - "AudioManager"
 Cohesion: 0.06
@@ -100,12 +94,12 @@ Cohesion: 0.04
 Nodes (46): 0. Ringkasan Identitas & Peta Fitur, 1. Peta Arsitektur & Aliran Data (`src/core` ↔ `src/render` ↔ `src/ui`), 2.1 Konsep Visual Title Screen, 2.2 Konsep Visual Day 1: Tanah Kosong & Tutorial 4 Langkah, 2. Visual Fitur 1: UI Awal Game (Title Screen → Tanah Kosong Day 1), 3.1 Konsep Visual Gameplay Inti Side-View, 3.2 Struktur Grid Gedung (`B1` – `1F..NF` – `Rooftop`), 3.3 Tata Letak UI Adaptif: Landscape (PC/HP) vs Portrait (HP Satu Tangan) (+38 more)
 
 ### Community 7 - "SaveStorage.ts"
-Cohesion: 0.12
-Nodes (16): BrowserAndCapacitorBackend, CapacitorPreferencesLike, cloneJson(), CURRENT_SAVE_SCHEMA_VERSION, isPlainObject(), parseAndMigrateSave(), sanitizeAlmanac(), sanitizeElevators() (+8 more)
+Cohesion: 0.09
+Nodes (20): Task 10: Adaptive Anime UI (`ID/EN`), Tutorial Hana & All Retention Modals, SavePayloadV1, BrowserAndCapacitorBackend, CapacitorPreferencesLike, cloneJson(), CURRENT_SAVE_SCHEMA_VERSION, isPlainObject(), parseAndMigrateSave() (+12 more)
 
-### Community 8 - "SkyBackdrop"
-Cohesion: 0.14
-Nodes (9): CloudItem, lerpColor(), lerpNumber(), PHASE_PALETTES, RainDrop, SakuraPetal, SkyBackdrop, SkyPalette (+1 more)
+### Community 8 - "AnimeArtAtlas.ts"
+Cohesion: 0.10
+Nodes (23): drawAnimeWindow(), drawPendantLight(), drawPottedPlant(), drawRoomShell(), fillStrokeRect(), getChibiArtTexture(), getEmptyPlotArtTexture(), getHouseArtTexture() (+15 more)
 
 ### Community 9 - "compilerOptions"
 Cohesion: 0.10
@@ -114,10 +108,6 @@ Nodes (19): compilerOptions, allowImportingTsExtensions, baseUrl, isolatedModule
 ### Community 10 - "package.json"
 Cohesion: 0.12
 Nodes (15): main, name, private, type, version, @capacitor/android, @capacitor/app, @capacitor/core (+7 more)
-
-### Community 11 - "BuildDock.ts"
-Cohesion: 0.15
-Nodes (9): getStarUnlockRank(), RoomCategory, BuildDock, BuildDockCallbacks, CategoryFilter, ROOM_ICONS, ROOM_ORDER, formatFloorLabel() (+1 more)
 
 ### Community 13 - "devDependencies"
 Cohesion: 0.17
@@ -143,36 +133,20 @@ Nodes (3): { app, BrowserWindow }, path, electron
 Cohesion: 0.40
 Nodes (5): dependencies, @capacitor/app, @capacitor/core, @capacitor/preferences, pixi.js
 
-### Community 30 - "i18n.ts"
-Cohesion: 0.16
-Nodes (15): LanguageCode, LocalizedText, HudBarCallbacks, PHASE_ICON, WEATHER_ICON, DICTIONARY, formatClock(), getLang() (+7 more)
-
-### Community 31 - "t"
-Cohesion: 0.24
-Nodes (7): FacadeSkinId, AlmanacModal, AlmanacModalCallbacks, renderChibiPortraitSvg(), t(), TenantModalCallbacks, TutorialOverlayCallbacks
-
-### Community 33 - "DailySummary"
-Cohesion: 0.33
-Nodes (3): DailySummary, DailySummaryModal, DailySummaryModalCallbacks
-
-### Community 34 - "main.ts"
-Cohesion: 0.27
-Nodes (3): ModalEntry, PostcardModal, PostcardModalCallbacks
-
 ## Knowledge Gaps
-- **155 isolated node(s):** `config`, `{ app, BrowserWindow }`, `path`, `name`, `version` (+150 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 211 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **15 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **159 isolated node(s):** `config`, `{ app, BrowserWindow }`, `path`, `name`, `version` (+154 more)
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 214 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **14 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `Review Focus` connect `TowerGrid` to `FxPool`, `bootstrap`, `Komorebi Tower — Visual Game Design Document (`DESIGN.md`)`, `SaveStorage.ts`?**
-  _High betweenness centrality (0.136) - this node is a cross-community bridge._
+- **Why does `Review Focus` connect `TowerGrid` to `FxPool`, `Komorebi Tower — Visual Game Design Document (`DESIGN.md`)`, `SaveStorage.ts`?**
+  _High betweenness centrality (0.132) - this node is a cross-community bridge._
 - **Why does `Komorebi Tower Implementation Plan` connect `Komorebi Tower — Visual Game Design Document (`DESIGN.md`)` to `TowerGrid`?**
-  _High betweenness centrality (0.121) - this node is a cross-community bridge._
-- **Why does `bootstrap()` connect `bootstrap` to `HudBar`, `DailySummary`, `main.ts`, `ChatterFeed`, `EngineSnapshot`, `AudioManager`, `ModalStack`, `.render`, `BuildDock.ts`, `t`?**
-  _High betweenness centrality (0.113) - this node is a cross-community bridge._
+  _High betweenness centrality (0.118) - this node is a cross-community bridge._
+- **Why does `bootstrap()` connect `bootstrap` to `main.ts`, `types.ts`, `TowerRenderer.ts`, `AudioManager`, `SaveStorage.ts`, `BuildDock`, `TitleScreen`?**
+  _High betweenness centrality (0.108) - this node is a cross-community bridge._
 - **Are the 63 inferred relationships involving `bootstrap()` (e.g. with `.applyRewardedBonusOnSummary()` and `.buildFloor()`) actually correct?**
   _`bootstrap()` has 63 INFERRED edges - model-reasoned connections that need verification._
 - **Are the 4 inferred relationships involving `TowerGrid` (e.g. with `Task 3: TowerGrid, Power Budget, Synergies & Critical Guards` and `Task 4: Vertical Logistics — Elevator SCAN Dispatcher & Escalator System`) actually correct?**

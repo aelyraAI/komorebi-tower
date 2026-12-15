@@ -1,5 +1,4 @@
 import type { EngineSnapshot } from '@core/types';
-import { renderChibiPortraitSvg } from './chibiSvg';
 import { onLangChange, t } from './i18n';
 
 export interface TutorialOverlayCallbacks {
@@ -85,14 +84,19 @@ export class TutorialOverlay {
     const bodyKey = `tut.step${this.step}.body` as const;
 
     this.element.innerHTML = `
-      <aside class="pointer-events-auto kt-panel kt-pop-in rounded-3xl p-3 max-w-sm w-full flex items-start gap-2.5 border-amber-400">
-        <div class="shrink-0">
-          ${renderChibiPortraitSvg({ hairColor: '#6d4c3d', outfitColor: '#f97316', hardHat: true, size: 48 })}
+      <aside class="pointer-events-auto flex items-end gap-2 max-w-md w-full kt-pop-in">
+        <div class="shrink-0 -mb-1 drop-shadow-md">
+          <img
+            src="./assets/art/chibi/hana_bust.png"
+            alt="Arsitek Hana"
+            class="w-20 h-24 sm:w-24 sm:h-28 object-contain select-none"
+            draggable="false"
+          />
         </div>
 
-        <div class="flex-1 min-w-0">
+        <div class="flex-1 min-w-0 kt-panel rounded-3xl p-3 border-sky-300 shadow-xl">
           <div class="flex items-center justify-between gap-2">
-            <span class="text-[11px] font-black uppercase tracking-wide text-amber-800">
+            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-sky-500 text-white text-[10px] font-black uppercase tracking-wide">
               ${t('tut.speaker')} · ${t('tut.stepLabel', { step: this.step })}
             </span>
             <button

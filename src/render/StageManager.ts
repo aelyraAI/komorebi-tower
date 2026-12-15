@@ -4,6 +4,7 @@ import { ChibiRenderer } from './ChibiRenderer';
 import { ElevatorRenderer } from './ElevatorRenderer';
 import { FxPool } from './FxPool';
 import { SkyBackdrop } from './SkyBackdrop';
+import { preloadAnimeTextures } from './SpriteAssets';
 import {
   FLOOR_HEIGHT,
   SLOT_WIDTH,
@@ -58,6 +59,9 @@ export class StageManager {
     this.app = app;
     container.appendChild(app.canvas);
     Object.assign(window, { __komorebiApp: app });
+
+    await preloadAnimeTextures();
+    this.sky.refreshArt();
 
     this.world.label = 'WorldCamera';
     this.world.addChild(
@@ -120,8 +124,8 @@ export class StageManager {
       ? this.lastSnapshot.floors.reduce((m, f) => (f.built && f.floorIndex > m ? f.floorIndex : m), 1)
       : 1;
     const isShortLandscape = h < 500;
-    const topReserve = isShortLandscape ? 56 : 76;
-    const bottomReserve = isShortLandscape ? 116 : 144;
+    const topReserve = isShortLandscape ? 64 : 84;
+    const bottomReserve = isShortLandscape ? 116 : 152;
     const towerH = Math.max(220, maxFloor * FLOOR_HEIGHT + 80);
     const availH = Math.max(150, h - topReserve - bottomReserve);
     const fitW = (w * 0.74) / plotPx;

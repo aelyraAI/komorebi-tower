@@ -6,8 +6,8 @@
     "semantic_hash": ""
   },
   "android/app/capacitor.build.gradle": {
-    "mtime": 1797348608.3371086,
-    "seen": 1797348874.6540437,
+    "mtime": 1797349341.7668166,
+    "seen": 1797349467.395812,
     "ast_hash": "1f8862013776b7a3cba8006cd43258e1",
     "semantic_hash": ""
   },
@@ -36,8 +36,8 @@
     "semantic_hash": ""
   },
   "android/capacitor.settings.gradle": {
-    "mtime": 1797348608.3371086,
-    "seen": 1797348874.6540475,
+    "mtime": 1797349341.7668166,
+    "seen": 1797349467.3958178,
     "ast_hash": "33ed8a9bcb1cb579ff402e4441ceba0e",
     "semantic_hash": ""
   },
@@ -156,15 +156,15 @@
     "semantic_hash": ""
   },
   "src/render/ChibiRenderer.ts": {
-    "mtime": 1797348506.6999383,
-    "seen": 1797348874.654059,
-    "ast_hash": "13d8947f82f552ceb6b4dafb40951791",
+    "mtime": 1797349009.6084318,
+    "seen": 1797349467.3958342,
+    "ast_hash": "c974dbd26975031ed561cd3f7a7c0517",
     "semantic_hash": ""
   },
   "src/render/ElevatorRenderer.ts": {
-    "mtime": 1797348134.4058511,
-    "seen": 1797348874.6540594,
-    "ast_hash": "73d262e5f61b460c4b268b87c491e67f",
+    "mtime": 1797349009.583366,
+    "seen": 1797349467.395835,
+    "ast_hash": "2837d9f14d9ce171d193839b3a41a81a",
     "semantic_hash": ""
   },
   "src/render/FxPool.ts": {
@@ -174,21 +174,21 @@
     "semantic_hash": ""
   },
   "src/render/SkyBackdrop.ts": {
-    "mtime": 1797347849.444588,
-    "seen": 1797348874.6540608,
-    "ast_hash": "8e409af0a9c5254eda21371be26fcfb0",
+    "mtime": 1797349062.5256908,
+    "seen": 1797349467.3958359,
+    "ast_hash": "91ccc6b42224ed6a974ce6da6c92da06",
     "semantic_hash": ""
   },
   "src/render/StageManager.ts": {
-    "mtime": 1797348506.8612075,
-    "seen": 1797348874.6540613,
-    "ast_hash": "f07987ebdf21c3939fd1312ed02c0834",
+    "mtime": 1797349286.0004282,
+    "seen": 1797349467.3958364,
+    "ast_hash": "8af003d1b3755aa85a9e9c45b43e6dd3",
     "semantic_hash": ""
   },
   "src/render/TowerRenderer.ts": {
-    "mtime": 1797348238.3709698,
-    "seen": 1797348874.6540618,
-    "ast_hash": "fa5371709a80a5fc3b4f15581067351f",
+    "mtime": 1797349009.5555246,
+    "seen": 1797349467.3958368,
+    "ast_hash": "df1c5f46705fd9c95a252e173efe01b7",
     "semantic_hash": ""
   },
   "src/ui/AlmanacModal.ts": {
@@ -198,15 +198,15 @@
     "semantic_hash": ""
   },
   "src/ui/BuildDock.ts": {
-    "mtime": 1797348238.3866637,
-    "seen": 1797348874.654063,
-    "ast_hash": "83e8c047b99eff0087234be1833d4dce",
+    "mtime": 1797349083.108117,
+    "seen": 1797349467.3958383,
+    "ast_hash": "d28f07d363bb6a878b273bdda92a4cf5",
     "semantic_hash": ""
   },
   "src/ui/ChatterFeed.ts": {
-    "mtime": 1797348415.9506938,
-    "seen": 1797348874.6540637,
-    "ast_hash": "cbf9f4e3a5d1365d75936e6628519833",
+    "mtime": 1797349083.132542,
+    "seen": 1797349467.3958387,
+    "ast_hash": "eb11ca41bacf7e7632666ca4da4859f1",
     "semantic_hash": ""
   },
   "src/ui/DailySummaryModal.ts": {
@@ -216,9 +216,9 @@
     "semantic_hash": ""
   },
   "src/ui/HudBar.ts": {
-    "mtime": 1797347857.5553367,
-    "seen": 1797348874.6540647,
-    "ast_hash": "4d4f176b0400f697c51dde8af6ab2e44",
+    "mtime": 1797349083.0757267,
+    "seen": 1797349467.39584,
+    "ast_hash": "e3e96bdd8bbc7e487dde9e6d2afc8eff",
     "semantic_hash": ""
   },
   "src/ui/ModalStack.ts": {
@@ -252,15 +252,15 @@
     "semantic_hash": ""
   },
   "src/ui/TitleScreen.ts": {
-    "mtime": 1797347832.3503227,
-    "seen": 1797348874.6540678,
-    "ast_hash": "f0460f7ac4e8a469526b530b4fdd043a",
+    "mtime": 1797349181.6972466,
+    "seen": 1797349467.3958437,
+    "ast_hash": "a0dc3fa62d947813fe05958b6deec314",
     "semantic_hash": ""
   },
   "src/ui/TutorialOverlay.ts": {
-    "mtime": 1797348416.0057743,
-    "seen": 1797348874.654069,
-    "ast_hash": "fbf4f8b1f0f6c17adc38e738772057a4",
+    "mtime": 1797349181.7034507,
+    "seen": 1797349467.3958447,
+    "ast_hash": "ea8fbf1d1bbebb618d5a0b50276caac7",
     "semantic_hash": ""
   },
   "src/ui/chibiSvg.ts": {
