@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import type { GamePhase, WeatherType } from '@core/types';
+import { sampleWindField } from './SpringPhysics';
 import { SLOT_3D, ThreeToonKit } from './ThreeToonKit';
 
 interface PhasePalette {
@@ -77,6 +78,29 @@ interface CloudCluster {
   baseY: number;
 }
 
+interface SwayFoliageTarget {
+  canopy: THREE.Group;
+  puffs: Array<{ mesh: THREE.Object3D; baseRotZ: number; baseRotX: number; phase: number }>;
+  phaseOffset: number;
+}
+
+interface StreetlampAccent {
+  orbMat: THREE.MeshBasicMaterial;
+  haloMat: THREE.MeshBasicMaterial;
+  poolMat: THREE.MeshBasicMaterial;
+  orbMesh: THREE.Mesh;
+  haloMesh: THREE.Mesh;
+  poolMesh: THREE.Mesh;
+}
+
+interface SunbeamShaft {
+  mesh: THREE.Mesh;
+  material: THREE.MeshBasicMaterial;
+  baseX: number;
+  phase: number;
+  baseOpacity: number;
+}
+
 const MAX_RAIN = 140;
 const MAX_SAKURA = 65;
 
@@ -98,6 +122,24 @@ export class SkyBackdrop {
   private cityBodyMat: THREE.MeshBasicMaterial;
   private neighborhoodGroup = new THREE.Group();
   private lastPlotWidth = -1;
+
+  private swayTargets: SwayFoliageTarget[] = [];
+  private streetlampAccents: StreetlampAccent[] = [];
+  private houseWindowMats: THREE.MeshBasicMaterial[] = [];
+  private sunbeamGroup = new THREE.Group();
+  private sunbeamShafts: SunbeamShaft[] = [];
+  private sunbeamTexture: THREE.CanvasTexture;
+  private radialGlowTexture: THREE.CanvasTexture;
+
+  private bushGeo: THREE.SphereGeometry;
+  private bushMat: THREE.MeshToonMaterial;
+  private lampOrbGeo: THREE.SphereGeometry;
+  private lampHaloGeo: THREE.PlaneGeometry;
+  private lampPoolGeo: THREE.CircleGeometry;
+  private houseWinGeo: THREE.PlaneGeometry;
+  private ownedMaterials: THREE.Material[] = [];
+  private neighborhoodMaterials: THREE.Material[] = [];
+  private timeSec = 0;
 
   private rainMesh: THREE.InstancedMesh;
   private sakuraMesh: THREE.InstancedMesh;
@@ -160,6 +202,19 @@ export class SkyBackdrop {
     this.celestialOrb.position.set(14, 21, -26);
     this.group.add(this.celestialOrb);
 
+    this.sunbeamTexture = this.createSunbeamTexture();
+    this.radialGlowTexture = this.createRadialGlowTexture();
+    this.bushGeo = new THREE.SphereGeometry(0.42, 10, 8);
+    this.bushMat = new THREE.MeshToonMaterial({
+      color: 0x5fb85b,
+      gradientMap: this.kit.gradientMap,
+    });
+    this.lampOrbGeo = new THREE.SphereGeometry(0.24, 12, 10);
+    this.lampHaloGeo = new THREE.PlaneGeometry(1.5, 1.5);
+    this.lampPoolGeo = new THREE.CircleGeometry(1.45, 18);
+    this.lampPoolGeo.rotateX(-Math.PI / 2);
+    this.houseWinGeo = new THREE.PlaneGeometry(0.42, 0.44);
+
     this.cityBodyMat = new THREE.MeshBasicMaterial({ color: 0x94b2d4 });
     this.cityWindowsMat = new THREE.MeshBasicMaterial({
       color: 0xfef08a,
@@ -171,6 +226,8 @@ export class SkyBackdrop {
     this.buildClouds();
     this.buildEarthAndSidewalk();
     this.group.add(this.neighborhoodGroup);
+    this.buildKomorebiSunbeams();
+    this.group.add(this.sunbeamGroup);
 
     // Rain & Sakura InstancedMeshes
     const rainGeo = new THREE.BoxGeometry(0.035, 0.65, 0.035);
@@ -307,6 +364,224 @@ export class SkyBackdrop {
     this.group.add(lawn);
   }
 
+  private createSunbeamTexture(): THREE.CanvasTexture {
+    const canvas = document.createElement('canvas');
+    canvas.width = 128;
+    canvas.height = 256;
+    const ctx = canvas.getContext('2d');
+    if (ctx) {
+      const horiz = ctx.createLinearGradient(0, 0, 128, 0);
+      horiz.addColorStop(0, 'rgba(255,255,255,0)');
+      horiz.addColorStop(0.28, 'rgba(255,255,255,0.45)');
+      horiz.addColorStop(0.5, 'rgba(255,255,255,1)');
+      horiz.addColorStop(0.72, 'rgba(255,255,255,0.45)');
+      horiz.addColorStop(1, 'rgba(255,255,255,0)');
+      ctx.fillStyle = horiz;
+      ctx.fillRect(0, 0, 128, 256);
+
+      ctx.globalCompositeOperation = 'destination-in';
+      const vert = ctx.createLinearGradient(0, 0, 0, 256);
+      vert.addColorStop(0, 'rgba(255,255,255,0)');
+      vert.addColorStop(0.22, 'rgba(255,255,255,0.9)');
+      vert.addColorStop(0.75, 'rgba(255,255,255,0.45)');
+      vert.addColorStop(1, 'rgba(255,255,255,0)');
+      ctx.fillStyle = vert;
+      ctx.fillRect(0, 0, 128, 256);
+    }
+    const tex = new THREE.CanvasTexture(canvas);
+    tex.colorSpace = THREE.SRGBColorSpace;
+    return tex;
+  }
+
+  private createRadialGlowTexture(): THREE.CanvasTexture {
+    const canvas = document.createElement('canvas');
+    canvas.width = 128;
+    canvas.height = 128;
+    const ctx = canvas.getContext('2d');
+    if (ctx) {
+      const grad = ctx.createRadialGradient(64, 64, 2, 64, 64, 64);
+      grad.addColorStop(0, 'rgba(255, 245, 200, 1)');
+      grad.addColorStop(0.32, 'rgba(255, 215, 130, 0.55)');
+      grad.addColorStop(0.7, 'rgba(255, 185, 90, 0.14)');
+      grad.addColorStop(1, 'rgba(255, 185, 90, 0)');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, 128, 128);
+    }
+    const tex = new THREE.CanvasTexture(canvas);
+    tex.colorSpace = THREE.SRGBColorSpace;
+    return tex;
+  }
+
+  private buildKomorebiSunbeams(): void {
+    this.sunbeamGroup.name = 'KomorebiSunbeams';
+    const specs: Array<[number, number, number, number, number, number]> = [
+      [-10.5, 13.5, -3.5, 4.6, 32, 0.12],
+      [-2.5, 14.5, -2.0, 3.8, 34, 0.15],
+      [5.5, 14.0, 1.45, 3.4, 33, 0.13],
+      [12.5, 13.0, -4.0, 4.4, 30, 0.11],
+    ];
+    for (let i = 0; i < specs.length; i++) {
+      const [bx, by, bz, w, h, baseOpacity] = specs[i];
+      const mat = new THREE.MeshBasicMaterial({
+        map: this.sunbeamTexture,
+        color: 0xfff3c4,
+        transparent: true,
+        opacity: baseOpacity,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false,
+        side: THREE.DoubleSide,
+      });
+      this.ownedMaterials.push(mat);
+      const geo = new THREE.PlaneGeometry(w, h);
+      const mesh = new THREE.Mesh(geo, mat);
+      mesh.position.set(bx, by, bz);
+      mesh.rotation.z = -0.36;
+      mesh.renderOrder = 3;
+      this.sunbeamGroup.add(mesh);
+      this.sunbeamShafts.push({
+        mesh,
+        material: mat,
+        baseX: bx,
+        phase: i * 1.4,
+        baseOpacity,
+      });
+    }
+  }
+
+  private attachTreeWindRig(treeRoot: THREE.Group, phaseOffset: number): void {
+    const canopyNodes: THREE.Object3D[] = [];
+    treeRoot.traverse((child) => {
+      if (/^TP\d/.test(child.name)) {
+        canopyNodes.push(child);
+      }
+    });
+
+    const canopyPivot = new THREE.Group();
+    canopyPivot.name = 'TreeCanopyPivot';
+    const pivotY = 1.75;
+    canopyPivot.position.set(0, pivotY, 0);
+
+    const puffs: SwayFoliageTarget['puffs'] = [];
+    if (canopyNodes.length > 0 && canopyNodes[0].parent) {
+      const protoParent = canopyNodes[0].parent;
+      protoParent.add(canopyPivot);
+      for (let i = 0; i < canopyNodes.length; i++) {
+        const node = canopyNodes[i];
+        node.position.y -= pivotY;
+        canopyPivot.add(node);
+        puffs.push({
+          mesh: node,
+          baseRotZ: node.rotation.z,
+          baseRotX: node.rotation.x,
+          phase: phaseOffset + i * 0.65,
+        });
+      }
+      this.swayTargets.push({ canopy: canopyPivot, puffs, phaseOffset });
+    } else {
+      treeRoot.add(canopyPivot);
+      this.swayTargets.push({ canopy: treeRoot, puffs, phaseOffset });
+    }
+  }
+
+  private createBush(x: number, z: number, scale: number, phaseOffset: number): void {
+    const bushRoot = new THREE.Group();
+    bushRoot.name = 'Prop_Bush';
+    bushRoot.position.set(x, 0, z);
+    bushRoot.scale.setScalar(scale);
+
+    const canopy = new THREE.Group();
+    const puffs: SwayFoliageTarget['puffs'] = [];
+    const offsets: Array<[number, number, number, number]> = [
+      [0, 0.34, 0, 1.0],
+      [-0.36, 0.26, 0.08, 0.78],
+      [0.36, 0.25, -0.06, 0.82],
+    ];
+    for (let i = 0; i < offsets.length; i++) {
+      const [px, py, pz, s] = offsets[i];
+      const puff = new THREE.Mesh(this.bushGeo, this.bushMat);
+      puff.position.set(px, py, pz);
+      puff.scale.setScalar(s);
+      puff.castShadow = true;
+      puff.receiveShadow = true;
+      canopy.add(puff);
+      puffs.push({ mesh: puff, baseRotZ: 0, baseRotX: 0, phase: phaseOffset + i * 0.8 });
+    }
+    bushRoot.add(canopy);
+    this.neighborhoodGroup.add(bushRoot);
+    this.swayTargets.push({ canopy, puffs, phaseOffset });
+  }
+
+  private attachStreetlampGlow(lampRoot: THREE.Group): void {
+    const globe = lampRoot.getObjectByName('Globe');
+    const orbPos = globe ? globe.position.clone() : new THREE.Vector3(0, 2.68, 0);
+
+    const orbMat = new THREE.MeshBasicMaterial({
+      color: new THREE.Color(1.4, 1.15, 0.6),
+      transparent: true,
+      opacity: 0,
+    });
+    const haloMat = new THREE.MeshBasicMaterial({
+      map: this.radialGlowTexture,
+      color: 0xffd27d,
+      transparent: true,
+      opacity: 0,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false,
+    });
+    const poolMat = new THREE.MeshBasicMaterial({
+      map: this.radialGlowTexture,
+      color: 0xffc864,
+      transparent: true,
+      opacity: 0,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false,
+    });
+    this.neighborhoodMaterials.push(orbMat, haloMat, poolMat);
+
+    const orbMesh = new THREE.Mesh(this.lampOrbGeo, orbMat);
+    orbMesh.position.copy(orbPos);
+    orbMesh.visible = false;
+    (globe?.parent ?? lampRoot).add(orbMesh);
+
+    const haloMesh = new THREE.Mesh(this.lampHaloGeo, haloMat);
+    haloMesh.position.set(orbPos.x, orbPos.y, orbPos.z + 0.18);
+    haloMesh.visible = false;
+    (globe?.parent ?? lampRoot).add(haloMesh);
+
+    const poolMesh = new THREE.Mesh(this.lampPoolGeo, poolMat);
+    poolMesh.position.set(0, 0.018, 0);
+    poolMesh.visible = false;
+    lampRoot.add(poolMesh);
+
+    this.streetlampAccents.push({
+      orbMat,
+      haloMat,
+      poolMat,
+      orbMesh,
+      haloMesh,
+      poolMesh,
+    });
+  }
+
+  private attachHouseWindowGlow(houseRoot: THREE.Group): void {
+    const winPositions: Array<[number, number, number]> = [
+      [-0.65, 1.75, 1.14],
+      [0.65, 1.75, 1.14],
+    ];
+    for (const [wx, wy, wz] of winPositions) {
+      const mat = new THREE.MeshBasicMaterial({
+        color: new THREE.Color(1.22, 0.96, 0.45),
+        transparent: true,
+        opacity: 0,
+      });
+      this.neighborhoodMaterials.push(mat);
+      const pane = new THREE.Mesh(this.houseWinGeo, mat);
+      pane.position.set(wx, wy, wz);
+      houseRoot.add(pane);
+      this.houseWindowMats.push(mat);
+    }
+  }
+
   private rebuildNeighborhood(plotWidth: number): void {
     if (this.lastPlotWidth === plotWidth) return;
     this.lastPlotWidth = plotWidth;
@@ -314,6 +589,13 @@ export class SkyBackdrop {
     while (this.neighborhoodGroup.children.length > 0) {
       this.neighborhoodGroup.remove(this.neighborhoodGroup.children[0]);
     }
+    for (const mat of this.neighborhoodMaterials) {
+      mat.dispose();
+    }
+    this.neighborhoodMaterials = [];
+    this.swayTargets = [];
+    this.streetlampAccents = [];
+    this.houseWindowMats = [];
 
     const halfW = plotWidth * SLOT_3D * 0.5;
     const placements: Array<{ prefab: string; x: number; z: number; scale?: number; rotY?: number }> = [
@@ -327,6 +609,7 @@ export class SkyBackdrop {
       { prefab: 'Prop_Streetlamp', x: halfW + 2.3, z: 1.35, scale: 0.95 },
     ];
 
+    let treeIdx = 0;
     for (const p of placements) {
       const obj = this.kit.clonePrefab(p.prefab);
       if (!obj) continue;
@@ -334,7 +617,22 @@ export class SkyBackdrop {
       if (p.scale) obj.scale.setScalar(p.scale);
       if (p.rotY) obj.rotation.y = p.rotY;
       this.neighborhoodGroup.add(obj);
+
+      if (p.prefab === 'Prop_Tree') {
+        this.attachTreeWindRig(obj, treeIdx * 1.17);
+        treeIdx++;
+      } else if (p.prefab === 'Prop_Streetlamp') {
+        this.attachStreetlampGlow(obj);
+      } else if (p.prefab === 'Prop_HouseA') {
+        this.attachHouseWindowGlow(obj);
+      }
     }
+
+    // Flanking sidewalk bushes that sway with the same wind field
+    this.createBush(-halfW - 2.9, 0.85, 0.92, 0.5);
+    this.createBush(halfW + 2.9, 0.85, 0.95, 1.8);
+    this.createBush(-halfW - 6.1, 0.35, 1.05, 2.7);
+    this.createBush(halfW + 6.1, 0.35, 1.0, 3.6);
   }
 
   private redrawSkyGradient(): void {
@@ -361,6 +659,8 @@ export class SkyBackdrop {
     camX: number,
     camY: number,
   ): void {
+    const dt = Math.min(0.05, Math.max(0, dtSec));
+    this.timeSec += dt;
     this.rebuildNeighborhood(plotWidth);
 
     // Keep background plane & orb loosely centered with camera parallax
@@ -368,7 +668,7 @@ export class SkyBackdrop {
     this.skyPlane.position.y = Math.max(12, camY * 0.7 + 10);
 
     const pal = PHASE_PALETTES[phase];
-    const blend = Math.min(1, dtSec * 1.8);
+    const blend = Math.min(1, dt * 1.8);
 
     this.targetTop.setHex(pal.skyTop);
     this.targetMid.setHex(pal.skyMid);
@@ -396,35 +696,103 @@ export class SkyBackdrop {
     this.cityWindowsMat.opacity += (pal.cityWindowOpacity - this.cityWindowsMat.opacity) * blend;
 
     const orbMat = this.celestialOrb.material as THREE.MeshBasicMaterial;
-    orbMat.color.setHex(phase === 'night' ? 0xf8fafc : phase === 'evening' ? 0xff8c42 : 0xfef08a);
+    if (phase === 'night') {
+      orbMat.color.setRGB(1.12, 1.16, 1.25);
+    } else if (phase === 'evening') {
+      orbMat.color.setRGB(1.35, 0.75, 0.35);
+    } else {
+      orbMat.color.setRGB(1.22, 1.15, 0.72);
+    }
     this.celestialOrb.position.set(
       camX * 0.7 + pal.sunPos[0] * 0.9,
       Math.max(14, camY * 0.6 + pal.sunPos[1] * 0.75),
       -26,
     );
 
-    const nowSec = performance.now() * 0.001;
-    for (const c of this.clouds) {
-      c.group.position.x += c.speed * dtSec;
-      c.group.position.y = c.baseY + Math.sin(nowSec * 0.6 + c.speed * 10) * 0.25;
+    // Multi-frequency organic wind sway on flanking trees & bushes
+    for (let i = 0; i < this.swayTargets.length; i++) {
+      const target = this.swayTargets[i];
+      const wind = sampleWindField(this.timeSec, weather, target.phaseOffset);
+      target.canopy.rotation.z = -wind.swayPrimary * 0.085 - wind.slantRad * 0.45;
+      target.canopy.rotation.x = wind.swaySecondary * 0.045;
+      for (const puff of target.puffs) {
+        const localWind = sampleWindField(this.timeSec, weather, puff.phase);
+        puff.mesh.rotation.z = puff.baseRotZ - localWind.swaySecondary * 0.055;
+        puff.mesh.rotation.x = puff.baseRotX + localWind.swayPrimary * 0.035;
+      }
+    }
+
+    // Cloud breeze drift coupled with wind field
+    for (let i = 0; i < this.clouds.length; i++) {
+      const c = this.clouds[i];
+      const wind = sampleWindField(this.timeSec, weather, i * 1.15);
+      c.group.position.x += (c.speed + Math.max(-0.08, wind.gustX * 0.32)) * dt;
+      c.group.position.y =
+        c.baseY + Math.sin(this.timeSec * 0.6 + c.speed * 10) * 0.25 + wind.swaySecondary * 0.07;
       if (c.group.position.x > 34) {
         c.group.position.x = -34;
       }
     }
 
+    // Warm angled "Komorebi" sunbeam shafts (morning/afternoon + warm dusk)
+    const beamMult =
+      weather === 'rainy'
+        ? 0.12
+        : phase === 'morning'
+          ? 1.0
+          : phase === 'afternoon'
+            ? 0.85
+            : phase === 'evening'
+              ? 0.65
+              : 0.0;
+    const beamHex = phase === 'evening' ? 0xff9a52 : phase === 'afternoon' ? 0xfff8dc : 0xfff3c4;
+    for (const shaft of this.sunbeamShafts) {
+      const shimmer = 0.82 + 0.18 * Math.sin(this.timeSec * 0.75 + shaft.phase);
+      const targetOpacity = shaft.baseOpacity * beamMult * shimmer;
+      shaft.material.opacity += (targetOpacity - shaft.material.opacity) * Math.min(1, dt * 2.5);
+      shaft.material.color.setHex(beamHex);
+      shaft.mesh.position.x =
+        shaft.baseX + camX * 0.35 + Math.sin(this.timeSec * 0.3 + shaft.phase) * 0.45;
+      shaft.mesh.visible = shaft.material.opacity > 0.004;
+    }
+
+    // Glowing warm streetlight orbs & neighborhood house windows at evening/night
+    const lampStrength =
+      phase === 'night' ? 1.0 : phase === 'evening' ? 0.82 : weather === 'rainy' ? 0.28 : 0.0;
+    for (const lamp of this.streetlampAccents) {
+      lamp.orbMat.opacity += (lampStrength - lamp.orbMat.opacity) * Math.min(1, dt * 3.0);
+      lamp.haloMat.opacity += (lampStrength * 0.52 - lamp.haloMat.opacity) * Math.min(1, dt * 3.0);
+      lamp.poolMat.opacity += (lampStrength * 0.34 - lamp.poolMat.opacity) * Math.min(1, dt * 3.0);
+      const show = lamp.orbMat.opacity > 0.02;
+      lamp.orbMesh.visible = show;
+      lamp.haloMesh.visible = show;
+      lamp.poolMesh.visible = show;
+      if (show) {
+        const pulse = 0.94 + 0.06 * Math.sin(this.timeSec * 2.2);
+        lamp.orbMat.color.setRGB(1.42 * pulse, 1.15 * pulse, 0.58 * pulse);
+      }
+    }
+    const houseWinTarget = phase === 'night' ? 0.88 : phase === 'evening' ? 0.65 : 0.05;
+    for (const wMat of this.houseWindowMats) {
+      wMat.opacity += (houseWinTarget - wMat.opacity) * Math.min(1, dt * 2.5);
+    }
+
     // Weather particles
+    const globalWind = sampleWindField(this.timeSec, weather, 0);
     this.rainMesh.visible = weather === 'rainy';
     if (weather === 'rainy') {
+      const windDriftX = -2.4 - globalWind.gustX * 1.4;
+      const rainTilt = -0.14 - globalWind.slantRad * 0.35;
       for (let i = 0; i < MAX_RAIN; i++) {
         const drop = this.rainDrops[i];
-        drop.y -= drop.vy * dtSec;
-        drop.x -= 2.4 * dtSec;
+        drop.y -= drop.vy * dt;
+        drop.x += windDriftX * dt;
         if (drop.y < -1) {
           drop.y = 26 + Math.random() * 6;
           drop.x = camX + (Math.random() - 0.5) * 44;
         }
         this.dummy.position.set(drop.x, drop.y, drop.z);
-        this.dummy.rotation.set(0, 0, -0.14);
+        this.dummy.rotation.set(0, 0, rainTilt);
         this.dummy.scale.setScalar(1);
         this.dummy.updateMatrix();
         this.rainMesh.setMatrixAt(i, this.dummy.matrix);
@@ -436,15 +804,16 @@ export class SkyBackdrop {
     if (weather === 'sakura') {
       for (let i = 0; i < MAX_SAKURA; i++) {
         const p = this.sakuraPetals[i];
-        p.x += p.vx * dtSec;
-        p.y += p.vy * dtSec;
-        p.rot += 2.1 * dtSec;
+        const wind = sampleWindField(this.timeSec, weather, i * 0.37);
+        p.x += (p.vx - wind.gustX * 1.2) * dt;
+        p.y += (p.vy + wind.swaySecondary * 0.2) * dt;
+        p.rot += 2.1 * dt;
         if (p.y < -0.5) {
           p.y = 24 + Math.random() * 5;
           p.x = camX + (Math.random() - 0.5) * 44 + 8;
         }
         this.dummy.position.set(p.x, p.y, p.z);
-        this.dummy.rotation.set(p.rot, p.rot * 0.7, Math.sin(p.rot));
+        this.dummy.rotation.set(p.rot, p.rot * 0.7, wind.slantRad + Math.sin(p.rot));
         this.dummy.scale.setScalar(1);
         this.dummy.updateMatrix();
         this.sakuraMesh.setMatrixAt(i, this.dummy.matrix);
@@ -456,6 +825,19 @@ export class SkyBackdrop {
   public dispose(): void {
     this.skyTexture.dispose();
     this.skyMaterial.dispose();
+    this.sunbeamTexture.dispose();
+    this.radialGlowTexture.dispose();
+    this.bushGeo.dispose();
+    this.bushMat.dispose();
+    this.lampOrbGeo.dispose();
+    this.lampHaloGeo.dispose();
+    this.lampPoolGeo.dispose();
+    this.houseWinGeo.dispose();
+    for (const shaft of this.sunbeamShafts) {
+      shaft.mesh.geometry.dispose();
+    }
+    for (const mat of this.ownedMaterials) mat.dispose();
+    for (const mat of this.neighborhoodMaterials) mat.dispose();
     this.cityBodyMat.dispose();
     this.cityWindowsMat.dispose();
     this.rainMesh.geometry.dispose();

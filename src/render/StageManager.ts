@@ -1,9 +1,15 @@
 import * as THREE from 'three';
+import { EffectComposer } from 'three/examples/jsm/postprocessing/EffectComposer.js';
+import { OutputPass } from 'three/examples/jsm/postprocessing/OutputPass.js';
+import { RenderPass } from 'three/examples/jsm/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/examples/jsm/postprocessing/UnrealBloomPass.js';
 import type { EngineSnapshot, RoomType } from '@core/types';
 import { ChibiRenderer } from './ChibiRenderer';
 import { ElevatorRenderer } from './ElevatorRenderer';
 import { FxPool } from './FxPool';
+import { LivingWorldProps } from './LivingWorldProps';
 import { SkyBackdrop } from './SkyBackdrop';
+import { createSpring, dampValue, stepSpring, type SpringState } from './SpringPhysics';
 import {
   FLOOR_3D,
   SLOT_3D,
@@ -20,6 +26,7 @@ import {
 const MIN_ZOOM = 0.52;
 const MAX_ZOOM = 2.25;
 const DRAG_THRESHOLD_PX = 8;
+const MAX_SEEN_TRAUMA_FX = 120;
 
 function buildTitleDemoSnapshot(tSec: number): EngineSnapshot {
   const f1 = 1 + ((Math.sin(tSec * 0.55) + 1) * 0.5) * 3;
@@ -95,6 +102,7 @@ function buildTitleDemoSnapshot(tSec: number): EngineSnapshot {
 export class StageManager {
   public readonly kit = new ThreeToonKit();
   public skyBackdrop!: SkyBackdrop;
+  public livingWorldProps!: LivingWorldProps;
   public towerRenderer!: TowerRenderer;
   public elevatorRenderer!: ElevatorRenderer;
   public chibiRenderer!: ChibiRenderer;
@@ -103,6 +111,9 @@ export class StageManager {
   private renderer!: THREE.WebGLRenderer;
   private scene!: THREE.Scene;
   private camera!: THREE.OrthographicCamera;
+  private composer: EffectComposer | null = null;
+  private bloomPass: UnrealBloomPass | null = null;
+  private composerDisabled = false;
   private raycaster = new THREE.Raycaster();
   private ndc = new THREE.Vector2();
 
@@ -111,6 +122,7 @@ export class StageManager {
   private onTick: ((dtSec: number) => EngineSnapshot) | null = null;
   private rafId: number | null = null;
   private lastTimestamp = 0;
+  private timeSec = 0;
   private destroyed = false;
 
   private titleBackdropMode = true;
@@ -120,6 +132,17 @@ export class StageManager {
   private camX = 0;
   private camY = 2.6;
   private camZoom = 1.0;
+  private targetCamX = 0;
+  private targetCamY = 2.6;
+  private targetCamZoom = 1.0;
+  private camXSpring: SpringState = createSpring(0);
+  private camYSpring: SpringState = createSpring(2.6);
+  private camZoomSpring: SpringState = createSpring(1.0);
+  private panVelX = 0;
+  private panVelY = 0;
+  private trauma = 0;
+  private seenTraumaFxIds = new Set<string>();
+  private seenTraumaQueue: string[] = [];
 
   // Pointer & pinch tracking
   private activePointers = new Map<number, { x: number; y: number }>();
@@ -130,6 +153,7 @@ export class StageManager {
   private lastClientY = 0;
   private dragTriggered = false;
   private lastPinchDistance: number | null = null;
+  private lastMoveTimeMs = 0;
   private resizeObserver: ResizeObserver | null = null;
 
   constructor(callbacks: TowerRendererCallbacks = {}) {
@@ -139,10 +163,9 @@ export class StageManager {
   public setTitleBackdropMode(enabled: boolean): void {
     this.titleBackdropMode = enabled;
     this.towerRenderer?.setShowcaseOnly(enabled);
+    this.trauma = 0;
     if (enabled) {
-      this.camX = 0;
-      this.camY = 6.2;
-      this.camZoom = 0.88;
+      this.snapCameraTo(0, 6.2, 0.88);
     } else {
       this.resetCamera();
     }
@@ -182,6 +205,7 @@ export class StageManager {
     await this.kit.load('./assets/models/komorebi_kit.glb');
 
     this.skyBackdrop = new SkyBackdrop(this.kit, this.scene);
+    this.livingWorldProps = new LivingWorldProps(this.kit);
     this.towerRenderer = new TowerRenderer(this.kit, this.callbacks);
     this.towerRenderer.setShowcaseOnly(this.titleBackdropMode);
     this.elevatorRenderer = new ElevatorRenderer(this.kit);
@@ -189,18 +213,19 @@ export class StageManager {
     this.fxPool = new FxPool();
 
     this.scene.add(this.skyBackdrop.group);
+    this.scene.add(this.livingWorldProps.group);
     this.scene.add(this.towerRenderer.group);
     this.scene.add(this.elevatorRenderer.group);
     this.scene.add(this.chibiRenderer.group);
     this.scene.add(this.fxPool.group);
 
+    this.initComposer(width, height);
+
     this.bindInputEvents();
     this.bindResizeObserver();
 
     if (this.titleBackdropMode) {
-      this.camX = 0;
-      this.camY = 6.2;
-      this.camZoom = 0.88;
+      this.snapCameraTo(0, 6.2, 0.88);
     } else {
       this.resetCamera();
     }
@@ -218,11 +243,55 @@ export class StageManager {
     this.startLoop();
   }
 
+  private initComposer(width: number, height: number): void {
+    if (this.composerDisabled) return;
+    try {
+      const composer = new EffectComposer(this.renderer);
+      const renderPass = new RenderPass(this.scene, this.camera);
+      const bloomPass = new UnrealBloomPass(
+        new THREE.Vector2(width, height),
+        0.2,
+        0.4,
+        0.88,
+      );
+      const outputPass = new OutputPass();
+      composer.addPass(renderPass);
+      composer.addPass(bloomPass);
+      composer.addPass(outputPass);
+      this.composer = composer;
+      this.bloomPass = bloomPass;
+    } catch {
+      this.composer = null;
+      this.bloomPass = null;
+      this.composerDisabled = true;
+    }
+  }
+
+  private renderFrame(): void {
+    if (this.composer && !this.composerDisabled) {
+      try {
+        this.composer.render();
+        return;
+      } catch {
+        this.composerDisabled = true;
+        try {
+          this.composer.dispose();
+        } catch {
+          // Ignore secondary dispose error during fallback
+        }
+        this.composer = null;
+        this.bloomPass = null;
+      }
+    }
+    this.renderer.render(this.scene, this.camera);
+  }
+
   private startLoop(): void {
     const tickFrame = (now: number) => {
       if (this.destroyed) return;
       const dtSec = Math.min(0.05, Math.max(0.001, (now - this.lastTimestamp) / 1000));
       this.lastTimestamp = now;
+      this.timeSec += dtSec;
 
       const liveSnap = this.onTick?.(dtSec);
       const snapToRender = this.titleBackdropMode
@@ -234,13 +303,9 @@ export class StageManager {
         this.renderSnapshot(snapToRender, dtSec);
       }
 
-      if (this.titleBackdropMode) {
-        this.camX = Math.sin(now * 0.00028) * 1.1;
-        this.camY = 6.1 + Math.cos(now * 0.00022) * 0.35;
-      }
-
+      this.stepCamera(dtSec);
       this.syncCameraMatrices();
-      this.renderer.render(this.scene, this.camera);
+      this.renderFrame();
       this.rafId = window.requestAnimationFrame(tickFrame);
     };
 
@@ -254,6 +319,7 @@ export class StageManager {
   public renderSnapshot(snap: EngineSnapshot, dtSec = 0): void {
     this.lastSnapshot = snap;
     this.skyBackdrop.update(snap.phase, snap.weather, snap.plotWidth, dtSec, this.camX, this.camY);
+    this.livingWorldProps.update(snap, dtSec, this.camX);
     this.towerRenderer.update(snap, dtSec);
     this.elevatorRenderer.update(snap, dtSec);
     this.chibiRenderer.update(snap, dtSec);
@@ -263,6 +329,68 @@ export class StageManager {
       (fl) => floorTo3dCenterY(fl),
     );
     this.fxPool.update(dtSec);
+
+    for (const fx of snap.fxEvents) {
+      if (this.seenTraumaFxIds.has(fx.id)) continue;
+      this.seenTraumaFxIds.add(fx.id);
+      this.seenTraumaQueue.push(fx.id);
+      if (this.seenTraumaQueue.length > MAX_SEEN_TRAUMA_FX) {
+        const old = this.seenTraumaQueue.shift();
+        if (old) this.seenTraumaFxIds.delete(old);
+      }
+      if (fx.type === 'scaffolding') {
+        this.trauma = Math.min(1, this.trauma + 0.32);
+      } else if (fx.type === 'star') {
+        this.trauma = Math.min(1, this.trauma + 0.42);
+      }
+    }
+  }
+
+  private snapCameraTo(x: number, y: number, zoom: number): void {
+    this.camX = x;
+    this.camY = y;
+    this.camZoom = zoom;
+    this.targetCamX = x;
+    this.targetCamY = y;
+    this.targetCamZoom = zoom;
+    this.camXSpring.value = x;
+    this.camXSpring.velocity = 0;
+    this.camYSpring.value = y;
+    this.camYSpring.velocity = 0;
+    this.camZoomSpring.value = zoom;
+    this.camZoomSpring.velocity = 0;
+    this.panVelX = 0;
+    this.panVelY = 0;
+  }
+
+  private stepCamera(dtSec: number): void {
+    if (this.titleBackdropMode) {
+      this.targetCamX = Math.sin(this.timeSec * 0.28) * 1.1;
+      this.targetCamY = 6.1 + Math.cos(this.timeSec * 0.22) * 0.35;
+      this.targetCamZoom = 0.88;
+    } else if (this.activePointers.size === 0) {
+      if (Math.abs(this.panVelX) > 0.01 || Math.abs(this.panVelY) > 0.01) {
+        this.targetCamX += this.panVelX * dtSec;
+        this.targetCamY += this.panVelY * dtSec;
+        this.clampTargetCamera();
+        this.panVelX = dampValue(this.panVelX, 0, 7.5, dtSec);
+        this.panVelY = dampValue(this.panVelY, 0, 7.5, dtSec);
+      } else {
+        this.panVelX = 0;
+        this.panVelY = 0;
+      }
+    }
+
+    const posStiffness = this.activePointers.size > 0 ? 320 : 120;
+    const posDamping = this.activePointers.size > 0 ? 34 : 21;
+    this.camX = stepSpring(this.camXSpring, this.targetCamX, posStiffness, posDamping, dtSec);
+    this.camY = stepSpring(this.camYSpring, this.targetCamY, posStiffness, posDamping, dtSec);
+    this.camZoom = Math.max(
+      MIN_ZOOM,
+      Math.min(MAX_ZOOM, stepSpring(this.camZoomSpring, this.targetCamZoom, 150, 24, dtSec)),
+    );
+    this.clampCameraPosition();
+    this.trauma = Math.max(0, this.trauma - dtSec * 1.65);
   }
 
   private syncCameraMatrices(): void {
@@ -282,11 +410,15 @@ export class StageManager {
     this.camera.bottom = -halfH;
     this.camera.updateProjectionMatrix();
 
-    // Gentle 2.5D isometric tilt so side cutaway shows tactile architectural depth
+    // Gentle 2.5D isometric tilt + subtle trauma shake
     const tiltOffsetX = this.titleBackdropMode ? 1.8 : 1.15;
     const tiltOffsetY = this.titleBackdropMode ? 1.7 : 1.45;
-    this.camera.position.set(this.camX + tiltOffsetX, this.camY + tiltOffsetY, 36);
-    this.camera.lookAt(this.camX, this.camY, 0);
+    const shakeMag = this.trauma * this.trauma * 0.16;
+    const shakeX = shakeMag * Math.sin(this.timeSec * 47.0);
+    const shakeY = shakeMag * Math.cos(this.timeSec * 53.0);
+
+    this.camera.position.set(this.camX + tiltOffsetX + shakeX, this.camY + tiltOffsetY + shakeY, 36);
+    this.camera.lookAt(this.camX + shakeX * 0.6, this.camY + shakeY * 0.6, 0);
   }
 
   public resetCamera(): void {
@@ -296,33 +428,44 @@ export class StageManager {
     const builtFloors = snap?.floors.filter((f) => f.built).map((f) => f.floorIndex) ?? [1];
     const maxF = Math.max(1, ...builtFloors);
 
-    this.camX = 0;
-    this.camZoom = w < 640 && h > 600 ? 0.92 : 1.0;
+    const nextZoom = w < 640 && h > 600 ? 0.92 : 1.0;
 
     // Shift camera target downward slightly so Floor 1 clears the bottom BuildDock cleanly
-    if (h < 500) {
-      this.camY = Math.min(maxF * FLOOR_3D * 0.36 - 0.65, 2.8);
-    } else {
-      this.camY = Math.min(maxF * FLOOR_3D * 0.4 - 0.25, 4.0);
-    }
+    const nextY =
+      h < 500
+        ? Math.min(maxF * FLOOR_3D * 0.36 - 0.65, 2.8)
+        : Math.min(maxF * FLOOR_3D * 0.4 - 0.25, 4.0);
+
+    this.snapCameraTo(0, nextY, nextZoom);
     if (this.camera) {
       this.syncCameraMatrices();
     }
   }
 
   public focusFloor(floorIndex: number): void {
-    this.camY = floorTo3dCenterY(floorIndex);
-    this.clampCameraPosition();
-    this.syncCameraMatrices();
+    this.panVelY = 0;
+    this.targetCamY = floorTo3dCenterY(floorIndex);
+    this.clampTargetCamera();
+    if (!this.camera || this.rafId === null) {
+      this.snapCameraTo(this.targetCamX, this.targetCamY, this.targetCamZoom);
+      if (this.camera) this.syncCameraMatrices();
+    }
   }
 
   public async capturePostcardPng(): Promise<string> {
-    this.renderer.render(this.scene, this.camera);
+    this.renderFrame();
     return this.renderer.domElement.toDataURL('image/png');
   }
 
   public wasDragGesture(): boolean {
     return this.dragTriggered;
+  }
+
+  private clampTargetCamera(): void {
+    const plotW = (this.lastSnapshot?.plotWidth ?? 6) * SLOT_3D;
+    const maxPanX = plotW * 0.75 + 4;
+    this.targetCamX = Math.max(-maxPanX, Math.min(maxPanX, this.targetCamX));
+    this.targetCamY = Math.max(-4.5, Math.min(48, this.targetCamY));
   }
 
   private clampCameraPosition(): void {
@@ -368,10 +511,15 @@ export class StageManager {
       this.downClientY = e.clientY;
       this.lastClientX = e.clientX;
       this.lastClientY = e.clientY;
+      this.lastMoveTimeMs = performance.now();
+      this.panVelX = 0;
+      this.panVelY = 0;
       this.dragTriggered = false;
       this.lastPinchDistance = null;
     } else if (this.activePointers.size === 2) {
       this.dragTriggered = true;
+      this.panVelX = 0;
+      this.panVelY = 0;
       this.lastPinchDistance = this.getPinchDistance();
     }
   };
@@ -384,8 +532,7 @@ export class StageManager {
       const dist = this.getPinchDistance();
       if (this.lastPinchDistance && this.lastPinchDistance > 10) {
         const factor = dist / this.lastPinchDistance;
-        this.camZoom = Math.max(MIN_ZOOM, Math.min(MAX_ZOOM, this.camZoom * factor));
-        this.syncCameraMatrices();
+        this.targetCamZoom = Math.max(MIN_ZOOM, Math.min(MAX_ZOOM, this.targetCamZoom * factor));
       }
       this.lastPinchDistance = dist;
       this.dragTriggered = true;
@@ -399,18 +546,27 @@ export class StageManager {
       this.dragTriggered = true;
     }
 
+    const nowMs = performance.now();
     if (this.dragTriggered) {
       const dxPx = e.clientX - this.lastClientX;
       const dyPx = e.clientY - this.lastClientY;
       const h = Math.max(1, this.container?.clientHeight || window.innerHeight);
       const worldPerPx = (this.camera.top - this.camera.bottom) / h;
+      const deltaWorldX = -dxPx * worldPerPx;
+      const deltaWorldY = dyPx * worldPerPx;
 
-      this.camX -= dxPx * worldPerPx;
-      this.camY += dyPx * worldPerPx;
-      this.clampCameraPosition();
-      this.syncCameraMatrices();
+      this.targetCamX += deltaWorldX;
+      this.targetCamY += deltaWorldY;
+      this.clampTargetCamera();
+
+      const dtMove = Math.max(0.004, Math.min(0.08, (nowMs - this.lastMoveTimeMs) / 1000));
+      const instVx = Math.max(-28, Math.min(28, deltaWorldX / dtMove));
+      const instVy = Math.max(-28, Math.min(28, deltaWorldY / dtMove));
+      this.panVelX = dampValue(this.panVelX, instVx, 22, dtMove);
+      this.panVelY = dampValue(this.panVelY, instVy, 22, dtMove);
     }
 
+    this.lastMoveTimeMs = nowMs;
     this.lastClientX = e.clientX;
     this.lastClientY = e.clientY;
   };
@@ -424,6 +580,10 @@ export class StageManager {
     if (wasPrimary) {
       if (!this.dragTriggered) {
         this.handleTapAt(e.clientX, e.clientY);
+      } else if (performance.now() - this.lastMoveTimeMs > 90) {
+        // Finger paused before lifting; cancel lingering inertia
+        this.panVelX = 0;
+        this.panVelY = 0;
       }
       this.primaryPointerId = null;
     }
@@ -433,8 +593,7 @@ export class StageManager {
     if (this.titleBackdropMode) return;
     e.preventDefault();
     const factor = e.deltaY < 0 ? 1.1 : 0.91;
-    this.camZoom = Math.max(MIN_ZOOM, Math.min(MAX_ZOOM, this.camZoom * factor));
-    this.syncCameraMatrices();
+    this.targetCamZoom = Math.max(MIN_ZOOM, Math.min(MAX_ZOOM, this.targetCamZoom * factor));
   };
 
   private bindInputEvents(): void {
@@ -453,6 +612,14 @@ export class StageManager {
       const w = Math.max(320, this.container.clientWidth || window.innerWidth);
       const h = Math.max(240, this.container.clientHeight || window.innerHeight);
       this.renderer.setSize(w, h);
+      if (this.composer && !this.composerDisabled) {
+        try {
+          this.composer.setSize(w, h);
+          this.bloomPass?.resolution.set(w, h);
+        } catch {
+          this.composerDisabled = true;
+        }
+      }
       this.syncCameraMatrices();
     };
     this.resizeObserver = new ResizeObserver(onResize);
@@ -477,11 +644,19 @@ export class StageManager {
     window.removeEventListener('pointercancel', this.onPointerUp);
 
     this.skyBackdrop?.dispose();
+    this.livingWorldProps?.dispose();
     this.towerRenderer?.dispose();
     this.elevatorRenderer?.dispose();
     this.chibiRenderer?.dispose();
     this.fxPool?.dispose();
     this.kit.dispose();
+    try {
+      this.composer?.dispose();
+    } catch {
+      // Ignore composer dispose error
+    }
+    this.composer = null;
+    this.bloomPass = null;
     this.renderer?.dispose();
   }
 }

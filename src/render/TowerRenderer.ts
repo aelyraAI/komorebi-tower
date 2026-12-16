@@ -2,6 +2,13 @@ import * as THREE from 'three';
 import { FACADE_SKINS, FLOOR_BUILD_COST, ROOM_CATALOG } from '@core/catalog';
 import type { EngineSnapshot, RoomInstance, RoomType } from '@core/types';
 import {
+  createSpring,
+  dampValue,
+  sampleWindField,
+  stepSpring,
+  type SpringState,
+} from './SpringPhysics';
+import {
   DEPTH_3D,
   FLOOR_3D,
   SLOT_3D,
@@ -32,6 +39,32 @@ interface CachedBadge {
   lastKey: string;
 }
 
+interface WindowGlowAccent {
+  mesh: THREE.Mesh;
+  material: THREE.MeshBasicMaterial;
+  phaseSeed: number;
+}
+
+const ROOM_DROP_START_Y = 1.4;
+const FLOOR_DROP_START_Y = 1.4;
+
+const OPEN_AIR_OR_TRANSIT_ROOMS = new Set<RoomType>([
+  'elevator',
+  'express_elevator',
+  'escalator',
+  'rooftop_solar',
+  'rooftop_garden',
+  'rooftop_sign',
+]);
+
+function hashRoomSeed(id: string): number {
+  let h = 0;
+  for (let i = 0; i < id.length; i++) {
+    h = (h * 31 + id.charCodeAt(i)) | 0;
+  }
+  return (Math.abs(h) % 628) * 0.01;
+}
+
 export class TowerRenderer {
   public readonly group = new THREE.Group();
   public readonly hitTargets: THREE.Object3D[] = [];
@@ -46,14 +79,28 @@ export class TowerRenderer {
   private roomObjects = new Map<string, THREE.Group>();
   private roomSignatures = new Map<string, string>();
   private roomBadges = new Map<string, CachedBadge>();
+  private roomDropSprings = new Map<string, SpringState>();
+  private roomSquashSprings = new Map<string, SpringState>();
+  private roomImpacted = new Set<string>();
+  private roomBasePos = new Map<string, { x: number; yBot: number }>();
+  private roomWindowGlows = new Map<string, WindowGlowAccent>();
+  private knownRoomIds = new Set<string>();
+
+  private floorGroups = new Map<number, THREE.Group>();
+  private floorDropSprings = new Map<number, SpringState>();
+  private knownBuiltFloors = new Set<number>();
+  private hasInitializedScene = false;
 
   private activeTool: RoomType | null = null;
   private selectedRoomId: string | null = null;
   private showcaseOnly = false;
   private lastStructureHash = '';
   private craneGroup: THREE.Group | null = null;
+  private craneBaseY = 0;
+  private craneAngleSpring = createSpring(0);
   private scaffoldMeshes: THREE.Mesh[] = [];
   private slotHighlightMeshes: THREE.Mesh[] = [];
+  private sharedGlowGeo = new THREE.PlaneGeometry(1, 1);
 
   constructor(kit: ThreeToonKit, callbacks: TowerRendererCallbacks = {}) {
     this.kit = kit;
@@ -70,6 +117,24 @@ export class TowerRenderer {
       this.showcaseOnly = enabled;
       this.lastStructureHash = '';
       this.roomSignatures.clear();
+      if (enabled) {
+        for (const sp of this.roomDropSprings.values()) {
+          sp.value = 0;
+          sp.velocity = 0;
+        }
+        for (const sq of this.roomSquashSprings.values()) {
+          sq.value = 1;
+          sq.velocity = 0;
+        }
+        for (const fs of this.floorDropSprings.values()) {
+          fs.value = 0;
+          fs.velocity = 0;
+        }
+      } else {
+        this.hasInitializedScene = false;
+        this.knownRoomIds.clear();
+        this.knownBuiltFloors.clear();
+      }
     }
   }
 
@@ -113,6 +178,8 @@ export class TowerRenderer {
     const maxFloor = this.computeMaxTowerFloor(builtFloors);
     const skin = FACADE_SKINS.find((s) => s.id === snap.activeFacadeSkin) ?? FACADE_SKINS[0];
 
+    this.syncFloorDropSprings(builtFloors);
+
     const structureHash = [
       snap.plotWidth,
       builtFloors.join(','),
@@ -128,7 +195,35 @@ export class TowerRenderer {
     }
 
     this.syncRooms(snap);
-    this.animateDynamicDetails(dtSec);
+    this.animateDynamicDetails(snap, dtSec);
+
+    if (!this.showcaseOnly) {
+      this.hasInitializedScene = true;
+    }
+  }
+
+  private syncFloorDropSprings(builtFloors: number[]): void {
+    const activeSet = new Set(builtFloors);
+    for (const fl of Array.from(this.floorDropSprings.keys())) {
+      if (!activeSet.has(fl)) {
+        this.floorDropSprings.delete(fl);
+        this.knownBuiltFloors.delete(fl);
+      }
+    }
+
+    for (const fl of builtFloors) {
+      if (!this.knownBuiltFloors.has(fl)) {
+        this.knownBuiltFloors.add(fl);
+        const shouldDrop = !this.showcaseOnly && this.hasInitializedScene;
+        this.floorDropSprings.set(fl, createSpring(shouldDrop ? FLOOR_DROP_START_Y : 0));
+      } else if (this.showcaseOnly) {
+        const sp = this.floorDropSprings.get(fl);
+        if (sp) {
+          sp.value = 0;
+          sp.velocity = 0;
+        }
+      }
+    }
   }
 
   private clearGroup(g: THREE.Group): void {
@@ -180,6 +275,7 @@ export class TowerRenderer {
   ): void {
     this.clearGroup(this.structureGroup);
     this.clearGroup(this.overlaysGroup);
+    this.floorGroups.clear();
     this.hitTargets.length = 0;
     this.slotHighlightMeshes = [];
     this.craneGroup = null;
@@ -251,6 +347,12 @@ export class TowerRenderer {
         const yCenter = floorTo3dCenterY(floorIdx);
         const isB1 = floorIdx < 0;
 
+        const flGroup = new THREE.Group();
+        const dropSp = this.floorDropSprings.get(floorIdx);
+        if (dropSp) {
+          flGroup.position.y = Math.max(-0.06, dropSp.value);
+        }
+
         // Concrete floor slab & ceiling rim
         const slab = new THREE.Mesh(
           new THREE.BoxGeometry(totalW + 0.5, 0.14, DEPTH_3D + 0.2),
@@ -259,7 +361,7 @@ export class TowerRenderer {
         slab.position.set(0, yBot - 0.05, 0);
         slab.castShadow = true;
         slab.receiveShadow = true;
-        this.structureGroup.add(slab);
+        flGroup.add(slab);
 
         // Left & right structural columns
         const colL = new THREE.Mesh(
@@ -268,11 +370,14 @@ export class TowerRenderer {
         );
         colL.position.set(-totalW * 0.5 - 0.14, yCenter, 0);
         colL.castShadow = true;
-        this.structureGroup.add(colL);
+        flGroup.add(colL);
 
         const colR = colL.clone();
         colR.position.x = totalW * 0.5 + 0.14;
-        this.structureGroup.add(colR);
+        flGroup.add(colR);
+
+        this.structureGroup.add(flGroup);
+        this.floorGroups.set(floorIdx, flGroup);
 
         // Floor pill indicator on left edge (hidden in Title showcase)
         if (!this.showcaseOnly) {
@@ -373,7 +478,8 @@ export class TowerRenderer {
 
         const crane = this.kit.clonePrefab('Prop_CraneHook');
         if (crane) {
-          crane.position.set(slotTo3dX(snap.plotWidth * 0.78, snap.plotWidth), topY + 1.55, 0.25);
+          this.craneBaseY = topY + 1.55;
+          crane.position.set(slotTo3dX(snap.plotWidth * 0.78, snap.plotWidth), this.craneBaseY, 0.25);
           this.structureGroup.add(crane);
           this.craneGroup = crane;
         }
@@ -412,6 +518,14 @@ export class TowerRenderer {
     return `${r.type}|${r.floor}|${r.startSlot}|${r.widthSlots}|${r.level}|${r.tenantId ?? '-'}|${r.incidentActive}|${(r.scaffoldTimerSec ?? 0) > 0}|${plotWidth}|${this.selectedRoomId === r.id}`;
   }
 
+  private disposeWindowGlow(roomId: string): void {
+    const glow = this.roomWindowGlows.get(roomId);
+    if (glow) {
+      glow.material.dispose();
+      this.roomWindowGlows.delete(roomId);
+    }
+  }
+
   private syncRooms(snap: EngineSnapshot): void {
     const activeIds = new Set(snap.rooms.map((r) => r.id));
 
@@ -420,6 +534,12 @@ export class TowerRenderer {
         this.roomsGroup.remove(group);
         this.roomObjects.delete(id);
         this.roomSignatures.delete(id);
+        this.roomDropSprings.delete(id);
+        this.roomSquashSprings.delete(id);
+        this.roomImpacted.delete(id);
+        this.roomBasePos.delete(id);
+        this.knownRoomIds.delete(id);
+        this.disposeWindowGlow(id);
       }
     }
     for (const [id, badge] of this.roomBadges.entries()) {
@@ -438,6 +558,31 @@ export class TowerRenderer {
       const prevSig = this.roomSignatures.get(room.id);
       const cx = slotTo3dX(room.startSlot + room.widthSlots * 0.5, snap.plotWidth);
       const yBot = floorTo3dBottomY(room.floor);
+      this.roomBasePos.set(room.id, { x: cx, yBot });
+
+      const isBrandNewRoom = !this.knownRoomIds.has(room.id);
+      if (isBrandNewRoom) {
+        this.knownRoomIds.add(room.id);
+        const shouldDrop =
+          !this.showcaseOnly &&
+          (this.hasInitializedScene || (room.scaffoldTimerSec ?? 0) > 0);
+        this.roomDropSprings.set(room.id, createSpring(shouldDrop ? ROOM_DROP_START_Y : 0));
+        this.roomSquashSprings.set(room.id, createSpring(1));
+        if (!shouldDrop) {
+          this.roomImpacted.add(room.id);
+        }
+      } else if (this.showcaseOnly) {
+        const dropSp = this.roomDropSprings.get(room.id);
+        if (dropSp) {
+          dropSp.value = 0;
+          dropSp.velocity = 0;
+        }
+        const sqSp = this.roomSquashSprings.get(room.id);
+        if (sqSp) {
+          sqSp.value = 1;
+          sqSp.velocity = 0;
+        }
+      }
 
       if (sig !== prevSig) {
         this.roomSignatures.set(room.id, sig);
@@ -446,9 +591,33 @@ export class TowerRenderer {
         if (old) {
           this.roomsGroup.remove(old);
         }
+        this.disposeWindowGlow(room.id);
 
         const roomPrefab = this.kit.clonePrefab(`Room_${room.type}`) ?? new THREE.Group();
-        roomPrefab.position.set(cx, yBot, 0);
+        const dropOffset = this.roomDropSprings.get(room.id)?.value ?? 0;
+        roomPrefab.position.set(cx, yBot + Math.max(-0.06, dropOffset), 0);
+
+        // Warm interior window glow accent for occupied rooms at evening/night
+        if (!OPEN_AIR_OR_TRANSIT_ROOMS.has(room.type)) {
+          const w = room.widthSlots * SLOT_3D;
+          const glowMat = new THREE.MeshBasicMaterial({
+            color: 0xffcf70,
+            transparent: true,
+            opacity: 0,
+            depthWrite: false,
+            blending: THREE.AdditiveBlending,
+          });
+          const glowMesh = new THREE.Mesh(this.sharedGlowGeo, glowMat);
+          glowMesh.scale.set(w * 0.78, FLOOR_3D * 0.58, 1);
+          glowMesh.position.set(0, FLOOR_3D * 0.5, DEPTH_3D * 0.43);
+          glowMesh.visible = false;
+          roomPrefab.add(glowMesh);
+          this.roomWindowGlows.set(room.id, {
+            mesh: glowMesh,
+            material: glowMat,
+            phaseSeed: hashRoomSeed(room.id),
+          });
+        }
 
         // Scaffolding poles if still constructing
         if ((room.scaffoldTimerSec ?? 0) > 0) {
@@ -531,7 +700,12 @@ export class TowerRenderer {
         const obj = this.roomObjects.get(room.id);
         if (obj) {
           obj.children.forEach((c) => {
-            if (c instanceof THREE.Mesh && c.geometry instanceof THREE.BoxGeometry && c.material instanceof THREE.MeshToonMaterial && c.material.transparent) {
+            if (
+              c instanceof THREE.Mesh &&
+              c.geometry instanceof THREE.BoxGeometry &&
+              c.material instanceof THREE.MeshToonMaterial &&
+              c.material.transparent
+            ) {
               this.scaffoldMeshes.push(c);
             }
           });
@@ -540,12 +714,90 @@ export class TowerRenderer {
     }
   }
 
-  private animateDynamicDetails(_dtSec: number): void {
+  private animateDynamicDetails(snap: EngineSnapshot, dtSec: number): void {
     const t = performance.now() * 0.001;
-    if (this.craneGroup) {
-      this.craneGroup.rotation.z = Math.sin(t * 1.4) * 0.05;
-      this.craneGroup.position.y += Math.sin(t * 2.1) * 0.002;
+    const safeDt = Math.max(0, Math.min(0.05, dtSec));
+
+    // Floor build drop-in springs
+    for (const [floorIdx, flGroup] of this.floorGroups.entries()) {
+      const sp = this.floorDropSprings.get(floorIdx);
+      if (!sp) continue;
+      if (!this.showcaseOnly && safeDt > 0 && (Math.abs(sp.value) > 0.001 || Math.abs(sp.velocity) > 0.001)) {
+        stepSpring(sp, 0, 210, 17, safeDt);
+      }
+      flGroup.position.y = Math.max(-0.06, sp.value);
     }
+
+    // Room drop-in & squash-stretch impact springs
+    for (const [roomId, roomObj] of this.roomObjects.entries()) {
+      const base = this.roomBasePos.get(roomId);
+      const dropSp = this.roomDropSprings.get(roomId);
+      const sqSp = this.roomSquashSprings.get(roomId);
+      if (!base || !dropSp || !sqSp) continue;
+
+      if (!this.showcaseOnly && safeDt > 0) {
+        if (Math.abs(dropSp.value) > 0.001 || Math.abs(dropSp.velocity) > 0.001) {
+          stepSpring(dropSp, 0, 220, 17, safeDt);
+          if (!this.roomImpacted.has(roomId) && dropSp.value <= 0.04 && dropSp.velocity < -0.4) {
+            this.roomImpacted.add(roomId);
+            sqSp.velocity -= 3.8;
+          }
+        }
+        if (Math.abs(sqSp.value - 1) > 0.001 || Math.abs(sqSp.velocity) > 0.001) {
+          stepSpring(sqSp, 1, 260, 15, safeDt);
+        }
+      }
+
+      const dropY = Math.max(-0.06, dropSp.value);
+      roomObj.position.set(base.x, base.yBot + dropY, 0);
+
+      const sy = Math.max(0.82, Math.min(1.16, sqSp.value));
+      const sxz = 1 + (1 - sy) * 0.45;
+      roomObj.scale.set(sxz, sy, sxz);
+
+      const badge = this.roomBadges.get(roomId);
+      if (badge && badge.sprite.visible) {
+        badge.sprite.position.y = base.yBot + dropY + FLOOR_3D - 0.18;
+      }
+    }
+
+    // Occupied room warm window accents during evening / night
+    const isWarmLightPhase = snap.phase === 'evening' || snap.phase === 'night';
+    const activeChibiRooms = new Set<string>();
+    for (const c of snap.chibis) {
+      if (c.state === 'in_room' && c.targetRoomId) {
+        activeChibiRooms.add(c.targetRoomId);
+      }
+    }
+    for (const room of snap.rooms) {
+      const glow = this.roomWindowGlows.get(room.id);
+      if (!glow) continue;
+      const isOccupied =
+        room.tenantId !== null ||
+        activeChibiRooms.has(room.id) ||
+        room.type === 'lobby';
+      let targetOpacity = 0;
+      if (isWarmLightPhase && isOccupied && (room.scaffoldTimerSec ?? 0) <= 0) {
+        const base = snap.phase === 'night' ? 0.22 : 0.14;
+        targetOpacity = base + Math.sin(t * 1.85 + glow.phaseSeed) * 0.04;
+      }
+      glow.material.opacity = safeDt > 0
+        ? dampValue(glow.material.opacity, targetOpacity, 5, safeDt)
+        : targetOpacity;
+      glow.mesh.visible = glow.material.opacity > 0.005;
+    }
+
+    // Wind pendulum physics on Prop_CraneHook
+    if (this.craneGroup) {
+      const wind = sampleWindField(t, snap.weather, 1.37);
+      const targetAngle = wind.slantRad * 0.85 + wind.swayPrimary * 0.09 + wind.swaySecondary * 0.04;
+      const angle = safeDt > 0
+        ? stepSpring(this.craneAngleSpring, targetAngle, 28, 3.2, safeDt)
+        : targetAngle;
+      this.craneGroup.rotation.z = angle;
+      this.craneGroup.position.y = this.craneBaseY + Math.sin(t * 2.1) * 0.018 + Math.abs(angle) * 0.04;
+    }
+
     for (const s of this.slotHighlightMeshes) {
       const m = s.material as THREE.MeshBasicMaterial;
       m.opacity = 0.2 + Math.sin(t * 4.5) * 0.08;
@@ -560,7 +812,16 @@ export class TowerRenderer {
       badge.texture.dispose();
       badge.material.dispose();
     }
+    for (const glow of this.roomWindowGlows.values()) {
+      glow.material.dispose();
+    }
+    this.sharedGlowGeo.dispose();
     this.roomBadges.clear();
+    this.roomWindowGlows.clear();
     this.roomObjects.clear();
+    this.floorGroups.clear();
+    this.roomDropSprings.clear();
+    this.roomSquashSprings.clear();
+    this.floorDropSprings.clear();
   }
 }

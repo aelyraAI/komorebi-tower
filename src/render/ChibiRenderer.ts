@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import type { ChibiAgent, EngineSnapshot } from '@core/types';
+import type { ChibiAgent, EngineSnapshot, RoomInstance, RoomType } from '@core/types';
 import {
   ThreeToonKit,
   chibiPrefabForAgent,
@@ -7,6 +7,27 @@ import {
   floorTo3dBottomY,
   slotTo3dX,
 } from './ThreeToonKit';
+import {
+  createSpring,
+  dampAngle,
+  dampValue,
+  sampleWindField,
+  stepSpring,
+  type SpringState,
+} from './SpringPhysics';
+
+const BASE_CHIBI_SCALE = 0.84;
+const PASSING_GREET_DISTANCE = 0.85;
+const WAVE_DURATION_SEC = 1.15;
+const WAVE_COOLDOWN_SEC = 6.5;
+
+const UMBRELLA_PALETTE = [
+  0xfda4af, // sakura pink
+  0x93c5fd, // sky pastel blue
+  0xfde68a, // soft butter yellow
+  0xc4b5fd, // lavender
+  0x86efac, // mint green
+];
 
 interface ChibiParts {
   root: THREE.Group;
@@ -16,13 +37,47 @@ interface ChibiParts {
   armR?: THREE.Object3D;
   body?: THREE.Object3D;
   head?: THREE.Object3D;
+  umbrellaGroup: THREE.Group;
   bubble?: THREE.Sprite;
   bubbleTex?: THREE.CanvasTexture;
   lastBubbleText: string | null;
-  posX: number;
-  posY: number;
+  posXSpring: SpringState;
+  posYSpring: SpringState;
+  headLagZ: SpringState;
+  headLagX: SpringState;
+  torsoLeanSpring: SpringState;
+  squashSpring: SpringState;
+  umbrellaSpring: SpringState;
   facing: number;
   walkPhase: number;
+  idlePhase: number;
+  prevFloor: number;
+  prevState: ChibiAgent['state'];
+  wasMoving: boolean;
+  waveTimer: number;
+  waveCooldown: number;
+  moodSmileTimer: number;
+  seed: number;
+  armLX: number;
+  armLZ: number;
+  armRX: number;
+  armRZ: number;
+  legLX: number;
+  legRX: number;
+}
+
+function hashAgentSeed(id: string): number {
+  let h = 2166136261;
+  for (let i = 0; i < id.length; i++) {
+    h ^= id.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return (h >>> 0) / 4294967295;
+}
+
+function asymmetricStride(phase: number): number {
+  // Snappier forward swing with slightly steadier stance push-off
+  return (Math.sin(phase) + 0.18 * Math.sin(2 * phase - 0.35)) * 0.56;
 }
 
 export class ChibiRenderer {
@@ -30,10 +85,67 @@ export class ChibiRenderer {
 
   private readonly kit: ThreeToonKit;
   private chibis = new Map<string, ChibiParts>();
+  private elapsedSec = 0;
+
+  private readonly umbrellaShaftGeo: THREE.CylinderGeometry;
+  private readonly umbrellaCanopyGeo: THREE.ConeGeometry;
+  private readonly umbrellaCapGeo: THREE.ConeGeometry;
+  private readonly umbrellaShaftMat: THREE.MeshToonMaterial;
+  private readonly umbrellaCapMat: THREE.MeshToonMaterial;
+  private readonly umbrellaCanopyMats: THREE.MeshToonMaterial[];
 
   constructor(kit: ThreeToonKit) {
     this.kit = kit;
     this.group.name = 'ChibiRenderer';
+
+    this.umbrellaShaftGeo = new THREE.CylinderGeometry(0.014, 0.014, 0.96, 6);
+    this.umbrellaCanopyGeo = new THREE.ConeGeometry(0.56, 0.24, 12, 1, true);
+    this.umbrellaCapGeo = new THREE.ConeGeometry(0.09, 0.06, 8);
+
+    this.umbrellaShaftMat = new THREE.MeshToonMaterial({
+      color: 0xfffbeb,
+      gradientMap: this.kit.gradientMap,
+    });
+    this.umbrellaCapMat = new THREE.MeshToonMaterial({
+      color: 0xffffff,
+      gradientMap: this.kit.gradientMap,
+    });
+    this.umbrellaCanopyMats = UMBRELLA_PALETTE.map(
+      (hex) =>
+        new THREE.MeshToonMaterial({
+          color: hex,
+          gradientMap: this.kit.gradientMap,
+          transparent: true,
+          opacity: 0.78,
+          side: THREE.DoubleSide,
+        }),
+    );
+  }
+
+  private buildUmbrellaGroup(seed: number): THREE.Group {
+    const umbrellaGroup = new THREE.Group();
+    umbrellaGroup.name = 'ChibiUmbrella';
+
+    const shaft = new THREE.Mesh(this.umbrellaShaftGeo, this.umbrellaShaftMat);
+    shaft.position.set(0, 0.48, 0);
+    shaft.castShadow = false;
+    umbrellaGroup.add(shaft);
+
+    const matIndex = Math.floor(seed * this.umbrellaCanopyMats.length) % this.umbrellaCanopyMats.length;
+    const canopy = new THREE.Mesh(this.umbrellaCanopyGeo, this.umbrellaCanopyMats[matIndex]);
+    canopy.position.set(0, 0.9, 0);
+    canopy.castShadow = false;
+    umbrellaGroup.add(canopy);
+
+    const cap = new THREE.Mesh(this.umbrellaCapGeo, this.umbrellaCapMat);
+    cap.position.set(0, 1.03, 0);
+    cap.castShadow = false;
+    umbrellaGroup.add(cap);
+
+    umbrellaGroup.position.set(0, -0.24, 0.04);
+    umbrellaGroup.scale.setScalar(0.001);
+    umbrellaGroup.visible = false;
+    return umbrellaGroup;
   }
 
   private createChibiVisual(agent: ChibiAgent, plotWidth: number): ChibiParts {
@@ -42,7 +154,7 @@ export class ChibiRenderer {
       this.kit.clonePrefab(prefabName) ??
       this.kit.clonePrefab('Chibi_resident') ??
       new THREE.Group();
-    root.scale.setScalar(0.84);
+    root.scale.setScalar(BASE_CHIBI_SCALE);
 
     let legL: THREE.Object3D | undefined;
     let legR: THREE.Object3D | undefined;
@@ -60,6 +172,15 @@ export class ChibiRenderer {
       else if (c.name.startsWith('Head')) head = c;
     });
 
+    const seed = hashAgentSeed(agent.id);
+    const umbrellaGroup = this.buildUmbrellaGroup(seed);
+    if (armL) {
+      armL.add(umbrellaGroup);
+    } else {
+      umbrellaGroup.position.set(-0.18, 0.36, 0.08);
+      root.add(umbrellaGroup);
+    }
+
     const startX = slotTo3dX(agent.slotX, plotWidth);
     const startY = floorTo3dBottomY(agent.floor) + 0.04;
     root.position.set(startX, startY, 0.32);
@@ -74,11 +195,31 @@ export class ChibiRenderer {
       armR,
       body,
       head,
+      umbrellaGroup,
       lastBubbleText: null,
-      posX: startX,
-      posY: startY,
+      posXSpring: createSpring(startX),
+      posYSpring: createSpring(startY),
+      headLagZ: createSpring(0),
+      headLagX: createSpring(0),
+      torsoLeanSpring: createSpring(0),
+      squashSpring: createSpring(1),
+      umbrellaSpring: createSpring(0),
       facing: 0.25,
-      walkPhase: Math.random() * Math.PI * 2,
+      walkPhase: seed * Math.PI * 2,
+      idlePhase: seed * Math.PI * 2,
+      prevFloor: agent.floor,
+      prevState: agent.state,
+      wasMoving: false,
+      waveTimer: 0,
+      waveCooldown: seed * 1.5,
+      moodSmileTimer: 0,
+      seed,
+      armLX: 0,
+      armLZ: 0,
+      armRX: 0,
+      armRZ: 0,
+      legLX: 0,
+      legRX: 0,
     };
   }
 
@@ -128,9 +269,74 @@ export class ChibiRenderer {
     }
   }
 
-  public update(snap: EngineSnapshot, dtSec: number): void {
-    const activeIds = new Set(snap.chibis.map((c) => c.id));
+  private isExposedToRain(
+    agent: ChibiAgent,
+    snap: EngineSnapshot,
+    roomsByFloor: Map<number, RoomInstance[]>,
+  ): boolean {
+    if (snap.weather !== 'rainy' || agent.state === 'riding_elevator') {
+      return false;
+    }
 
+    const floorRooms = roomsByFloor.get(agent.floor) ?? [];
+    for (const room of floorRooms) {
+      if (
+        room.type === 'rooftop_garden' &&
+        ((agent.slotX >= room.startSlot - 0.15 &&
+          agent.slotX <= room.startSlot + room.widthSlots + 0.15) ||
+          agent.targetRoomId === room.id)
+      ) {
+        return true;
+      }
+    }
+
+    if (agent.floor === 1) {
+      const insideAnyRoomOrLobby = floorRooms.some(
+        (room) =>
+          agent.slotX >= room.startSlot &&
+          agent.slotX <= room.startSlot + room.widthSlots,
+      );
+      return !insideAnyRoomOrLobby;
+    }
+
+    return false;
+  }
+
+  private triggerPassingGreets(chibis: ChibiAgent[]): void {
+    const visible = chibis.filter((a) => a.state !== 'riding_elevator');
+    for (let i = 0; i < visible.length; i++) {
+      const a = visible[i];
+      const partsA = this.chibis.get(a.id);
+      if (!partsA) continue;
+
+      for (let j = i + 1; j < visible.length; j++) {
+        const b = visible[j];
+        if (a.floor !== b.floor) continue;
+        const partsB = this.chibis.get(b.id);
+        if (!partsB) continue;
+
+        const dist = Math.abs(partsA.posXSpring.value - partsB.posXSpring.value);
+        if (dist < PASSING_GREET_DISTANCE) {
+          if (partsA.waveCooldown <= 0 && partsA.waveTimer <= 0) {
+            partsA.waveTimer = WAVE_DURATION_SEC;
+            partsA.waveCooldown = WAVE_COOLDOWN_SEC;
+            partsA.moodSmileTimer = Math.max(partsA.moodSmileTimer, 1.4);
+          }
+          if (partsB.waveCooldown <= 0 && partsB.waveTimer <= 0) {
+            partsB.waveTimer = WAVE_DURATION_SEC;
+            partsB.waveCooldown = WAVE_COOLDOWN_SEC;
+            partsB.moodSmileTimer = Math.max(partsB.moodSmileTimer, 1.4);
+          }
+        }
+      }
+    }
+  }
+
+  public update(snap: EngineSnapshot, dtSec: number): void {
+    const safeDt = Number.isFinite(dtSec) && dtSec > 0 ? Math.min(dtSec, 0.1) : 0;
+    this.elapsedSec += safeDt;
+
+    const activeIds = new Set(snap.chibis.map((c) => c.id));
     for (const [id, parts] of this.chibis.entries()) {
       if (!activeIds.has(id)) {
         this.group.remove(parts.root);
@@ -140,74 +346,343 @@ export class ChibiRenderer {
       }
     }
 
+    const roomById = new Map<string, RoomInstance>();
+    const roomsByFloor = new Map<number, RoomInstance[]>();
+    for (const room of snap.rooms) {
+      roomById.set(room.id, room);
+      const list = roomsByFloor.get(room.floor);
+      if (list) list.push(room);
+      else roomsByFloor.set(room.floor, [room]);
+    }
+
+    // Ensure visuals exist before social proximity check
     for (const agent of snap.chibis) {
-      let parts = this.chibis.get(agent.id);
-      if (!parts) {
-        parts = this.createChibiVisual(agent, snap.plotWidth);
-        this.chibis.set(agent.id, parts);
+      if (!this.chibis.has(agent.id)) {
+        this.chibis.set(agent.id, this.createChibiVisual(agent, snap.plotWidth));
       }
+    }
+
+    this.triggerPassingGreets(snap.chibis);
+
+    for (const agent of snap.chibis) {
+      const parts = this.chibis.get(agent.id);
+      if (!parts) continue;
+
+      if (parts.waveTimer > 0) parts.waveTimer = Math.max(0, parts.waveTimer - safeDt);
+      if (parts.waveCooldown > 0) parts.waveCooldown = Math.max(0, parts.waveCooldown - safeDt);
+      if (parts.moodSmileTimer > 0) parts.moodSmileTimer = Math.max(0, parts.moodSmileTimer - safeDt);
 
       if (agent.state === 'riding_elevator') {
         parts.root.visible = false;
+        parts.prevFloor = agent.floor;
+        parts.prevState = agent.state;
+        parts.wasMoving = false;
         continue;
       }
       parts.root.visible = true;
 
       const targetX = slotTo3dX(agent.slotX, snap.plotWidth);
       const targetY = floorTo3dBottomY(agent.floor) + 0.04;
-      const dx = targetX - parts.posX;
 
-      const blend = Math.min(1, dtSec * 14);
-      parts.posX += dx * blend;
-      parts.posY += (targetY - parts.posY) * blend;
-      if (Math.abs(dx) > 4.0 || Math.abs(targetY - parts.posY) > 4.0) {
-        parts.posX = targetX;
-        parts.posY = targetY;
+      const floorChanged = parts.prevFloor !== agent.floor;
+      const exitedElevator = parts.prevState === 'riding_elevator';
+
+      if (
+        Math.abs(targetX - parts.posXSpring.value) > 4.0 ||
+        Math.abs(targetY - parts.posYSpring.value) > 4.0 ||
+        exitedElevator
+      ) {
+        parts.posXSpring.value = targetX;
+        parts.posXSpring.velocity = 0;
+        parts.posYSpring.value = targetY;
+        parts.posYSpring.velocity = 0;
       }
+
+      const prevVx = parts.posXSpring.velocity;
+      const posX = safeDt > 0 ? stepSpring(parts.posXSpring, targetX, 165, 24, safeDt) : parts.posXSpring.value;
+      const posY = safeDt > 0 ? stepSpring(parts.posYSpring, targetY, 190, 25, safeDt) : parts.posYSpring.value;
+      const vx = parts.posXSpring.velocity;
+      const accelX = safeDt > 0 ? (vx - prevVx) / safeDt : 0;
+      const dx = targetX - posX;
 
       const isMoving =
         agent.state === 'walking' ||
         agent.state === 'leaving' ||
         agent.state === 'using_escalator' ||
-        Math.abs(dx) > 0.04;
+        Math.abs(dx) > 0.04 ||
+        Math.abs(vx) > 0.25;
 
-      if (Math.abs(dx) > 0.015) {
-        const wantFace = dx > 0 ? 0.34 : -0.34;
-        parts.facing += (wantFace - parts.facing) * Math.min(1, dtSec * 10);
+      // Landing & arrival squash-and-stretch impulses
+      if (floorChanged || exitedElevator) {
+        parts.squashSpring.velocity -= 4.8;
+        parts.moodSmileTimer = Math.max(parts.moodSmileTimer, 0.65);
+      } else if (parts.wasMoving && !isMoving) {
+        parts.squashSpring.velocity -= 2.8;
+      } else if (!parts.wasMoving && isMoving) {
+        parts.squashSpring.velocity += 1.6;
       }
 
-      if (isMoving) {
-        parts.walkPhase += dtSec * 11;
-        const swing = Math.sin(parts.walkPhase) * 0.55;
-        const bounce = Math.abs(Math.sin(parts.walkPhase)) * 0.06;
-        parts.root.position.set(parts.posX, parts.posY + bounce, 0.34);
-        parts.root.rotation.y = parts.facing;
-        if (parts.legL) parts.legL.rotation.x = swing;
-        if (parts.legR) parts.legR.rotation.x = -swing;
-        if (parts.armL) parts.armL.rotation.x = -swing * 0.7;
-        if (parts.armR) parts.armR.rotation.x = swing * 0.7;
-        if (parts.head) parts.head.rotation.z = Math.sin(parts.walkPhase * 0.5) * 0.04;
+      const squashRaw = safeDt > 0
+        ? stepSpring(parts.squashSpring, 1.0, 220, 15, safeDt)
+        : parts.squashSpring.value;
+      const squashY = THREE.MathUtils.clamp(squashRaw, 0.72, 1.28);
+      const squashXZ = 1 / Math.sqrt(squashY);
+      parts.root.scale.set(
+        BASE_CHIBI_SCALE * squashXZ,
+        BASE_CHIBI_SCALE * squashY,
+        BASE_CHIBI_SCALE * squashXZ,
+      );
+
+      // Facing yaw
+      const dirSignal = Math.abs(dx) > 0.02 ? dx : vx;
+      if (isMoving && Math.abs(dirSignal) > 0.02) {
+        const wantFace = dirSignal > 0 ? 0.42 : -0.42;
+        parts.facing = safeDt > 0 ? dampAngle(parts.facing, wantFace, 10, safeDt) : wantFace;
       } else {
-        parts.walkPhase += dtSec * 2.4;
-        const idleBob = Math.sin(parts.walkPhase) * 0.015;
-        parts.root.position.set(parts.posX, parts.posY + idleBob, 0.24);
-        parts.root.rotation.y = parts.facing * 0.4;
-        if (parts.legL) parts.legL.rotation.x *= 0.85;
-        if (parts.legR) parts.legR.rotation.x *= 0.85;
-        if (parts.armL) parts.armL.rotation.x *= 0.85;
-        if (parts.armR) parts.armR.rotation.x *= 0.85;
-        if (parts.head) parts.head.rotation.y = Math.sin(parts.walkPhase * 0.6) * 0.14;
+        const restFace = parts.facing >= 0 ? 0.14 : -0.14;
+        parts.facing = safeDt > 0 ? dampAngle(parts.facing, restFace, 6, safeDt) : restFace;
+      }
+
+      // Wind & umbrella state
+      const exposedToRain = this.isExposedToRain(agent, snap, roomsByFloor);
+      const wind = sampleWindField(this.elapsedSec, snap.weather, parts.seed * 6.28);
+      const umbrellaScale = safeDt > 0
+        ? stepSpring(parts.umbrellaSpring, exposedToRain ? 1 : 0, 180, 18, safeDt)
+        : parts.umbrellaSpring.value;
+      const holdingUmbrella = umbrellaScale > 0.02;
+
+      if (holdingUmbrella) {
+        parts.umbrellaGroup.visible = true;
+        const clampedScale = THREE.MathUtils.clamp(umbrellaScale, 0.02, 1.15);
+        parts.umbrellaGroup.scale.setScalar(clampedScale);
+        parts.umbrellaGroup.rotation.x = 0.56 + wind.slantRad * 0.45;
+        parts.umbrellaGroup.rotation.z = wind.swayPrimary * 0.18;
+      } else {
+        parts.umbrellaGroup.visible = false;
+      }
+
+      // Target limb & torso transforms
+      const cadence = 0.94 + parts.seed * 0.12;
+      let targetBodyRotZ = 0;
+      let targetBodyRotY = 0;
+      let targetBodyScaleY = 1;
+      let targetBodyScaleXZ = 1;
+      let targetTorsoLean = 0;
+      let targetHeadRotY = 0;
+      let targetHeadTargetX = 0;
+      let targetHeadTargetZ = 0;
+      let targetLegLX = 0;
+      let targetLegRX = 0;
+      let targetArmLX = 0;
+      let targetArmLZ = 0;
+      let targetArmRX = 0;
+      let targetArmRZ = 0;
+      let extraPosX = 0;
+      let extraPosY = 0;
+      let posZ = 0.28;
+
+      if (isMoving) {
+        const speedNorm = THREE.MathUtils.clamp(
+          Math.max(Math.abs(vx), Math.abs(dx) * 4) / 5.2,
+          0.38,
+          1.4,
+        );
+        parts.walkPhase += safeDt * 10.6 * cadence * (0.65 + 0.45 * speedNorm);
+        const p = parts.walkPhase;
+
+        const strideL = asymmetricStride(p) * Math.min(1.15, 0.72 + speedNorm * 0.32);
+        const strideR = asymmetricStride(p + Math.PI) * Math.min(1.15, 0.72 + speedNorm * 0.32);
+        targetLegLX = strideL;
+        targetLegRX = strideR;
+
+        // Counter-rotating arms
+        targetArmLX = -strideL * 0.74;
+        targetArmRX = -strideR * 0.74;
+        targetArmLZ = -0.05;
+        targetArmRZ = 0.05;
+
+        // Double-frequency weight bounce & pelvis hip sway
+        extraPosY = (0.5 - 0.5 * Math.cos(2 * p)) * 0.058 * speedNorm;
+        targetBodyRotZ = Math.cos(p) * 0.058 * speedNorm;
+        targetBodyRotY = Math.sin(p) * 0.07 * speedNorm;
+        targetTorsoLean = THREE.MathUtils.clamp(Math.abs(vx) * 0.03, 0, 0.18);
+
+        // Secondary head lag from stride bounce + lateral inertia
+        targetHeadTargetX = -targetTorsoLean * 0.42 + (0.5 - 0.5 * Math.cos(2 * p)) * 0.075;
+        targetHeadTargetZ = -targetBodyRotZ * 0.85 + THREE.MathUtils.clamp(accelX * 0.008, -0.1, 0.1);
+        targetHeadRotY = Math.sin(p * 0.5) * 0.06;
+        posZ = 0.34;
+      } else {
+        parts.idlePhase += safeDt * (2.1 + parts.seed * 0.35);
+        const idle = parts.idlePhase;
+
+        // Gentle breathing baseline
+        const breath = Math.sin(idle * 2.1);
+        targetBodyScaleY = 1 + breath * 0.022;
+        targetBodyScaleXZ = 1 - breath * 0.01;
+        extraPosY = breath * 0.008;
+
+        if (agent.state === 'waiting_elevator') {
+          // Impatient weight shift leg-to-leg, glance left/right, subtle foot tap
+          const shift = Math.sin(idle * 1.45);
+          targetBodyRotZ = shift * 0.078;
+          extraPosX = shift * 0.024;
+          targetHeadRotY = Math.sin(idle * 1.85) * 0.28 + Math.sin(idle * 0.65) * 0.12;
+          targetHeadTargetX = Math.sin(idle * 2.4) * 0.04;
+          targetHeadTargetZ = -shift * 0.05;
+
+          const tapGate = Math.sin(idle * 1.15) > 0.15 ? 1 : 0;
+          targetLegRX = tapGate * -Math.max(0, Math.sin(idle * 9.5)) * 0.17;
+          targetLegLX = 0.03;
+
+          targetArmLX = -0.22 + Math.sin(idle * 2.2) * 0.03;
+          targetArmRX = -0.22 + Math.sin(idle * 2.8 + 0.6) * 0.06;
+          targetArmLZ = 0.08;
+          targetArmRZ = -0.08;
+          posZ = 0.26;
+        } else if (agent.state === 'in_room') {
+          const room = agent.targetRoomId ? roomById.get(agent.targetRoomId) : undefined;
+          const rType: RoomType | undefined = room?.type;
+
+          if (rType === 'cafe' || rType === 'restaurant') {
+            // Cozy chat & sipping nod
+            targetHeadTargetX = Math.sin(idle * 2.6) * 0.075;
+            targetHeadRotY = Math.sin(idle * 0.95) * 0.22;
+            targetBodyRotZ = Math.sin(idle * 1.1) * 0.035;
+            targetArmRX = -0.32 - Math.max(0, Math.sin(idle * 0.85)) * 0.44;
+            targetArmLX = -0.15;
+          } else if (rType === 'office') {
+            // Focused typing / desk nod
+            targetTorsoLean = 0.09;
+            targetHeadTargetX = 0.04 + Math.sin(idle * 3.1) * 0.048;
+            targetHeadRotY = Math.sin(idle * 0.75) * 0.12;
+            targetArmLX = -0.56 + Math.sin(idle * 14.0) * 0.055;
+            targetArmRX = -0.56 - Math.sin(idle * 14.0) * 0.055;
+            targetArmLZ = 0.08;
+            targetArmRZ = -0.08;
+          } else if (rType === 'arcade') {
+            // Excited arcade sway & button-mashing
+            targetBodyRotZ = Math.sin(idle * 3.4) * 0.062;
+            targetHeadTargetX = Math.sin(idle * 6.8) * 0.06;
+            targetHeadRotY = Math.sin(idle * 1.9) * 0.14;
+            targetArmLX = -0.58 + Math.sin(idle * 13.0) * 0.09;
+            targetArmRX = -0.58 - Math.sin(idle * 13.0) * 0.09;
+          } else {
+            // Relaxed living / browsing / rooftop breathing & head sway
+            targetHeadRotY = Math.sin(idle * 0.95) * 0.18;
+            targetHeadTargetX = Math.sin(idle * 1.9) * 0.042;
+            targetBodyRotZ = Math.sin(idle * 1.0) * 0.028;
+            targetArmLX = -0.06 + Math.sin(idle * 1.3) * 0.04;
+            targetArmRX = -0.06 - Math.sin(idle * 1.3) * 0.04;
+          }
+          posZ = 0.22;
+        } else {
+          // Brief pause while walking/leaving
+          targetHeadRotY = Math.sin(idle * 1.1) * 0.14;
+          targetHeadTargetX = Math.sin(idle * 2.0) * 0.03;
+          posZ = 0.28;
+        }
+      }
+
+      // Rain umbrella arm pose overrides ArmL gently
+      if (holdingUmbrella) {
+        targetArmLX = -0.62 + (isMoving ? Math.sin(parts.walkPhase) * 0.04 : 0);
+        targetArmLZ = -0.14;
+      }
+
+      // Passing greet friendly wave overrides ArmR + adds cheerful head tilt
+      if (parts.waveTimer > 0) {
+        const waveEnv = Math.min(1, parts.waveTimer * 3.2);
+        targetArmRX = -2.15 * waveEnv + targetArmRX * (1 - waveEnv);
+        targetArmRZ = (0.42 + Math.sin(this.elapsedSec * 16 + parts.idlePhase) * 0.28) * waveEnv;
+        targetHeadTargetZ += 0.12 * waveEnv;
+      }
+
+      // Cheerful mood smile bounce
+      if (parts.moodSmileTimer > 0) {
+        extraPosY += Math.abs(Math.sin(this.elapsedSec * 9.5 + parts.idlePhase)) * 0.022;
+        targetHeadTargetZ += Math.sin(this.elapsedSec * 7.0 + parts.idlePhase) * 0.04;
+      }
+
+      // Step secondary springs (torso lean + head lag)
+      const torsoLean = safeDt > 0
+        ? stepSpring(parts.torsoLeanSpring, targetTorsoLean, 130, 14, safeDt)
+        : parts.torsoLeanSpring.value;
+      const headPitch = safeDt > 0
+        ? stepSpring(parts.headLagX, targetHeadTargetX, 110, 11, safeDt)
+        : parts.headLagX.value;
+      const headRoll = safeDt > 0
+        ? stepSpring(parts.headLagZ, targetHeadTargetZ + (exposedToRain ? wind.swaySecondary * 0.04 : 0), 95, 10, safeDt)
+        : parts.headLagZ.value;
+
+      // Smoothly damp limbs
+      const limbLambda = safeDt > 0 ? 18 : 0;
+      if (safeDt > 0) {
+        parts.legLX = dampValue(parts.legLX, targetLegLX, limbLambda, safeDt);
+        parts.legRX = dampValue(parts.legRX, targetLegRX, limbLambda, safeDt);
+        parts.armLX = dampValue(parts.armLX, targetArmLX, limbLambda, safeDt);
+        parts.armLZ = dampValue(parts.armLZ, targetArmLZ, limbLambda, safeDt);
+        parts.armRX = dampValue(parts.armRX, targetArmRX, limbLambda, safeDt);
+        parts.armRZ = dampValue(parts.armRZ, targetArmRZ, limbLambda, safeDt);
+      }
+
+      parts.root.position.set(posX + extraPosX, posY + extraPosY, posZ);
+      parts.root.rotation.y = parts.facing;
+
+      if (parts.legL) parts.legL.rotation.x = parts.legLX;
+      if (parts.legR) parts.legR.rotation.x = parts.legRX;
+
+      if (parts.armL) {
+        parts.armL.rotation.x = parts.armLX;
+        parts.armL.rotation.z = parts.armLZ;
+      }
+      if (parts.armR) {
+        parts.armR.rotation.x = parts.armRX;
+        parts.armR.rotation.z = parts.armRZ;
+      }
+
+      if (parts.body) {
+        parts.body.rotation.x = torsoLean;
+        parts.body.rotation.y = safeDt > 0
+          ? dampValue(parts.body.rotation.y, targetBodyRotY, 12, safeDt)
+          : targetBodyRotY;
+        parts.body.rotation.z = safeDt > 0
+          ? dampValue(parts.body.rotation.z, targetBodyRotZ, 14, safeDt)
+          : targetBodyRotZ;
+        parts.body.scale.set(targetBodyScaleXZ, targetBodyScaleY, targetBodyScaleXZ);
+      }
+
+      if (parts.head) {
+        parts.head.rotation.x = headPitch;
+        parts.head.rotation.y = safeDt > 0
+          ? dampValue(parts.head.rotation.y, targetHeadRotY, 10, safeDt)
+          : targetHeadRotY;
+        parts.head.rotation.z = headRoll;
       }
 
       this.updateBubble(parts, agent.bubbleText);
+
+      parts.prevFloor = agent.floor;
+      parts.prevState = agent.state;
+      parts.wasMoving = isMoving;
     }
   }
 
   public dispose(): void {
     for (const parts of this.chibis.values()) {
+      this.group.remove(parts.root);
       if (parts.bubbleTex) parts.bubbleTex.dispose();
       if (parts.bubble) (parts.bubble.material as THREE.SpriteMaterial).dispose();
     }
     this.chibis.clear();
+
+    this.umbrellaShaftGeo.dispose();
+    this.umbrellaCanopyGeo.dispose();
+    this.umbrellaCapGeo.dispose();
+    this.umbrellaShaftMat.dispose();
+    this.umbrellaCapMat.dispose();
+    for (const mat of this.umbrellaCanopyMats) {
+      mat.dispose();
+    }
   }
 }

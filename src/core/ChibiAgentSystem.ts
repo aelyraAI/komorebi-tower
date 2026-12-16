@@ -22,6 +22,7 @@ const WALK_SPEED_SLOTS_PER_SEC = 2.2;
 const ESCALATOR_SPEED_FLOORS_PER_SEC = 1.4;
 const BASE_VISITOR_MOOD = 80;
 const COMMERCIAL_ROOM_TYPES: RoomType[] = ['cafe', 'minimarket', 'restaurant', 'arcade'];
+const AMBIENT_GREET_BUBBLES = ['♪', '✨', '☺', '👋'] as const;
 
 export function getChibiProfileById(profileId: string): ChibiProfile | undefined {
   return getCharacterProfileById(profileId);
@@ -32,6 +33,9 @@ interface AgentMeta {
   purchasedRooms: Set<string>;
   complainedThisWait: boolean;
   lastWaitRoomId: string | null;
+  speedMultiplier: number;
+  ambientGreetCooldownSec: number;
+  ambientBubbleTimerSec: number;
 }
 
 export interface ChibiStepResult {
@@ -165,6 +169,9 @@ export class ChibiAgentSystem {
       purchasedRooms: new Set(),
       complainedThisWait: false,
       lastWaitRoomId: null,
+      speedMultiplier: 0.92 + this.rng() * 0.2,
+      ambientGreetCooldownSec: 0,
+      ambientBubbleTimerSec: 0,
     });
 
     return { ...agent, escalatorPath: [...agent.escalatorPath] };
@@ -230,6 +237,9 @@ export class ChibiAgentSystem {
         purchasedRooms: new Set(),
         complainedThisWait: false,
         lastWaitRoomId: null,
+        speedMultiplier: 0.92 + this.rng() * 0.2,
+        ambientGreetCooldownSec: 0,
+        ambientBubbleTimerSec: 0,
       });
     }
   }
@@ -260,6 +270,9 @@ export class ChibiAgentSystem {
     const shafts = elevator.getShafts();
     const shaftById = new Map(shafts.map((s) => [s.id, s]));
     const synergy = grid.computeSynergyBonus();
+    const socialRooms = grid
+      .getRooms()
+      .filter((r) => r.type === 'cafe' || r.type === 'lobby');
 
     const toRemove = new Set<string>();
 
@@ -269,8 +282,25 @@ export class ChibiAgentSystem {
         purchasedRooms: new Set<string>(),
         complainedThisWait: false,
         lastWaitRoomId: null,
+        speedMultiplier: 1.0,
+        ambientGreetCooldownSec: 0,
+        ambientBubbleTimerSec: 0,
       };
       this.meta.set(agent.id, m);
+
+      if (m.ambientGreetCooldownSec > 0) {
+        m.ambientGreetCooldownSec = Math.max(0, m.ambientGreetCooldownSec - dtSec);
+      }
+      if (m.ambientBubbleTimerSec > 0) {
+        m.ambientBubbleTimerSec = Math.max(0, m.ambientBubbleTimerSec - dtSec);
+        if (
+          m.ambientBubbleTimerSec <= 0 &&
+          agent.bubbleText !== null &&
+          (AMBIENT_GREET_BUBBLES as readonly string[]).includes(agent.bubbleText)
+        ) {
+          agent.bubbleText = null;
+        }
+      }
 
       if (weather === 'sakura' && agent.state === 'in_room') {
         agent.mood = Math.min(100, agent.mood + dtSec * 1.2);
@@ -375,7 +405,7 @@ export class ChibiAgentSystem {
         continue;
       }
 
-      const moved = this.walkToward(agent, agent.targetSlotX, dtSec);
+      const moved = this.walkToward(agent, agent.targetSlotX, dtSec, m.speedMultiplier);
       if (moved) {
         if (agent.state === 'leaving') {
           toRemove.add(agent.id);
@@ -435,6 +465,45 @@ export class ChibiAgentSystem {
       }
     }
 
+    // Cheerful ambient bubble reactions when chibis cross paths in Cafe or Lobby
+    if (socialRooms.length > 0 && this.agents.length >= 2) {
+      for (const agent of this.agents) {
+        if (
+          (agent.state !== 'walking' && agent.state !== 'in_room') ||
+          agent.bubbleText !== null ||
+          agent.mood < 65
+        ) {
+          continue;
+        }
+        const m = this.meta.get(agent.id);
+        if (!m || m.ambientGreetCooldownSec > 0) continue;
+
+        const inSocialRoom = socialRooms.some(
+          (r) =>
+            r.floor === agent.floor &&
+            agent.slotX >= r.startSlot &&
+            agent.slotX <= r.startSlot + r.widthSlots,
+        );
+        if (!inSocialRoom) continue;
+
+        const hasNeighbor = this.agents.some(
+          (other) =>
+            other.id !== agent.id &&
+            other.floor === agent.floor &&
+            (other.state === 'walking' || other.state === 'in_room') &&
+            Math.abs(other.slotX - agent.slotX) < 0.75,
+        );
+        if (!hasNeighbor) continue;
+
+        m.ambientGreetCooldownSec = 9.0;
+        if (this.rng() < 0.35) {
+          const idx = Math.floor(this.rng() * AMBIENT_GREET_BUBBLES.length) % AMBIENT_GREET_BUBBLES.length;
+          agent.bubbleText = AMBIENT_GREET_BUBBLES[idx];
+          m.ambientBubbleTimerSec = 1.8;
+        }
+      }
+    }
+
     return result;
   }
 
@@ -450,7 +519,7 @@ export class ChibiAgentSystem {
       const escRoom = grid.getRoomsOnFloor(agent.floor).find((r) => r.type === 'escalator');
       if (escRoom) {
         const escSlot = escRoom.startSlot + 0.5;
-        if (this.walkToward(agent, escSlot, dtSec)) {
+        if (this.walkToward(agent, escSlot, dtSec, m.speedMultiplier)) {
           agent.state = 'using_escalator';
           agent.escalatorPath = escPath;
           m.escalatorProgress = 0;
@@ -481,7 +550,7 @@ export class ChibiAgentSystem {
     const chosen = compatible[0];
     const shaftSlot = chosen.startSlot + 0.5;
 
-    if (this.walkToward(agent, shaftSlot, dtSec)) {
+    if (this.walkToward(agent, shaftSlot, dtSec, m.speedMultiplier)) {
       const requestedShaftId = elevator.requestRide(
         agent.id,
         agent.floor,
@@ -497,9 +566,14 @@ export class ChibiAgentSystem {
     }
   }
 
-  private walkToward(agent: ChibiAgent, targetX: number, dtSec: number): boolean {
+  private walkToward(
+    agent: ChibiAgent,
+    targetX: number,
+    dtSec: number,
+    speedMultiplier = 1,
+  ): boolean {
     const diff = targetX - agent.slotX;
-    const maxStep = WALK_SPEED_SLOTS_PER_SEC * dtSec;
+    const maxStep = WALK_SPEED_SLOTS_PER_SEC * speedMultiplier * dtSec;
     if (Math.abs(diff) <= maxStep) {
       agent.slotX = targetX;
       return true;
