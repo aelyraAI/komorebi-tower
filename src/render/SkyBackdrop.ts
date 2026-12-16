@@ -137,7 +137,9 @@ export class SkyBackdrop {
   private lampHaloGeo: THREE.PlaneGeometry;
   private lampPoolGeo: THREE.CircleGeometry;
   private houseWinGeo: THREE.PlaneGeometry;
+  private skylineGeoList: THREE.BufferGeometry[] = [];
   private ownedMaterials: THREE.Material[] = [];
+  private neighborhoodGeos: THREE.BufferGeometry[] = [];
   private neighborhoodMaterials: THREE.Material[] = [];
   private timeSec = 0;
 
@@ -278,26 +280,101 @@ export class SkyBackdrop {
   private buildSkyline(): void {
     const skyline = new THREE.Group();
     skyline.name = 'Skyline';
-    const buildings = [
-      [-28, 7.5, 4.4], [-22, 9.5, 4.8], [-16, 6.2, 4.2], [-10, 8.8, 5.0],
-      [-4, 5.4, 4.4], [3, 6.0, 4.6], [10, 9.2, 5.2], [17, 7.0, 4.5],
-      [23, 9.8, 4.9], [29, 6.8, 4.2],
+
+    // Distant soft mountain / hill silhouettes at z = -29
+    const hillMat = new THREE.MeshBasicMaterial({ color: 0xa5c8e4, transparent: true, opacity: 0.48 });
+    this.ownedMaterials.push(hillMat);
+    const hills: Array<[number, number, number, number]> = [
+      [-26, 5.2, 24, 1.0],
+      [-6, 6.4, 28, 1.0],
+      [16, 5.8, 26, 1.0],
+      [34, 4.6, 22, 1.0],
     ];
-    for (const [bx, bh, bw] of buildings) {
-      const mesh = new THREE.Mesh(new THREE.BoxGeometry(bw, bh, 3.0), this.cityBodyMat);
+    for (const [hx, hr, hw] of hills) {
+      const hillGeo = new THREE.ConeGeometry(hw * 0.5, hr * 2.1, 4);
+      hillGeo.scale(1.4, 1, 0.25);
+      this.skylineGeoList.push(hillGeo);
+      const hill = new THREE.Mesh(hillGeo, hillMat);
+      hill.position.set(hx, hr * 0.6 - 0.5, -28.5);
+      hill.rotation.y = 0.45;
+      skyline.add(hill);
+    }
+
+    // Main skyline silhouettes + rooftop spires, penthouses, and lit windows
+    const buildings: Array<[number, number, number, boolean]> = [
+      [-31, 8.2, 4.4, false],
+      [-25, 11.4, 4.8, true],
+      [-19, 6.8, 4.2, false],
+      [-13, 10.2, 5.0, false],
+      [-6, 6.1, 4.4, false],
+      [1, 7.6, 4.6, true],
+      [8, 11.6, 5.2, false],
+      [15, 7.4, 4.5, false],
+      [21, 12.8, 4.9, true],
+      [28, 8.4, 4.2, false],
+      [34, 9.6, 4.6, false],
+    ];
+    const beaconMat = new THREE.MeshBasicMaterial({ color: 0xf87171 });
+    this.ownedMaterials.push(beaconMat);
+
+    for (const [bx, bh, bw, hasSpire] of buildings) {
+      const bGeo = new THREE.BoxGeometry(bw, bh, 3.0);
+      this.skylineGeoList.push(bGeo);
+      const mesh = new THREE.Mesh(bGeo, this.cityBodyMat);
       mesh.position.set(bx, bh * 0.5 - 0.5, -22);
       skyline.add(mesh);
 
-      const cols = 2;
-      const rows = Math.max(2, Math.floor(bh / 2.6));
+      // Rooftop mechanical crown
+      const capGeo = new THREE.BoxGeometry(bw * 0.58, 0.7, 1.8);
+      this.skylineGeoList.push(capGeo);
+      const cap = new THREE.Mesh(capGeo, this.cityBodyMat);
+      cap.position.set(bx, bh - 0.15, -22);
+      skyline.add(cap);
+
+      if (hasSpire) {
+        const spireGeo = new THREE.CylinderGeometry(0.05, 0.1, 2.8, 6);
+        this.skylineGeoList.push(spireGeo);
+        const spire = new THREE.Mesh(spireGeo, this.cityBodyMat);
+        spire.position.set(bx, bh + 1.5, -22);
+        skyline.add(spire);
+
+        const tipGeo = new THREE.SphereGeometry(0.14, 8, 8);
+        this.skylineGeoList.push(tipGeo);
+        const tip = new THREE.Mesh(tipGeo, beaconMat);
+        tip.position.set(bx, bh + 2.95, -22);
+        skyline.add(tip);
+      }
+
+      const cols = 3;
+      const rows = Math.max(2, Math.floor(bh / 2.2));
       for (let r = 0; r < rows; r++) {
         for (let c = 0; c < cols; c++) {
-          const win = new THREE.Mesh(new THREE.PlaneGeometry(0.55, 0.7), this.cityWindowsMat);
-          win.position.set(bx + (c - 0.5) * 1.25, 1.1 + r * 2.0, -20.45);
+          const winGeo = new THREE.PlaneGeometry(0.46, 0.64);
+          this.skylineGeoList.push(winGeo);
+          const win = new THREE.Mesh(winGeo, this.cityWindowsMat);
+          win.position.set(bx + (c - 1) * 1.12, 1.1 + r * 1.85, -20.45);
           skyline.add(win);
         }
       }
     }
+
+    // Mid-ground urban townhomes & billboards at z = -14 for rich depth parallax
+    const midMat = new THREE.MeshBasicMaterial({ color: 0xc2d5e8, transparent: true, opacity: 0.72 });
+    this.ownedMaterials.push(midMat);
+    const midBuildings: Array<[number, number, number]> = [
+      [-23, 4.4, 3.6],
+      [-15, 5.2, 3.8],
+      [14, 4.8, 3.6],
+      [22, 5.5, 4.0],
+    ];
+    for (const [mx, mh, mw] of midBuildings) {
+      const mGeo = new THREE.BoxGeometry(mw, mh, 2.2);
+      this.skylineGeoList.push(mGeo);
+      const mMesh = new THREE.Mesh(mGeo, midMat);
+      mMesh.position.set(mx, mh * 0.5 - 0.3, -14.5);
+      skyline.add(mMesh);
+    }
+
     this.group.add(skyline);
   }
 
@@ -563,11 +640,17 @@ export class SkyBackdrop {
     });
   }
 
-  private attachHouseWindowGlow(houseRoot: THREE.Group): void {
-    const winPositions: Array<[number, number, number]> = [
-      [-0.65, 1.75, 1.14],
-      [0.65, 1.75, 1.14],
-    ];
+  private attachHouseWindowGlow(houseRoot: THREE.Group, isShopfront = false): void {
+    const winPositions: Array<[number, number, number]> = isShopfront
+      ? [
+          [-0.75, 2.75, -1.16],
+          [0.75, 2.75, -1.16],
+          [-0.42, 0.85, -1.16],
+        ]
+      : [
+          [-0.65, 1.75, -1.15],
+          [0.65, 1.75, -1.15],
+        ];
     for (const [wx, wy, wz] of winPositions) {
       const mat = new THREE.MeshBasicMaterial({
         color: new THREE.Color(1.22, 0.96, 0.45),
@@ -576,10 +659,61 @@ export class SkyBackdrop {
       });
       this.neighborhoodMaterials.push(mat);
       const pane = new THREE.Mesh(this.houseWinGeo, mat);
-      pane.position.set(wx, wy, wz);
+      pane.position.set(wx, wy, Math.abs(wz));
       houseRoot.add(pane);
       this.houseWindowMats.push(mat);
     }
+  }
+
+  private createSidewalkStreetFurniture(halfW: number): void {
+    // 1. Cozy Japanese Jidohanbaiki (vending machine) beside left tree
+    const vmGroup = new THREE.Group();
+    vmGroup.position.set(-halfW - 3.35, 0, 1.45);
+    const bodyGeo = new THREE.BoxGeometry(0.72, 1.42, 0.56);
+    const dispGeo = new THREE.PlaneGeometry(0.54, 0.62);
+    this.neighborhoodGeos.push(bodyGeo, dispGeo);
+    const bodyMat = new THREE.MeshToonMaterial({ color: 0xef4444, gradientMap: this.kit.gradientMap });
+    const dispMat = new THREE.MeshBasicMaterial({ color: 0xe0f2fe });
+    this.neighborhoodMaterials.push(bodyMat, dispMat);
+    const vmBody = new THREE.Mesh(bodyGeo, bodyMat);
+    vmBody.position.y = 0.71;
+    vmBody.castShadow = true;
+    const vmDisp = new THREE.Mesh(dispGeo, dispMat);
+    vmDisp.position.set(0, 0.94, 0.29);
+    vmGroup.add(vmBody, vmDisp);
+    this.neighborhoodGroup.add(vmGroup);
+
+    // 2. Wooden anime park bench + postbox beside right shopfront
+    const benchGroup = new THREE.Group();
+    benchGroup.position.set(halfW + 3.1, 0, 1.42);
+    const seatGeo = new THREE.BoxGeometry(1.18, 0.1, 0.44);
+    const backGeo = new THREE.BoxGeometry(1.18, 0.34, 0.08);
+    const legGeo = new THREE.BoxGeometry(0.08, 0.42, 0.4);
+    this.neighborhoodGeos.push(seatGeo, backGeo, legGeo);
+    const woodMat = new THREE.MeshToonMaterial({ color: 0xb45309, gradientMap: this.kit.gradientMap });
+    const ironMat = new THREE.MeshToonMaterial({ color: 0x334155, gradientMap: this.kit.gradientMap });
+    this.neighborhoodMaterials.push(woodMat, ironMat);
+    const seat = new THREE.Mesh(seatGeo, woodMat);
+    seat.position.y = 0.4;
+    const back = new THREE.Mesh(backGeo, woodMat);
+    back.position.set(0, 0.68, -0.18);
+    const legL = new THREE.Mesh(legGeo, ironMat);
+    legL.position.set(-0.48, 0.21, 0);
+    const legR = new THREE.Mesh(legGeo, ironMat);
+    legR.position.set(0.48, 0.21, 0);
+    benchGroup.add(seat, back, legL, legR);
+    this.neighborhoodGroup.add(benchGroup);
+
+    // 3. Cute red round mailbox
+    const postGeo = new THREE.CylinderGeometry(0.18, 0.18, 0.98, 12);
+    const capGeo = new THREE.SphereGeometry(0.18, 12, 8);
+    this.neighborhoodGeos.push(postGeo, capGeo);
+    const post = new THREE.Mesh(postGeo, bodyMat);
+    post.position.set(halfW + 1.15, 0.49, 1.65);
+    post.castShadow = true;
+    const postCap = new THREE.Mesh(capGeo, bodyMat);
+    postCap.position.set(halfW + 1.15, 0.98, 1.65);
+    this.neighborhoodGroup.add(post, postCap);
   }
 
   private rebuildNeighborhood(plotWidth: number): void {
@@ -589,9 +723,13 @@ export class SkyBackdrop {
     while (this.neighborhoodGroup.children.length > 0) {
       this.neighborhoodGroup.remove(this.neighborhoodGroup.children[0]);
     }
+    for (const geo of this.neighborhoodGeos) {
+      geo.dispose();
+    }
     for (const mat of this.neighborhoodMaterials) {
       mat.dispose();
     }
+    this.neighborhoodGeos = [];
     this.neighborhoodMaterials = [];
     this.swayTargets = [];
     this.streetlampAccents = [];
@@ -599,14 +737,14 @@ export class SkyBackdrop {
 
     const halfW = plotWidth * SLOT_3D * 0.5;
     const placements: Array<{ prefab: string; x: number; z: number; scale?: number; rotY?: number }> = [
-      { prefab: 'Prop_HouseA', x: -halfW - 4.6, z: -0.6, scale: 0.96, rotY: 0.08 },
-      { prefab: 'Prop_HouseA', x: halfW + 4.6, z: -0.6, scale: 0.96, rotY: -0.08 },
+      { prefab: 'Prop_HouseA', x: -halfW - 4.8, z: -0.55, scale: 0.98, rotY: 0.08 },
+      { prefab: 'Prop_HouseB', x: halfW + 4.8, z: -0.55, scale: 0.98, rotY: -0.08 },
       { prefab: 'Prop_Tree', x: -halfW - 1.55, z: 0.55, scale: 1.0 },
       { prefab: 'Prop_Tree', x: halfW + 1.55, z: 0.55, scale: 1.0 },
-      { prefab: 'Prop_Tree', x: -halfW - 7.4, z: -1.1, scale: 1.12 },
-      { prefab: 'Prop_Tree', x: halfW + 7.4, z: -1.1, scale: 1.12 },
-      { prefab: 'Prop_Streetlamp', x: -halfW - 2.3, z: 1.35, scale: 0.95 },
-      { prefab: 'Prop_Streetlamp', x: halfW + 2.3, z: 1.35, scale: 0.95 },
+      { prefab: 'Prop_Tree', x: -halfW - 7.8, z: -1.1, scale: 1.14 },
+      { prefab: 'Prop_Tree', x: halfW + 7.8, z: -1.1, scale: 1.14 },
+      { prefab: 'Prop_Streetlamp', x: -halfW - 2.35, z: 1.35, scale: 0.95 },
+      { prefab: 'Prop_Streetlamp', x: halfW + 2.35, z: 1.35, scale: 0.95 },
     ];
 
     let treeIdx = 0;
@@ -624,15 +762,19 @@ export class SkyBackdrop {
       } else if (p.prefab === 'Prop_Streetlamp') {
         this.attachStreetlampGlow(obj);
       } else if (p.prefab === 'Prop_HouseA') {
-        this.attachHouseWindowGlow(obj);
+        this.attachHouseWindowGlow(obj, false);
+      } else if (p.prefab === 'Prop_HouseB') {
+        this.attachHouseWindowGlow(obj, true);
       }
     }
+
+    this.createSidewalkStreetFurniture(halfW);
 
     // Flanking sidewalk bushes that sway with the same wind field
     this.createBush(-halfW - 2.9, 0.85, 0.92, 0.5);
     this.createBush(halfW + 2.9, 0.85, 0.95, 1.8);
-    this.createBush(-halfW - 6.1, 0.35, 1.05, 2.7);
-    this.createBush(halfW + 6.1, 0.35, 1.0, 3.6);
+    this.createBush(-halfW - 6.3, 0.35, 1.05, 2.7);
+    this.createBush(halfW + 6.3, 0.35, 1.0, 3.6);
   }
 
   private redrawSkyGradient(): void {
@@ -836,6 +978,8 @@ export class SkyBackdrop {
     for (const shaft of this.sunbeamShafts) {
       shaft.mesh.geometry.dispose();
     }
+    for (const geo of this.skylineGeoList) geo.dispose();
+    for (const geo of this.neighborhoodGeos) geo.dispose();
     for (const mat of this.ownedMaterials) mat.dispose();
     for (const mat of this.neighborhoodMaterials) mat.dispose();
     this.cityBodyMat.dispose();

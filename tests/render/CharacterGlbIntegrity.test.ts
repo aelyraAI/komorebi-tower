@@ -5,7 +5,7 @@ import { ALL_CHARACTER_PROFILES } from '@core/catalog';
 
 interface GltfJson {
   extensionsRequired?: string[];
-  nodes?: Array<{ name?: string; mesh?: number; children?: number[] }>;
+  nodes?: Array<{ name?: string; mesh?: number; children?: number[]; translation?: [number, number, number] }>;
   meshes?: Array<{
     name?: string;
     primitives: Array<{ attributes: Record<string, number> }>;
@@ -88,5 +88,11 @@ describe('komorebi_characters.glb limb detail & offline ThreeToonKit integrity',
     for (const hairPivot of ['HairTail_Chibi_hana', 'HairTail_Chibi_sora', 'HairTail_Chibi_rei', 'Ahoge_Chibi_hana', 'Ahoge_Chibi_hiro']) {
       expect(nodesByName.has(hairPivot), `Missing secondary spring pivot ${hairPivot}`).toBe(true);
     }
+
+    // Verify upgraded shoulder clearance & elongated arms (GLTF Y-up)
+    const armL = nodesByName.get('ArmL_Chibi_hana');
+    const handL = nodesByName.get('Chibi_hana_hand_L');
+    expect(armL?.translation?.[0] ?? 0).toBeLessThanOrEqual(-0.19);
+    expect(handL?.translation?.[1] ?? 0).toBeLessThanOrEqual(-0.25);
   });
 });

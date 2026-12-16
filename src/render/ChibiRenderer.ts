@@ -632,11 +632,11 @@ export class ChibiRenderer {
         targetLegLX = strideL;
         targetLegRX = strideR;
 
-        // Counter-rotating arms
-        targetArmLX = -strideL * 0.74;
-        targetArmRX = -strideR * 0.74;
-        targetArmLZ = -0.05;
-        targetArmRZ = 0.05;
+        // Counter-rotating arms with natural outward anime chibi flare
+        targetArmLX = -strideL * 0.88;
+        targetArmRX = -strideR * 0.88;
+        targetArmLZ = -0.24;
+        targetArmRZ = 0.24;
 
         // Double-frequency weight bounce & pelvis hip sway
         extraPosY = (0.5 - 0.5 * Math.cos(2 * p)) * 0.058 * speedNorm;
@@ -660,13 +660,13 @@ export class ChibiRenderer {
         extraPosY = breath * 0.008;
 
         if (agent.state === 'working_construction') {
-          // Energetic construction hammering / wrenching swing with impact squash
+          // Energetic construction hammering / wrenching swing with clear outward arm arc
           const strikeCycle = (idle * 9.5) % (Math.PI * 2);
           const strike = Math.pow(Math.max(0, Math.sin(strikeCycle)), 2);
-          targetArmRX = -2.15 + strike * 1.72;
-          targetArmRZ = -0.12;
-          targetArmLX = -0.42 + Math.sin(idle * 4.5) * 0.08;
-          targetArmLZ = 0.1;
+          targetArmRX = -2.2 + strike * 1.75;
+          targetArmRZ = 0.28;
+          targetArmLX = -0.45 + Math.sin(idle * 4.5) * 0.08;
+          targetArmLZ = -0.24;
           targetTorsoLean = 0.06 + strike * 0.24;
           targetBodyScaleY = 1 - strike * 0.055;
           targetBodyScaleXZ = 1 + strike * 0.028;
@@ -688,10 +688,10 @@ export class ChibiRenderer {
           targetLegRX = tapGate * -Math.max(0, Math.sin(idle * 9.5)) * 0.17;
           targetLegLX = 0.03;
 
-          targetArmLX = -0.22 + Math.sin(idle * 2.2) * 0.03;
-          targetArmRX = -0.22 + Math.sin(idle * 2.8 + 0.6) * 0.06;
-          targetArmLZ = 0.08;
-          targetArmRZ = -0.08;
+          targetArmLX = -0.26 + Math.sin(idle * 2.2) * 0.04;
+          targetArmRX = -0.26 + Math.sin(idle * 2.8 + 0.6) * 0.07;
+          targetArmLZ = -0.22;
+          targetArmRZ = 0.22;
           posZ = 0.26;
         } else if (agent.state === 'in_room') {
           const room = agent.targetRoomId ? roomById.get(agent.targetRoomId) : undefined;
@@ -705,8 +705,10 @@ export class ChibiRenderer {
             targetHeadTargetX = Math.sin(idle * 2.6) * 0.075;
             targetHeadRotY = Math.sin(idle * 0.95) * 0.22;
             targetBodyRotZ = Math.sin(idle * 1.1) * 0.035;
-            targetArmRX = -0.45 - Math.max(0, Math.sin(idle * 0.85)) * 0.44;
-            targetArmLX = -0.20;
+            targetArmRX = -0.48 - Math.max(0, Math.sin(idle * 0.85)) * 0.45;
+            targetArmLX = -0.24;
+            targetArmLZ = -0.24;
+            targetArmRZ = 0.24;
           } else if (rType === 'office') {
             // Seated focused desk typing pose!
             extraPosY = -0.11 + breath * 0.005;
@@ -715,17 +717,19 @@ export class ChibiRenderer {
             targetTorsoLean = 0.10;
             targetHeadTargetX = 0.04 + Math.sin(idle * 3.1) * 0.048;
             targetHeadRotY = Math.sin(idle * 0.75) * 0.12;
-            targetArmLX = -0.58 + Math.sin(idle * 14.0) * 0.055;
-            targetArmRX = -0.58 - Math.sin(idle * 14.0) * 0.055;
-            targetArmLZ = 0.08;
-            targetArmRZ = -0.08;
+            targetArmLX = -0.62 + Math.sin(idle * 14.0) * 0.06;
+            targetArmRX = -0.62 - Math.sin(idle * 14.0) * 0.06;
+            targetArmLZ = -0.18;
+            targetArmRZ = 0.18;
           } else if (rType === 'arcade') {
             // Excited arcade sway & button-mashing
             targetBodyRotZ = Math.sin(idle * 3.4) * 0.062;
             targetHeadTargetX = Math.sin(idle * 6.8) * 0.06;
             targetHeadRotY = Math.sin(idle * 1.9) * 0.14;
-            targetArmLX = -0.58 + Math.sin(idle * 13.0) * 0.09;
-            targetArmRX = -0.58 - Math.sin(idle * 13.0) * 0.09;
+            targetArmLX = -0.60 + Math.sin(idle * 13.0) * 0.10;
+            targetArmRX = -0.60 - Math.sin(idle * 13.0) * 0.10;
+            targetArmLZ = -0.20;
+            targetArmRZ = 0.20;
           } else if (rType === 'apartment' || rType === 'penthouse') {
             // Relaxed seated living/lounge posture
             extraPosY = -0.08 + breath * 0.007;
@@ -734,36 +738,42 @@ export class ChibiRenderer {
             targetHeadRotY = Math.sin(idle * 0.95) * 0.18;
             targetHeadTargetX = Math.sin(idle * 1.9) * 0.042;
             targetBodyRotZ = Math.sin(idle * 1.0) * 0.028;
-            targetArmLX = -0.10 + Math.sin(idle * 1.3) * 0.04;
-            targetArmRX = -0.10 - Math.sin(idle * 1.3) * 0.04;
+            targetArmLX = -0.14 + Math.sin(idle * 1.3) * 0.04;
+            targetArmRX = -0.14 - Math.sin(idle * 1.3) * 0.04;
+            targetArmLZ = -0.26;
+            targetArmRZ = 0.26;
           } else {
             // Relaxed standing / browsing / rooftop breathing & head sway
             targetHeadRotY = Math.sin(idle * 0.95) * 0.18;
             targetHeadTargetX = Math.sin(idle * 1.9) * 0.042;
             targetBodyRotZ = Math.sin(idle * 1.0) * 0.028;
-            targetArmLX = -0.06 + Math.sin(idle * 1.3) * 0.04;
-            targetArmRX = -0.06 - Math.sin(idle * 1.3) * 0.04;
+            targetArmLX = -0.10 + Math.sin(idle * 1.3) * 0.04;
+            targetArmRX = -0.10 - Math.sin(idle * 1.3) * 0.04;
+            targetArmLZ = -0.26;
+            targetArmRZ = 0.26;
           }
           posZ = 0.22;
         } else {
           // Brief pause while walking/leaving
           targetHeadRotY = Math.sin(idle * 1.1) * 0.14;
           targetHeadTargetX = Math.sin(idle * 2.0) * 0.03;
+          targetArmLZ = -0.25;
+          targetArmRZ = 0.25;
           posZ = 0.28;
         }
       }
 
       // Rain umbrella arm pose overrides ArmL gently
       if (holdingUmbrella) {
-        targetArmLX = -0.62 + (isMoving ? Math.sin(parts.walkPhase) * 0.04 : 0);
-        targetArmLZ = -0.14;
+        targetArmLX = -0.64 + (isMoving ? Math.sin(parts.walkPhase) * 0.04 : 0);
+        targetArmLZ = -0.22;
       }
 
       // Passing greet friendly wave overrides ArmR + adds cheerful head tilt
       if (parts.waveTimer > 0) {
         const waveEnv = Math.min(1, parts.waveTimer * 3.2);
         targetArmRX = -2.15 * waveEnv + targetArmRX * (1 - waveEnv);
-        targetArmRZ = (0.42 + Math.sin(this.elapsedSec * 16 + parts.idlePhase) * 0.28) * waveEnv;
+        targetArmRZ = (0.48 + Math.sin(this.elapsedSec * 16 + parts.idlePhase) * 0.28) * waveEnv;
         targetHeadTargetZ += 0.12 * waveEnv;
       }
 

@@ -192,6 +192,37 @@ export class LivingWorldProps {
     dashes.instanceMatrix.needsUpdate = true;
     roadGroup.add(dashes);
 
+    // Pedestrian crosswalk (Odan-hodo) strips & safety bollards flanking avenue
+    const stripeGeo = this.trackGeo(new THREE.BoxGeometry(0.42, 0.012, 1.75));
+    const stripeCount = 12;
+    const zebra = new THREE.InstancedMesh(stripeGeo, dashMat, stripeCount);
+    zebra.receiveShadow = true;
+    let zi = 0;
+    for (const crossX of [-11.5, 11.5]) {
+      for (let s = 0; s < 6; s++) {
+        this.dummy.position.set(crossX + (s - 2.5) * 0.72, 0.012, 3.8);
+        this.dummy.rotation.set(0, 0, 0);
+        this.dummy.scale.setScalar(1);
+        this.dummy.updateMatrix();
+        zebra.setMatrixAt(zi++, this.dummy.matrix);
+      }
+    }
+    zebra.instanceMatrix.needsUpdate = true;
+    roadGroup.add(zebra);
+
+    const bollardGeo = this.trackGeo(new THREE.CylinderGeometry(0.055, 0.065, 0.42, 8));
+    const bollardMat = this.toonMat(0x475569);
+    const bollardBandMat = this.trackMat(new THREE.MeshBasicMaterial({ color: 0xfacc15 }));
+    const bandGeo = this.trackGeo(new THREE.CylinderGeometry(0.062, 0.062, 0.08, 8));
+    for (const bx of [-13.5, -9.5, 9.5, 13.5]) {
+      const b = new THREE.Mesh(bollardGeo, bollardMat);
+      b.position.set(bx, 0.21, 2.52);
+      b.castShadow = true;
+      const band = new THREE.Mesh(bandGeo, bollardBandMat);
+      band.position.set(bx, 0.34, 2.52);
+      roadGroup.add(b, band);
+    }
+
     this.group.add(roadGroup);
   }
 

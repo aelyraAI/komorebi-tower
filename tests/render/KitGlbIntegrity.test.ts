@@ -49,20 +49,30 @@ describe('komorebi_kit.glb asset integrity (mistake-to-check)', () => {
       'Prefab_express_cab',
       'Prop_CraneHook',
       'Prop_HouseA',
+      'Prop_HouseB',
       'Prop_PlotUnit',
       'Prop_Streetlamp',
       'Prop_Tree',
+      'Chibi_worker',
     ];
 
     for (const name of expectedPrefabs) {
       expect(nodeNames.has(name), `Missing prefab node ${name} in komorebi_kit.glb`).toBe(true);
     }
 
-    // Verify upgraded interior accents exist
+    // Verify upgraded interior, architectural prop & articulated Chibi_worker accents exist
     expect(nodeNames.has('Room_lobby_ChandRing')).toBe(true);
     expect(nodeNames.has('Room_cafe_Cup0')).toBe(true);
     expect(nodeNames.has('Room_arcade_Joy0')).toBe(true);
     expect(nodeNames.has('Room_restaurant_Noren0')).toBe(true);
     expect(nodeNames.has('Room_utility_b1_Valve0')).toBe(true);
+    expect(nodeNames.has('Prop_HouseA_Chimney')).toBe(true);
+    expect(nodeNames.has('Prop_HouseB_ShopSignGlow')).toBe(true);
+    expect(nodeNames.has('Room_escalator_Step0')).toBe(true);
+    expect(nodeNames.has('Room_rooftop_garden_PergolaBeam')).toBe(true);
+    expect(nodeNames.has('ArmL_Chibi_worker')).toBe(true);
+    expect(nodeNames.has('ArmR_Chibi_worker')).toBe(true);
+    expect(nodeNames.has('Chibi_worker_hand_L')).toBe(true);
+    expect(nodeNames.has('Chibi_worker_hand_R')).toBe(true);
   });
 });

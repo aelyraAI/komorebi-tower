@@ -389,9 +389,9 @@ export class TowerRenderer {
           flGroup.position.y = Math.max(-0.06, dropSp.value);
         }
 
-        // Concrete floor slab & ceiling rim
+        // Concrete floor slab & sculpted architectural cornice rim
         const slab = new THREE.Mesh(
-          new THREE.BoxGeometry(totalW + 0.5, 0.14, DEPTH_3D + 0.2),
+          new THREE.BoxGeometry(totalW + 0.56, 0.14, DEPTH_3D + 0.22),
           isB1 ? earthCutMat : slabMat,
         );
         slab.position.set(0, yBot - 0.05, 0);
@@ -399,9 +399,18 @@ export class TowerRenderer {
         slab.receiveShadow = true;
         flGroup.add(slab);
 
-        // Left & right structural columns
+        if (!isB1) {
+          const cornice = new THREE.Mesh(
+            new THREE.BoxGeometry(totalW + 0.66, 0.065, DEPTH_3D + 0.30),
+            frameMat,
+          );
+          cornice.position.set(0, yBot - 0.11, 0);
+          flGroup.add(cornice);
+        }
+
+        // Left & right structural columns with fluted pilasters & exterior utility risers
         const colL = new THREE.Mesh(
-          new THREE.BoxGeometry(0.24, FLOOR_3D, DEPTH_3D + 0.2),
+          new THREE.BoxGeometry(0.26, FLOOR_3D, DEPTH_3D + 0.22),
           isB1 ? earthCutMat : frameMat,
         );
         colL.position.set(-totalW * 0.5 - 0.14, yCenter, 0);
@@ -411,6 +420,31 @@ export class TowerRenderer {
         const colR = colL.clone();
         colR.position.x = totalW * 0.5 + 0.14;
         flGroup.add(colR);
+
+        if (!isB1) {
+          const pilasterL = new THREE.Mesh(
+            new THREE.BoxGeometry(0.10, FLOOR_3D * 0.92, 0.18),
+            slabMat,
+          );
+          pilasterL.position.set(-totalW * 0.5 - 0.25, yCenter, DEPTH_3D * 0.35);
+          const pilasterR = pilasterL.clone();
+          pilasterR.position.x = totalW * 0.5 + 0.25;
+          flGroup.add(pilasterL, pilasterR);
+
+          // Ground floor welcoming planter boxes flanking 1F columns
+          if (floorIdx === 1) {
+            const potMat = new THREE.MeshToonMaterial({ color: 0xc2410c, gradientMap: this.kit.gradientMap });
+            const leafMat = new THREE.MeshToonMaterial({ color: 0x4ade80, gradientMap: this.kit.gradientMap });
+            for (const sx of [-1, 1] as const) {
+              const px = sx * (totalW * 0.5 + 0.58);
+              const pot = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.28, 0.42), potMat);
+              pot.position.set(px, yBot + 0.14, DEPTH_3D * 0.38);
+              const bush = new THREE.Mesh(new THREE.SphereGeometry(0.24, 10, 8), leafMat);
+              bush.position.set(px, yBot + 0.36, DEPTH_3D * 0.38);
+              flGroup.add(pot, bush);
+            }
+          }
+        }
 
         this.structureGroup.add(flGroup);
         this.floorGroups.set(floorIdx, flGroup);
@@ -477,13 +511,28 @@ export class TowerRenderer {
       const topY = floorTo3dBottomY(nextFloor);
 
       const roofCap = new THREE.Mesh(
-        new THREE.BoxGeometry(totalW + 0.65, 0.16, DEPTH_3D + 0.28),
+        new THREE.BoxGeometry(totalW + 0.68, 0.16, DEPTH_3D + 0.3),
         slabMat,
       );
       roofCap.position.set(0, topY - 0.06, 0);
       roofCap.castShadow = true;
       roofCap.receiveShadow = true;
       this.structureGroup.add(roofCap);
+
+      // Sleek architectural roof parapet fence rails
+      const parapetRail = new THREE.Mesh(
+        new THREE.BoxGeometry(totalW + 0.64, 0.06, 0.08),
+        frameMat,
+      );
+      parapetRail.position.set(0, topY + 0.26, DEPTH_3D * 0.5 + 0.08);
+      this.structureGroup.add(parapetRail);
+      const postCount = Math.max(4, snap.plotWidth + 1);
+      for (let i = 0; i < postCount; i++) {
+        const px = -totalW * 0.5 - 0.16 + (i / (postCount - 1)) * (totalW + 0.32);
+        const post = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.24, 0.06), frameMat);
+        post.position.set(px, topY + 0.12, DEPTH_3D * 0.5 + 0.08);
+        this.structureGroup.add(post);
+      }
 
       if (!this.showcaseOnly) {
         const buildZone = new THREE.Mesh(
