@@ -1,10 +1,13 @@
-import type { EngineSnapshot, GamePhase, MiniEvent, WeatherType } from '@core/types';
+import { ROOM_CATALOG } from '@core/catalog';
+import type { EngineSnapshot, GamePhase, MiniEvent, MissionItem, WeatherType } from '@core/types';
 import { formatClock, formatYen, localize, onLangChange, t } from './i18n';
 
 export interface HudBarCallbacks {
   onSetSpeed: (speed: 0 | 1 | 2) => void;
   onCameraFloor: (target: '1f' | 'top') => void;
   onToggleChatter: () => void;
+  onOpenMyRooms: () => void;
+  onClaimMission: (missionId: string) => void;
   onOpenAlmanac: () => void;
   onOpenPostcard: () => void;
   onOpenSettings: () => void;
@@ -48,6 +51,10 @@ export class HudBar {
   private btnCamTop!: HTMLButtonElement;
   private btnChatter!: HTMLButtonElement;
   private elChatterBadge!: HTMLElement;
+  private btnRooms!: HTMLButtonElement;
+  private elRoomsBadge!: HTMLElement;
+  private elMissionStrip!: HTMLDivElement;
+  private lastMissionsKey = '';
   private btnAlmanac!: HTMLButtonElement;
   private btnPostcard!: HTMLButtonElement;
   private btnSettings!: HTMLButtonElement;
@@ -139,8 +146,22 @@ export class HudBar {
       this.btnPrestige.classList.add('hidden');
     }
 
-    // Active mini-event pill
+    // Active mini-event pill & Rooms alert count + Missions strip
     this.renderMiniEvent(snapshot.activeMiniEvent);
+
+    let roomAlerts = 0;
+    for (const r of snapshot.rooms) {
+      if (r.incidentActive || (ROOM_CATALOG[r.type].requiresTenant && !r.tenantId)) {
+        roomAlerts++;
+      }
+    }
+    if (roomAlerts > 0) {
+      this.elRoomsBadge.textContent = roomAlerts > 9 ? '9+' : String(roomAlerts);
+      this.elRoomsBadge.classList.remove('hidden');
+    } else {
+      this.elRoomsBadge.classList.add('hidden');
+    }
+    this.renderMissions(snapshot.missions);
   }
 
   destroy(): void {
@@ -157,6 +178,49 @@ export class HudBar {
     this.elMiniEventWrap.classList.remove('hidden');
     this.btnMiniEvent.dataset.eventId = event.id;
     this.elMiniEventTitle.textContent = localize(event.title);
+  }
+
+  private renderMissions(missions: MissionItem[]): void {
+    const key = missions.map((m) => `${m.id}:${m.progress}:${m.completed ? 1 : 0}`).join('|');
+    if (key === this.lastMissionsKey) return;
+    this.lastMissionsKey = key;
+
+    if (missions.length === 0) {
+      this.elMissionStrip.classList.add('hidden');
+      this.elMissionStrip.innerHTML = '';
+      return;
+    }
+
+    this.elMissionStrip.classList.remove('hidden');
+    this.elMissionStrip.innerHTML = missions
+      .map((m) => {
+        if (m.completed) {
+          return `
+            <button type="button" data-mission-id="${m.id}" data-testid="btn-claim-${m.id}" class="kt-pill rounded-xl px-2.5 py-1 min-h-[30px] border-emerald-500 bg-emerald-50 text-emerald-900 flex items-center gap-1.5 text-[11px] font-black shrink-0 cursor-pointer animate-pulse">
+              <span>✓</span>
+              <span class="truncate max-w-[140px]">${localize(m.title)}</span>
+              <span class="px-1.5 py-0.5 rounded-lg bg-emerald-600 text-white text-[10px]">${t('missions.claim', {
+                reward: formatYen(m.rewardMoney),
+              })}</span>
+            </button>
+          `;
+        }
+        return `
+          <div class="kt-pill rounded-xl px-2.5 py-1 min-h-[30px] flex items-center gap-1.5 text-[11px] font-bold text-slate-800 shrink-0">
+            <span class="text-amber-600">🎯</span>
+            <span class="truncate max-w-[130px]">${localize(m.title)}</span>
+            <span class="px-1.5 py-0.5 rounded-md bg-amber-100 text-amber-900 text-[10px] font-black">${m.progress}/${m.target}</span>
+          </div>
+        `;
+      })
+      .join('');
+
+    this.elMissionStrip.querySelectorAll<HTMLButtonElement>('[data-mission-id]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const id = btn.dataset.missionId;
+        if (id) this.callbacks.onClaimMission(id);
+      });
+    });
   }
 
   private setActiveSpeedBtn(btn: HTMLButtonElement, active: boolean): void {
@@ -231,6 +295,11 @@ export class HudBar {
 
           <button type="button" data-ref="btn-cam-1f" data-testid="btn-cam-1f" class="kt-btn kt-btn-cream px-2.5 text-xs rounded-2xl">1F</button>
           <button type="button" data-ref="btn-cam-top" data-testid="btn-cam-top" class="kt-btn kt-btn-cream px-2.5 text-xs rounded-2xl">⬆</button>
+          <button type="button" data-ref="btn-rooms" data-testid="btn-open-rooms" class="relative kt-btn kt-btn-cream px-2.5 text-xs rounded-2xl">
+            <span>🚪</span>
+            <span class="hidden xl:inline" data-label="rooms">Ruangan</span>
+            <span data-ref="rooms-badge" class="hidden -top-1 -right-1 absolute min-w-[18px] h-[18px] px-1 rounded-full bg-rose-500 text-white text-[10px] font-black flex items-center justify-center">0</span>
+          </button>
           <button type="button" data-ref="btn-prestige" data-testid="btn-open-prestige" class="hidden kt-btn kt-btn-amber px-2.5 text-xs rounded-2xl">🏙️</button>
           <button type="button" data-ref="btn-almanac" data-testid="btn-open-almanac" class="kt-btn kt-btn-cream px-2.5 text-xs rounded-2xl">
             <span>📖</span>
@@ -246,6 +315,7 @@ export class HudBar {
           </button>
         </div>
       </div>
+      <div data-ref="mission-strip" data-testid="mission-strip" class="pointer-events-auto kt-scroll-x hidden flex items-center gap-1.5 w-full pb-0.5"></div>
     `;
 
     this.elDayText = this.element.querySelector('[data-ref="day-text"]')!;
@@ -264,6 +334,9 @@ export class HudBar {
     this.btnCamTop = this.element.querySelector('[data-ref="btn-cam-top"]')!;
     this.btnChatter = this.element.querySelector('[data-ref="btn-chatter"]')!;
     this.elChatterBadge = this.element.querySelector('[data-ref="chatter-badge"]')!;
+    this.btnRooms = this.element.querySelector('[data-ref="btn-rooms"]')!;
+    this.elRoomsBadge = this.element.querySelector('[data-ref="rooms-badge"]')!;
+    this.elMissionStrip = this.element.querySelector('[data-ref="mission-strip"]')!;
     this.btnAlmanac = this.element.querySelector('[data-ref="btn-almanac"]')!;
     this.btnPostcard = this.element.querySelector('[data-ref="btn-postcard"]')!;
     this.btnSettings = this.element.querySelector('[data-ref="btn-settings"]')!;
@@ -283,6 +356,7 @@ export class HudBar {
       this.clearChatterUnread();
       this.callbacks.onToggleChatter();
     });
+    this.btnRooms.addEventListener('click', () => this.callbacks.onOpenMyRooms());
     this.btnAlmanac.addEventListener('click', () => this.callbacks.onOpenAlmanac());
     this.btnPostcard.addEventListener('click', () => this.callbacks.onOpenPostcard());
     this.btnSettings.addEventListener('click', () => this.callbacks.onOpenSettings());
@@ -304,6 +378,11 @@ export class HudBar {
     const chatterLbl = this.btnChatter.querySelector('[data-label="chatter"]');
     if (chatterLbl) chatterLbl.textContent = t('hud.chatter');
     this.btnChatter.title = t('hud.chatter');
+
+    const roomsLbl = this.btnRooms.querySelector('[data-label="rooms"]');
+    if (roomsLbl) roomsLbl.textContent = t('hud.rooms');
+    this.btnRooms.title = t('hud.rooms');
+    this.lastMissionsKey = '';
 
     const almanacLbl = this.btnAlmanac.querySelector('[data-label="almanac"]');
     if (almanacLbl) almanacLbl.textContent = t('hud.almanac');

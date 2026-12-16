@@ -130,6 +130,20 @@ export class TowerRenderer {
     metalness: 0.45,
     roughness: 0.25,
   });
+  private sharedLv4TrimMat = new THREE.MeshStandardMaterial({
+    color: 0x38bdf8,
+    emissive: 0x0284c7,
+    emissiveIntensity: 0.65,
+    metalness: 0.4,
+    roughness: 0.25,
+  });
+  private sharedLv5TrimMat = new THREE.MeshStandardMaterial({
+    color: 0xfef9c3,
+    emissive: 0xf59e0b,
+    emissiveIntensity: 0.95,
+    metalness: 0.65,
+    roughness: 0.2,
+  });
   private sharedBeaconMat = new THREE.MeshBasicMaterial({
     color: 0xff3b30,
   });
@@ -729,9 +743,16 @@ export class TowerRenderer {
           roomPrefab.add(poleLeft, poleRight, topHeader, liftBar);
           this.scaffoldMeshes.push(liftBar);
         } else if (room.level >= 2 && !OPEN_AIR_OR_TRANSIT_ROOMS.has(room.type)) {
-          // Architectural crown & sconce upgrades for Lv.2 / Lv.3 rooms
+          // Architectural crown & sconce upgrades for Lv.2..Lv.5 rooms
           const w = room.widthSlots * SLOT_3D;
-          const trimMat = room.level >= 3 ? this.sharedLv3TrimMat : this.sharedLv2TrimMat;
+          const trimMat =
+            room.level >= 5
+              ? this.sharedLv5TrimMat
+              : room.level === 4
+                ? this.sharedLv4TrimMat
+                : room.level === 3
+                  ? this.sharedLv3TrimMat
+                  : this.sharedLv2TrimMat;
           const trimZ = DEPTH_3D * 0.49;
 
           const crownLintel = new THREE.Mesh(
@@ -751,16 +772,31 @@ export class TowerRenderer {
           }
 
           if (room.level >= 3) {
-            const crownStar = new THREE.Mesh(this.sharedCrownGeo, this.sharedLv3TrimMat);
+            const crownStar = new THREE.Mesh(
+              this.sharedCrownGeo,
+              room.level >= 5 ? this.sharedLv5TrimMat : this.sharedLv3TrimMat,
+            );
             crownStar.position.set(0, FLOOR_3D - 0.12, trimZ + 0.05);
             roomPrefab.add(crownStar);
 
             const skirtTrim = new THREE.Mesh(
               new THREE.BoxGeometry(w * 0.9, 0.06, 0.07),
-              this.sharedLv2TrimMat,
+              room.level >= 4 ? this.sharedLv4TrimMat : this.sharedLv2TrimMat,
             );
             skirtTrim.position.set(0, 0.16, trimZ);
             roomPrefab.add(skirtTrim);
+          }
+
+          if (room.level >= 4) {
+            for (const side of [-1, 1] as const) {
+              const sideStar = new THREE.Mesh(
+                this.sharedCrownGeo,
+                room.level >= 5 ? this.sharedLv5TrimMat : this.sharedLv4TrimMat,
+              );
+              sideStar.scale.setScalar(0.75);
+              sideStar.position.set(side * w * 0.32, FLOOR_3D - 0.12, trimZ + 0.04);
+              roomPrefab.add(sideStar);
+            }
           }
         }
 
@@ -965,6 +1001,8 @@ export class TowerRenderer {
     this.sharedScafPoleMat.dispose();
     this.sharedLv2TrimMat.dispose();
     this.sharedLv3TrimMat.dispose();
+    this.sharedLv4TrimMat.dispose();
+    this.sharedLv5TrimMat.dispose();
     this.sharedBeaconMat.dispose();
     this.roomBadges.clear();
     this.roomWindowGlows.clear();

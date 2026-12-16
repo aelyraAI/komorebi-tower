@@ -84,15 +84,15 @@
     "semantic_hash": ""
   },
   "src/core/ChibiAgentSystem.ts": {
-    "mtime": 1797395656.020235,
-    "seen": 1797395754.4719613,
-    "ast_hash": "bb1056bad3d32b3d9062d4e392d26806",
+    "mtime": 1797400446.2994046,
+    "seen": 1797400972.7865958,
+    "ast_hash": "d304b4cfcfe5dd856290651b6eb7c904",
     "semantic_hash": ""
   },
   "src/core/DayCycleEconomy.ts": {
-    "mtime": 1797348044.4946423,
-    "seen": 1797348874.6540518,
-    "ast_hash": "d1ab5efd2d25811a502dfc5eac0cbd49",
+    "mtime": 1797400446.278171,
+    "seen": 1797400972.7865968,
+    "ast_hash": "160a0936b0d3506b3ce177f9906fcb6b",
     "semantic_hash": ""
   },
   "src/core/ElevatorSystem.ts": {
@@ -108,33 +108,33 @@
     "semantic_hash": ""
   },
   "src/core/GameEngine.ts": {
-    "mtime": 1797395625.0195675,
-    "seen": 1797395754.4719641,
-    "ast_hash": "a84af5daf4f73aad4186fbc51e7359d2",
+    "mtime": 1797400446.3241763,
+    "seen": 1797400972.786599,
+    "ast_hash": "10812f132015e357a09cd7d4ba13cbb5",
     "semantic_hash": ""
   },
   "src/core/TowerGrid.ts": {
-    "mtime": 1797395624.9887629,
-    "seen": 1797395754.4719648,
-    "ast_hash": "2dbaaa7458ce4b9ebd4025506ae57115",
+    "mtime": 1797400397.4070423,
+    "seen": 1797400972.7865996,
+    "ast_hash": "a1b8063acc83770d4fac73df1cf3c377",
     "semantic_hash": ""
   },
   "src/core/catalog.ts": {
-    "mtime": 1797381249.9863334,
-    "seen": 1797381482.6257637,
-    "ast_hash": "f842ee7a830280c554fe40e7a1ab0696",
+    "mtime": 1797400446.2539625,
+    "seen": 1797400972.7866,
+    "ast_hash": "dfea43e2af6aafea043d6fff9b26fbe1",
     "semantic_hash": ""
   },
   "src/core/types.ts": {
-    "mtime": 1797395624.9777706,
-    "seen": 1797395754.4719665,
-    "ast_hash": "86d10b6a0bf23e99a2be3206b4ef09ee",
+    "mtime": 1797400757.0781388,
+    "seen": 1797400972.7866006,
+    "ast_hash": "9efe40c620cc081b5c17d04bf2521d4e",
     "semantic_hash": ""
   },
   "src/main.ts": {
-    "mtime": 1797394560.0032792,
-    "seen": 1797395154.7506027,
-    "ast_hash": "f24fbd1cca54451a901fa04cf31c675d",
+    "mtime": 1797400551.185237,
+    "seen": 1797400972.7866013,
+    "ast_hash": "817c20d9ea19dc3dd578793b580e54cd",
     "semantic_hash": ""
   },
   "src/platform/AudioManager.ts": {
@@ -150,9 +150,9 @@
     "semantic_hash": ""
   },
   "src/platform/SaveStorage.ts": {
-    "mtime": 1797347792.9064755,
-    "seen": 1797348874.6540585,
-    "ast_hash": "0318b189a90bb21152e14251797f0dea",
+    "mtime": 1797400757.1015918,
+    "seen": 1797400972.7866035,
+    "ast_hash": "26dc0b16c3350edbc9a4e7b2a6aece13",
     "semantic_hash": ""
   },
   "src/render/ChibiRenderer.ts": {
@@ -180,15 +180,15 @@
     "semantic_hash": ""
   },
   "src/render/StageManager.ts": {
-    "mtime": 1797395656.2692394,
-    "seen": 1797395754.4719741,
-    "ast_hash": "782f0315c05c842475b7b02ae632b8fb",
+    "mtime": 1797400770.2018409,
+    "seen": 1797400972.7866087,
+    "ast_hash": "60d3c503c95f41a1f8394fbb0608fb34",
     "semantic_hash": ""
   },
   "src/render/TowerRenderer.ts": {
-    "mtime": 1797399186.325886,
-    "seen": 1797399280.185919,
-    "ast_hash": "ff2f6fb9bf044fb1cf825aea335b941a",
+    "mtime": 1797400599.91923,
+    "seen": 1797400972.7866106,
+    "ast_hash": "e15191143c18d5759bb80cda8a0109e6",
     "semantic_hash": ""
   },
   "src/ui/AlmanacModal.ts": {
@@ -198,9 +198,9 @@
     "semantic_hash": ""
   },
   "src/ui/BuildDock.ts": {
-    "mtime": 1797349083.108117,
-    "seen": 1797349467.3958383,
-    "ast_hash": "d28f07d363bb6a878b273bdda92a4cf5",
+    "mtime": 1797400551.1367922,
+    "seen": 1797400972.7866118,
+    "ast_hash": "e1ab8792ec4e740fee742543ec9d9aed",
     "semantic_hash": ""
   },
   "src/ui/ChatterFeed.ts": {
@@ -216,9 +216,9 @@
     "semantic_hash": ""
   },
   "src/ui/HudBar.ts": {
-    "mtime": 1797349083.0757267,
-    "seen": 1797349467.39584,
-    "ast_hash": "e3e96bdd8bbc7e487dde9e6d2afc8eff",
+    "mtime": 1797400529.3467584,
+    "seen": 1797400972.7866142,
+    "ast_hash": "13791522790e3577e12fd85096cdbc74",
     "semantic_hash": ""
   },
   "src/ui/ModalStack.ts": {
@@ -246,9 +246,9 @@
     "semantic_hash": ""
   },
   "src/ui/TenantModal.ts": {
-    "mtime": 1797394445.1574478,
-    "seen": 1797395154.7506218,
-    "ast_hash": "0355cd38cc5b5055d38d0e59edbbfbe6",
+    "mtime": 1797400551.1611362,
+    "seen": 1797400972.786618,
+    "ast_hash": "7c246f7181a3b3f14409e9499cc74618",
     "semantic_hash": ""
   },
   "src/ui/TitleScreen.ts": {
@@ -270,21 +270,21 @@
     "semantic_hash": ""
   },
   "src/ui/i18n.ts": {
-    "mtime": 1797395680.3330834,
-    "seen": 1797395754.471985,
-    "ast_hash": "9aa011e2aee29fdb86bce26b78d30ec2",
+    "mtime": 1797400582.6251805,
+    "seen": 1797400972.7866204,
+    "ast_hash": "87b6eb064ab63ea7859ae6482d911f0a",
     "semantic_hash": ""
   },
   "tests/core/ChibiAgentSystem.test.ts": {
-    "mtime": 1797348238.4117846,
-    "seen": 1797348874.6540713,
-    "ast_hash": "699e74cba839883aebbe1149095a7a14",
+    "mtime": 1797400797.9135475,
+    "seen": 1797400972.7866209,
+    "ast_hash": "496dc371c3179c8f41d4d6bf862d576d",
     "semantic_hash": ""
   },
   "tests/core/GameEngine.test.ts": {
-    "mtime": 1797395693.137445,
-    "seen": 1797395754.4719863,
-    "ast_hash": "787518231e6f2a06f4c8d63fc5053d35",
+    "mtime": 1797400757.1285524,
+    "seen": 1797400972.7866213,
+    "ast_hash": "acd0f062c37bdfd649869a0e89ce99a5",
     "semantic_hash": ""
   },
   "tests/core/TowerGrid.test.ts": {
@@ -300,9 +300,9 @@
     "semantic_hash": ""
   },
   "tests/core/catalog.test.ts": {
-    "mtime": 1797381258.9900181,
-    "seen": 1797381482.6258047,
-    "ast_hash": "698aef3c865f4d5ac09361785bd5550c",
+    "mtime": 1797400718.4166853,
+    "seen": 1797400972.7866232,
+    "ast_hash": "733201c742a610032d530926fe2205c9",
     "semantic_hash": ""
   },
   "tests/e2e/ui_layout.spec.ts": {
@@ -630,9 +630,9 @@
     "semantic_hash": ""
   },
   "src/render/LivingWorldProps.ts": {
-    "mtime": 1797399186.3127658,
-    "seen": 1797399280.1859143,
-    "ast_hash": "dae8fb0833664f5081f3a0c0afe5d48e",
+    "mtime": 1797400875.7412279,
+    "seen": 1797400972.7866068,
+    "ast_hash": "c4b2fd2bdad06dd3075d14ea01060a77",
     "semantic_hash": ""
   },
   "src/render/SpringPhysics.ts": {
@@ -660,9 +660,15 @@
     "semantic_hash": ""
   },
   "tests/render/KitGlbIntegrity.test.ts": {
-    "mtime": 1797399199.6860476,
-    "seen": 1797399280.185937,
-    "ast_hash": "58972c842928268305fbdb017793260d",
+    "mtime": 1797400718.451323,
+    "seen": 1797400972.7866266,
+    "ast_hash": "1e8be26fd4c79a6cf90880016111100d",
+    "semantic_hash": ""
+  },
+  "src/ui/MyRoomsModal.ts": {
+    "mtime": 1797400856.8692136,
+    "seen": 1797400972.7866156,
+    "ast_hash": "25a8b745d4b76258c7ae439165d5d19f",
     "semantic_hash": ""
   }
 }

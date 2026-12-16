@@ -217,10 +217,21 @@ export class TowerGrid {
       level: 1,
       tenantId: null,
       incidentActive: false,
-      scaffoldTimerSec: 3.2,
+      scaffoldTimerSec: this.getCrewStats().buildDurationSec,
     };
     this.rooms.push(room);
     return { ok: true, data: { room: { ...room } } };
+  }
+
+  getCrewStats(): { maxWorkers: number; buildDurationSec: number } {
+    const crewRooms = this.rooms.filter((r) => r.type === 'crew_room');
+    let levelSum = 0;
+    for (const r of crewRooms) {
+      levelSum += r.level;
+    }
+    const maxWorkers = Math.min(12, 4 + crewRooms.length * 2 + Math.max(0, levelSum - crewRooms.length));
+    const buildDurationSec = Math.max(1.2, Math.round((3.2 - levelSum * 0.45) * 10) / 10);
+    return { maxWorkers, buildDurationSec };
   }
 
   upgradeRoom(roomId: string): ActionResult<{ room: RoomInstance }> {
@@ -228,13 +239,25 @@ export class TowerGrid {
     if (!room) {
       return { ok: false, reason: 'ROOM_NOT_FOUND' };
     }
-    if (room.level >= 3) {
+    if (room.level >= 5) {
       return { ok: false, reason: 'MAX_LEVEL' };
     }
 
     const def = ROOM_CATALOG[room.type];
-    const nextLevel = (room.level + 1) as 2 | 3;
+    const nextLevel = (room.level + 1) as 2 | 3 | 4 | 5;
     const nextLevelDef = def.levels[nextLevel - 1];
+
+    // Lv.4+ mastery for commercial / office / residential rooms requires B1 utility grid
+    if (
+      nextLevel >= 4 &&
+      def.category !== 'utility' &&
+      def.category !== 'infrastructure' &&
+      def.category !== 'rooftop' &&
+      room.type !== 'lobby' &&
+      !this.rooms.some((r) => r.type === 'utility_b1')
+    ) {
+      return { ok: false, reason: 'REQUIRES_UTILITY_B1' };
+    }
 
     if (def.revenueModel !== 'power' && nextLevelDef.powerDelta > 0) {
       const { used, capacity } = this.getPowerStats();

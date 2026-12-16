@@ -10,6 +10,7 @@ export type RoomType =
   | 'escalator'
   | 'arcade'
   | 'utility_b1'
+  | 'crew_room'
   | 'express_elevator'
   | 'restaurant'
   | 'penthouse'
@@ -63,7 +64,7 @@ export interface TenantTemplate {
 export type ChibiProfile = TenantTemplate;
 
 export interface RoomLevelDef {
-  level: 1 | 2 | 3;
+  level: 1 | 2 | 3 | 4 | 5;
   upgradeCost: number;
   powerDelta: number;
   incomeMultiplier: number;
@@ -101,7 +102,7 @@ export interface RoomDef {
   baseInstantIncome: number;
   requiresTenant: boolean;
   floorConstraint: FloorConstraint;
-  levels: [RoomLevelDef, RoomLevelDef, RoomLevelDef];
+  levels: [RoomLevelDef, RoomLevelDef, RoomLevelDef, RoomLevelDef, RoomLevelDef];
 }
 
 export interface RoomInstance {
@@ -110,7 +111,7 @@ export interface RoomInstance {
   floor: number;
   startSlot: number;
   widthSlots: number;
-  level: 1 | 2 | 3;
+  level: 1 | 2 | 3 | 4 | 5;
   tenantId: string | null;
   incidentActive: boolean;
   scaffoldTimerSec?: number;
@@ -131,7 +132,7 @@ export interface ElevatorShaft {
   id: string;
   startSlot: number;
   isExpress: boolean;
-  level: 1 | 2 | 3;
+  level: 1 | 2 | 3 | 4 | 5;
   currentFloorFloat: number;
   targetFloor: number;
   direction: -1 | 0 | 1;
@@ -275,6 +276,16 @@ export interface FxEvent {
   text?: string;
 }
 
+export interface MissionItem {
+  id: string;
+  title: LocalizedText;
+  progress: number;
+  target: number;
+  rewardMoney: number;
+  completed: boolean;
+  claimed: boolean;
+}
+
 export interface SavePayloadV1 {
   schemaVersion: 1;
   districtId: string;
@@ -293,6 +304,7 @@ export interface SavePayloadV1 {
   elevators: ElevatorShaft[];
   almanac: AlmanacEntry[];
   milestones: MilestoneState[];
+  claimedMissions?: string[];
 }
 
 export interface EngineSnapshot {
@@ -304,6 +316,7 @@ export interface EngineSnapshot {
   money: number;
   starRating: number;
   population: number;
+  crewCapacity: number;
   powerUsed: number;
   powerCapacity: number;
   plotWidth: number;
@@ -318,6 +331,7 @@ export interface EngineSnapshot {
   activeFacadeSkin: FacadeSkinId;
   almanac: AlmanacEntry[];
   milestones: MilestoneState[];
+  missions: MissionItem[];
   cityGrantAvailable: boolean;
   synergy: SynergyStats;
   fxEvents: FxEvent[];

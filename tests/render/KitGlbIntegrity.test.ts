@@ -45,6 +45,7 @@ describe('komorebi_kit.glb asset integrity (mistake-to-check)', () => {
       'Room_rooftop_sign',
       'Room_rooftop_solar',
       'Room_utility_b1',
+      'Room_crew_room',
       'Prefab_elevator_cab',
       'Prefab_express_cab',
       'Prop_CraneHook',

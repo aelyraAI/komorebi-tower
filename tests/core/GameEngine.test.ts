@@ -361,4 +361,47 @@ describe('DayCycleEconomy & GameEngine (Task 6)', () => {
       snapAfter.chibis.some((c) => c.isWorker && c.state === 'working_construction' && c.targetRoomId === lobbyRes.data!.room.id),
     ).toBe(false);
   });
+
+  it('test_lv5_upgrades_require_utility_b1_crew_room_speeds_build_and_missions_claim', () => {
+    const engine = new GameEngine();
+    engine.startNewGame();
+    const save = engine.exportSave();
+    save.money = 300000;
+    save.starRating = 4;
+    engine.loadSnapshot(save);
+
+    engine.buildFloor(1);
+    const lob = engine.placeRoom(1, 0, 'lobby');
+    const cafe = engine.placeRoom(1, 2, 'cafe');
+    expect(lob.ok && cafe.ok).toBe(true);
+    if (!cafe.ok) return;
+
+    // Cafe can upgrade to Lv.2 & Lv.3 freely, but Lv.4 requires B1 utility_b1
+    expect(engine.upgradeRoom(cafe.data!.room.id).ok).toBe(true);
+    expect(engine.upgradeRoom(cafe.data!.room.id).ok).toBe(true);
+    const lv4Blocked = engine.upgradeRoom(cafe.data!.room.id);
+    expect(lv4Blocked.ok).toBe(false);
+    if (!lv4Blocked.ok) expect(lv4Blocked.reason).toBe('REQUIRES_UTILITY_B1');
+
+    // Build B1 & utility_b1 -> now Lv.4 and Lv.5 succeed
+    expect(engine.buildFloor(-1).ok).toBe(true);
+    expect(engine.placeRoom(-1, 0, 'utility_b1').ok).toBe(true);
+    expect(engine.upgradeRoom(cafe.data!.room.id).ok).toBe(true);
+    expect(engine.upgradeRoom(cafe.data!.room.id).ok).toBe(true);
+    expect(engine.getSnapshot().rooms.find((r) => r.id === cafe.data!.room.id)?.level).toBe(5);
+
+    // Crew Room raises crewCapacity
+    const beforeCap = engine.getSnapshot().crewCapacity;
+    expect(engine.placeRoom(1, 4, 'crew_room').ok).toBe(true);
+    expect(engine.getSnapshot().crewCapacity).toBeGreaterThan(beforeCap);
+
+    // Missions: Lobby mission is completed & claimable
+    const missions = engine.getSnapshot().missions;
+    expect(missions.length).toBe(3);
+    const lobbyQuest = missions.find((m) => m.id === 'q_lobby');
+    expect(lobbyQuest?.completed).toBe(true);
+    const preMoney = engine.getSnapshot().money;
+    expect(engine.claimMission('q_lobby').ok).toBe(true);
+    expect(engine.getSnapshot().money).toBe(preMoney + lobbyQuest!.rewardMoney);
+  });
 });

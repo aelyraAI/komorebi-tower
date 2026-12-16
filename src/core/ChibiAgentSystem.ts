@@ -2,6 +2,7 @@ import {
   ROOM_CATALOG,
   STREET_VISITOR_PROFILES,
   getCharacterProfileById,
+  getFloorLocationBonus,
 } from './catalog';
 export { STREET_VISITOR_PROFILES };
 import { EscalatorSystem } from './EscalatorSystem';
@@ -190,18 +191,22 @@ export class ChibiAgentSystem {
     roomId: string | null;
     durationSec: number;
     kind: 'build_room' | 'build_floor' | 'repair';
+    maxWorkers?: number;
   }): ChibiAgent[] {
     const center = params.startSlot + params.widthSlots * 0.5;
+    const maxCap = Math.max(2, params.maxWorkers ?? MAX_ACTIVE_WORKERS);
     const offsets =
       params.kind === 'repair'
         ? [0]
-        : params.widthSlots >= 2
-          ? [-params.widthSlots * 0.28, params.widthSlots * 0.28]
-          : [-0.35, 0.35];
+        : maxCap >= 8 && params.widthSlots >= 3
+          ? [-params.widthSlots * 0.3, 0, params.widthSlots * 0.3]
+          : params.widthSlots >= 2
+            ? [-params.widthSlots * 0.28, params.widthSlots * 0.28]
+            : [-0.35, 0.35];
 
-    // Cap simultaneous active workers to avoid crowding
+    // Cap simultaneous active workers to crew capacity to avoid crowding
     const existingWorkers = this.agents.filter((a) => a.isWorker);
-    let excess = existingWorkers.length + offsets.length - MAX_ACTIVE_WORKERS;
+    let excess = existingWorkers.length + offsets.length - maxCap;
     if (excess > 0) {
       const dropIds = new Set<string>();
       for (const w of existingWorkers) {
@@ -548,9 +553,10 @@ export class ChibiAgentSystem {
             m.purchasedRooms.add(room.id);
             const def = ROOM_CATALOG[room.type];
             const levelMult = def.levels[room.level - 1].incomeMultiplier;
+            const floorMult = getFloorLocationBonus(room.type, room.floor).multiplier;
             const morningBoost =
               room.type === 'cafe' && phase === 'morning' ? synergy.cafeMorningMultiplier : 1;
-            const income = Math.round(def.baseInstantIncome * levelMult * morningBoost);
+            const income = Math.round(def.baseInstantIncome * levelMult * floorMult * morningBoost);
 
             if (income > 0) {
               result.instantIncome += income;

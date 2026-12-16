@@ -1,4 +1,4 @@
-import { ROOM_CATALOG, TENANT_CANDIDATES, getStarUnlockRank } from '@core/catalog';
+import { ROOM_CATALOG, TENANT_CANDIDATES, getFloorLocationBonus, getStarUnlockRank } from '@core/catalog';
 import type { EngineSnapshot, RoomInstance } from '@core/types';
 import { renderChibiPortraitSvg } from './chibiSvg';
 import { formatFloorLabel, formatYen, localize, t } from './i18n';
@@ -60,7 +60,17 @@ export class TenantModal {
 
     const def = ROOM_CATALOG[room.type];
     const lvlDef = def.levels[room.level - 1];
-    const nextLvlDef = room.level < 3 ? def.levels[room.level as 1 | 2] : null;
+    const nextLvlDef = room.level < 5 ? def.levels[room.level as 1 | 2 | 3 | 4] : null;
+    const needsUtilityB1 = Boolean(
+      nextLvlDef &&
+        nextLvlDef.level >= 4 &&
+        def.category !== 'utility' &&
+        def.category !== 'infrastructure' &&
+        def.category !== 'rooftop' &&
+        room.type !== 'lobby' &&
+        !snapshot.rooms.some((r) => r.type === 'utility_b1'),
+    );
+    const floorBonus = getFloorLocationBonus(room.type, room.floor);
     const rank = getStarUnlockRank(snapshot.starRating);
     const tenant = room.tenantId
       ? TENANT_CANDIDATES.find((c) => c.id === room.tenantId)
@@ -160,6 +170,15 @@ export class TenantModal {
               ${snapshot.synergy.cafeMorningMultiplier > 1 ? `<span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 font-bold text-[10px]">${t('tenant.synergyMorning')}</span>` : ''}
               ${snapshot.synergy.rentBonus > 0 ? `<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-900 font-bold text-[10px]">${t('tenant.synergyWorkLife')}</span>` : ''}
               ${snapshot.synergy.noisePenaltyCount > 0 ? `<span class="px-2 py-0.5 rounded-full bg-rose-100 text-rose-800 font-bold text-[10px]">${t('tenant.synergyNoise')}</span>` : ''}
+              ${
+                floorBonus.tag === 'busy_street'
+                  ? `<span class="px-2 py-0.5 rounded-full bg-sky-100 text-sky-800 font-bold text-[10px]">${t('tenant.bonusBusyStreet')}</span>`
+                  : floorBonus.tag === 'sky_view'
+                    ? `<span class="px-2 py-0.5 rounded-full bg-purple-100 text-purple-800 font-bold text-[10px]">${t('tenant.bonusSkyView', {
+                        pct: Math.round((floorBonus.multiplier - 1) * 100),
+                      })}</span>`
+                    : ''
+              }
             </div>
           </div>
           ${
@@ -174,14 +193,17 @@ export class TenantModal {
         <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-amber-200">
           ${
             nextLvlDef
-              ? `<button type="button" data-action="upgrade-room" ${
-                  snapshot.money >= nextLvlDef.upgradeCost ? '' : 'disabled'
-                } class="kt-btn kt-btn-sky text-xs">
-                  ⬆ ${t('tenant.upgradeBtn', {
-                    level: room.level + 1,
-                    cost: formatYen(nextLvlDef.upgradeCost),
-                  })}
-                </button>`
+              ? `<div class="flex flex-col gap-1">
+                  <button type="button" data-action="upgrade-room" ${
+                    snapshot.money >= nextLvlDef.upgradeCost && !needsUtilityB1 ? '' : 'disabled'
+                  } class="kt-btn kt-btn-sky text-xs">
+                    ${needsUtilityB1 ? '🔒' : '⬆'} ${t('tenant.upgradeBtn', {
+                      level: room.level + 1,
+                      cost: formatYen(nextLvlDef.upgradeCost),
+                    })}
+                  </button>
+                  ${needsUtilityB1 ? `<span class="text-[10px] font-bold text-rose-600">${t('tenant.needUtilityB1')}</span>` : ''}
+                </div>`
               : `<span class="px-3 py-1.5 rounded-xl bg-amber-100 text-amber-900 text-xs font-black">${t('dock.maxLevel')}</span>`
           }
 

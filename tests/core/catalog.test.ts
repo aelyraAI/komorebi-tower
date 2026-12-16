@@ -24,6 +24,7 @@ const ALL_ROOM_TYPES: RoomType[] = [
   'escalator',
   'arcade',
   'utility_b1',
+  'crew_room',
   'express_elevator',
   'restaurant',
   'penthouse',
@@ -39,7 +40,7 @@ describe('Core Catalog (Task 2)', () => {
     expect(INITIAL_POWER_CAPACITY).toBe(10);
   });
 
-  it('defines every RoomType with valid dimensions, cost, and 3 upgrade levels', () => {
+  it('defines every RoomType with valid dimensions, cost, and 5 upgrade levels', () => {
     expect(Object.keys(ROOM_CATALOG).sort()).toEqual([...ALL_ROOM_TYPES].sort());
 
     for (const roomType of ALL_ROOM_TYPES) {
@@ -48,8 +49,8 @@ describe('Core Catalog (Task 2)', () => {
       expect(def.widthSlots).toBeGreaterThanOrEqual(1);
       expect(def.widthSlots).toBeLessThanOrEqual(6);
       expect(def.buildCost).toBeGreaterThan(0);
-      expect(def.levels).toHaveLength(3);
-      expect(def.levels.map((l) => l.level)).toEqual([1, 2, 3]);
+      expect(def.levels).toHaveLength(5);
+      expect(def.levels.map((l) => l.level)).toEqual([1, 2, 3, 4, 5]);
     }
   });
 

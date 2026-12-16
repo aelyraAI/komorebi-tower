@@ -5,6 +5,7 @@ import {
   DAY_START_MINUTE,
   ROOM_CATALOG,
   STAR_THRESHOLDS,
+  getFloorLocationBonus,
 } from './catalog';
 import { getChibiProfileById } from './ChibiAgentSystem';
 import type { TowerGrid } from './TowerGrid';
@@ -75,8 +76,9 @@ export class DayCycleEconomy {
       const profile = getChibiProfileById(room.tenantId);
       if (!profile) continue;
       const levelMult = def.levels[room.level - 1].incomeMultiplier;
+      const floorBonusMult = getFloorLocationBonus(room.type, room.floor).multiplier;
       const incidentMult = room.incidentActive ? 0.5 : 1;
-      total += Math.round(profile.dailyRent * levelMult * incidentMult);
+      total += Math.round(profile.dailyRent * levelMult * floorBonusMult * incidentMult);
     }
     return total;
   }

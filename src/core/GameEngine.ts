@@ -8,6 +8,7 @@ import {
   FLOOR_BUILD_COST,
   INITIAL_MILESTONES,
   INITIAL_MONEY,
+  MISSIONS_CATALOG,
   ROOM_CATALOG,
   TENANT_CANDIDATES,
 } from './catalog';
@@ -26,6 +27,7 @@ import type {
   GamePhase,
   MilestoneState,
   MiniEvent,
+  MissionItem,
   RoomInstance,
   RoomType,
   SavePayloadV1,
@@ -57,6 +59,7 @@ export class GameEngine {
     ...m,
     title: { ...m.title },
   }));
+  private claimedMissions = new Set<string>();
   private chatterFeed: ChatterEntry[] = [];
   private activeMiniEvent: MiniEvent | null = null;
   private pendingDailySummary: DailySummary | null = null;
@@ -94,6 +97,7 @@ export class GameEngine {
       ...m,
       title: { ...m.title },
     }));
+    this.claimedMissions.clear();
     this.chatterFeed = [];
     this.activeMiniEvent = null;
     this.pendingDailySummary = null;
@@ -128,6 +132,7 @@ export class GameEngine {
       this.almanac.set(entry.profileId, { ...entry, bio: { ...entry.bio } });
     }
     this.milestones = save.milestones.map((m) => ({ ...m, title: { ...m.title } }));
+    this.claimedMissions = new Set(save.claimedMissions ?? []);
     this.pendingDailySummary = null;
     this.activeMiniEvent = null;
     this.fxEvents = [];
@@ -155,6 +160,7 @@ export class GameEngine {
       elevators: this.elevator.getShafts(),
       almanac: Array.from(this.almanac.values()).map((a) => ({ ...a, bio: { ...a.bio } })),
       milestones: this.milestones.map((m) => ({ ...m, title: { ...m.title } })),
+      claimedMissions: Array.from(this.claimedMissions),
     };
   }
 
@@ -174,14 +180,16 @@ export class GameEngine {
     const res = this.grid.buildFloor(floorIndex, this.starRating);
     if (!res.ok) return res;
 
+    const crewStats = this.grid.getCrewStats();
     this.money -= cost;
     this.chibis.dispatchConstructionCrew({
       floor: floorIndex,
       startSlot: 0,
       widthSlots: this.grid.getPlotWidth(),
       roomId: null,
-      durationSec: 2.8,
+      durationSec: Math.min(2.8, crewStats.buildDurationSec),
       kind: 'build_floor',
+      maxWorkers: crewStats.maxWorkers,
     });
     this.pendingUiFx.push({
       id: `fx_${this.fxSeq++}`,
@@ -228,13 +236,15 @@ export class GameEngine {
       }
     }
 
+    const crewStats = this.grid.getCrewStats();
     this.chibis.dispatchConstructionCrew({
       floor: floorIndex,
       startSlot,
       widthSlots: def.widthSlots,
       roomId: room.id,
-      durationSec: room.scaffoldTimerSec ?? 3.2,
+      durationSec: room.scaffoldTimerSec ?? crewStats.buildDurationSec,
       kind: 'build_room',
+      maxWorkers: crewStats.maxWorkers,
     });
 
     this.pendingUiFx.push({
@@ -251,9 +261,9 @@ export class GameEngine {
   upgradeRoom(roomId: string): ActionResult<{ room: RoomInstance }> {
     const existing = this.grid.getRoomById(roomId);
     if (!existing) return { ok: false, reason: 'ROOM_NOT_FOUND' };
-    if (existing.level >= 3) return { ok: false, reason: 'MAX_LEVEL' };
+    if (existing.level >= 5) return { ok: false, reason: 'MAX_LEVEL' };
 
-    const nextLevel = ROOM_CATALOG[existing.type].levels[existing.level as 1 | 2];
+    const nextLevel = ROOM_CATALOG[existing.type].levels[existing.level as 1 | 2 | 3 | 4];
     const nextCost = nextLevel.upgradeCost;
     if (this.money < nextCost) {
       return { ok: false, reason: 'INSUFFICIENT_FUNDS' };
@@ -617,8 +627,67 @@ export class GameEngine {
     return this.getSnapshot();
   }
 
+  claimMission(missionId: string): ActionResult<{ reward: number }> {
+    if (this.claimedMissions.has(missionId)) {
+      return { ok: false, reason: 'ALREADY_CLAIMED' };
+    }
+    const items = this.computeMissions();
+    const target = items.find((m) => m.id === missionId);
+    if (!target || !target.completed) {
+      return { ok: false, reason: 'MISSION_NOT_READY' };
+    }
+    this.claimedMissions.add(missionId);
+    this.money += target.rewardMoney;
+    this.pendingUiFx.push({
+      id: `fx_${this.fxSeq++}`,
+      type: 'confetti',
+      floor: Math.max(1, this.grid.getMaxTowerFloor()),
+      slotX: this.grid.getPlotWidth() * 0.5,
+      value: target.rewardMoney,
+      text: `+¥${target.rewardMoney}`,
+    });
+    return { ok: true, data: { reward: target.rewardMoney } };
+  }
+
+  private computeMissions(): MissionItem[] {
+    const rooms = this.grid.getRooms();
+    const maxFloor = this.grid.getMaxTowerFloor();
+
+    const progressMap: Record<string, number> = {
+      q_lobby: rooms.some((r) => r.type === 'lobby') ? 1 : 0,
+      q_elevator: rooms.some((r) => r.type === 'elevator' || r.type === 'express_elevator') ? 1 : 0,
+      q_cafe: rooms.some((r) => r.type === 'cafe') ? 1 : 0,
+      q_crew_room: rooms.some((r) => r.type === 'crew_room') ? 1 : 0,
+      q_rent_1: rooms.some((r) => ROOM_CATALOG[r.type].requiresTenant && r.tenantId !== null) ? 1 : 0,
+      q_floor_3: Math.min(3, maxFloor),
+      q_utility_b1: rooms.some((r) => r.type === 'utility_b1') ? 1 : 0,
+      q_upgrade_2: rooms.some((r) => r.level >= 2) ? 1 : 0,
+      q_rooftop: rooms.some((r) => ROOM_CATALOG[r.type].category === 'rooftop') ? 1 : 0,
+      q_upgrade_4: rooms.some((r) => r.level >= 4) ? 1 : 0,
+      q_star_5: Math.floor(this.starRating),
+    };
+
+    const pending: MissionItem[] = [];
+    for (const def of MISSIONS_CATALOG) {
+      if (this.claimedMissions.has(def.id)) continue;
+      const progress = progressMap[def.id] ?? 0;
+      pending.push({
+        id: def.id,
+        title: { ...def.title },
+        progress: Math.min(def.target, progress),
+        target: def.target,
+        rewardMoney: def.rewardMoney,
+        completed: progress >= def.target,
+        claimed: false,
+      });
+      if (pending.length >= 3) break;
+    }
+    return pending;
+  }
+
   getSnapshot(): EngineSnapshot {
     const power = this.grid.getPowerStats();
+    const crewStats = this.grid.getCrewStats();
     const canCooldown =
       this.cityGrantLastDay <= 0 || this.day - this.cityGrantLastDay >= CITY_GRANT_COOLDOWN_DAYS;
 
@@ -631,6 +700,7 @@ export class GameEngine {
       money: this.money,
       starRating: this.starRating,
       population: this.getPopulation(),
+      crewCapacity: crewStats.maxWorkers,
       powerUsed: power.used,
       powerCapacity: power.capacity,
       plotWidth: this.grid.getPlotWidth(),
@@ -651,6 +721,7 @@ export class GameEngine {
       activeFacadeSkin: this.activeFacadeSkin,
       almanac: Array.from(this.almanac.values()).map((a) => ({ ...a, bio: { ...a.bio } })),
       milestones: this.milestones.map((m) => ({ ...m, title: { ...m.title } })),
+      missions: this.computeMissions(),
       cityGrantAvailable: this.money < 0 && canCooldown,
       synergy: this.grid.computeSynergyBonus(),
       fxEvents: this.fxEvents.map((f) => ({ ...f })),

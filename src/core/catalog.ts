@@ -1,7 +1,9 @@
 import type {
   FacadeSkinDef,
+  LocalizedText,
   MilestoneState,
   RoomDef,
+  RoomLevelDef,
   RoomType,
   StarMilestone,
   TenantTemplate,
@@ -21,7 +23,79 @@ export const B1_BUILD_COST = 1200;
 export const EXPAND_8_COST = 8000;
 export const EXPAND_10_COST = 15000;
 
-export const ROOM_CATALOG: Record<RoomType, RoomDef> = {
+export interface MissionDef {
+  id: string;
+  title: LocalizedText;
+  target: number;
+  rewardMoney: number;
+}
+
+export const MISSIONS_CATALOG: MissionDef[] = [
+  { id: 'q_lobby', title: { id: 'Bangun Lobby 1F', en: 'Build 1F Lobby' }, target: 1, rewardMoney: 800 },
+  { id: 'q_elevator', title: { id: 'Bangun Poros Lift', en: 'Build Elevator Shaft' }, target: 1, rewardMoney: 1000 },
+  { id: 'q_cafe', title: { id: 'Bangun Kafe Anime', en: 'Build Anime Cafe' }, target: 1, rewardMoney: 1200 },
+  { id: 'q_crew_room', title: { id: 'Bangun Ruang Kru', en: 'Build Crew Room' }, target: 1, rewardMoney: 1400 },
+  { id: 'q_rent_1', title: { id: 'Sewakan 1 Hunian/Kantor', en: 'Rent 1 Room' }, target: 1, rewardMoney: 1500 },
+  { id: 'q_floor_3', title: { id: 'Capai Lantai 3F', en: 'Reach Floor 3F' }, target: 3, rewardMoney: 2200 },
+  { id: 'q_utility_b1', title: { id: 'Gali & Bangun Utilitas B1', en: 'Build B1 Utility' }, target: 1, rewardMoney: 2600 },
+  { id: 'q_upgrade_2', title: { id: 'Upgrade Ruangan ke Lv.2+', en: 'Upgrade Room to Lv.2+' }, target: 1, rewardMoney: 2800 },
+  { id: 'q_rooftop', title: { id: 'Bangun Fasilitas Atap', en: 'Build Rooftop Feature' }, target: 1, rewardMoney: 3500 },
+  { id: 'q_upgrade_4', title: { id: 'Upgrade Ruangan ke Lv.4+', en: 'Upgrade Room to Lv.4+' }, target: 1, rewardMoney: 5500 },
+  { id: 'q_star_5', title: { id: 'Capai Rating Menara ★5', en: 'Reach ★5 Tower Rating' }, target: 5, rewardMoney: 12000 },
+];
+
+export function getFloorLocationBonus(
+  type: RoomType,
+  floor: number,
+): { multiplier: number; tag: 'busy_street' | 'sky_view' | null } {
+  if ((type === 'cafe' || type === 'minimarket' || type === 'restaurant' || type === 'arcade') && (floor === 1 || floor === 2)) {
+    return { multiplier: 1.15, tag: 'busy_street' };
+  }
+  if ((type === 'apartment' || type === 'penthouse') && floor >= 4) {
+    return {
+      multiplier: Math.round((1 + Math.min(0.5, (floor - 3) * 0.1)) * 100) / 100,
+      tag: 'sky_view',
+    };
+  }
+  return { multiplier: 1, tag: null };
+}
+
+type RawLevel3 = {
+  level: 1 | 2 | 3;
+  upgradeCost: number;
+  powerDelta: number;
+  incomeMultiplier: number;
+  capacity: number;
+  label: LocalizedText;
+};
+
+type RawRoomDef = Omit<RoomDef, 'levels'> & { levels: [RawLevel3, RawLevel3, RawLevel3] };
+
+function toFiveLevels(def: RawRoomDef): RoomDef {
+  const [l1, l2, l3] = def.levels;
+  const lv4: RoomLevelDef = {
+    level: 4,
+    upgradeCost: Math.round((l3.upgradeCost * 1.65) / 100) * 100,
+    powerDelta: l3.powerDelta,
+    incomeMultiplier: Math.round((l3.incomeMultiplier + 0.65) * 100) / 100,
+    capacity: Math.max(l3.capacity + 1, Math.round(l3.capacity * 1.25)),
+    label: { id: `${l3.label.id} ★4`, en: `${l3.label.en} ★4` },
+  };
+  const lv5: RoomLevelDef = {
+    level: 5,
+    upgradeCost: Math.round((l3.upgradeCost * 2.55) / 100) * 100,
+    powerDelta: l3.powerDelta,
+    incomeMultiplier: Math.round((l3.incomeMultiplier + 1.4) * 100) / 100,
+    capacity: Math.max(l3.capacity + 2, Math.round(l3.capacity * 1.55)),
+    label: { id: `${l3.label.id} Grand ★5`, en: `${l3.label.en} Grand ★5` },
+  };
+  return {
+    ...def,
+    levels: [l1, l2, l3, lv4, lv5],
+  };
+}
+
+const RAW_ROOM_CATALOG: Record<RoomType, RawRoomDef> = {
   lobby: {
     type: 'lobby',
     name: { id: 'Lobby Utama', en: 'Main Lobby' },
@@ -322,7 +396,31 @@ export const ROOM_CATALOG: Record<RoomType, RoomDef> = {
       { level: 3, upgradeCost: 4500, powerDelta: 1, incomeMultiplier: 1.8, capacity: 8, label: { id: 'Mercusuar Kota', en: 'City Beacon' } },
     ],
   },
+  crew_room: {
+    type: 'crew_room',
+    name: { id: 'Ruang Kru Konstruksi', en: 'Construction Crew Room' },
+    category: 'infrastructure',
+    widthSlots: 2,
+    unlockStar: 1,
+    buildCost: 1600,
+    powerCost: 1,
+    powerProvided: 0,
+    dailyUpkeep: 70,
+    revenueModel: 'none',
+    baseInstantIncome: 0,
+    requiresTenant: false,
+    floorConstraint: 'any_tower',
+    levels: [
+      { level: 1, upgradeCost: 0, powerDelta: 0, incomeMultiplier: 1, capacity: 4, label: { id: 'Pos Tukang Dasar', en: 'Site Base Crew' } },
+      { level: 2, upgradeCost: 1800, powerDelta: 1, incomeMultiplier: 1.25, capacity: 6, label: { id: 'Workshop Konstruksi', en: 'Fast Build Workshop' } },
+      { level: 3, upgradeCost: 3400, powerDelta: 1, incomeMultiplier: 1.5, capacity: 8, label: { id: 'Markas Insinyur', en: 'Engineering HQ' } },
+    ],
+  },
 };
+
+export const ROOM_CATALOG: Record<RoomType, RoomDef> = Object.fromEntries(
+  (Object.keys(RAW_ROOM_CATALOG) as RoomType[]).map((k) => [k, toFiveLevels(RAW_ROOM_CATALOG[k])]),
+) as Record<RoomType, RoomDef>;
 
 export const MAIN_CHARACTERS: TenantTemplate[] = [
   {

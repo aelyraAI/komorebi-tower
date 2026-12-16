@@ -101,7 +101,10 @@ function sanitizeRooms(raw: unknown): RoomInstance[] | null {
     ) {
       return null;
     }
-    const levelNum = item.level === 2 || item.level === 3 ? item.level : 1;
+    const levelNum =
+      item.level === 2 || item.level === 3 || item.level === 4 || item.level === 5
+        ? item.level
+        : 1;
     rooms.push({
       id: item.id,
       type: item.type as RoomInstance['type'],
@@ -126,7 +129,10 @@ function sanitizeElevators(raw: unknown): ElevatorShaft[] {
     if (!isPlainObject(item) || typeof item.id !== 'string' || typeof item.startSlot !== 'number') {
       continue;
     }
-    const level = item.level === 2 || item.level === 3 ? item.level : 1;
+    const level =
+      item.level === 2 || item.level === 3 || item.level === 4 || item.level === 5
+        ? item.level
+        : 1;
     const dir = item.direction === -1 || item.direction === 1 ? item.direction : 0;
     shafts.push({
       id: item.id,
@@ -260,6 +266,13 @@ export function parseAndMigrateSave(
     elevators: sanitizeElevators(parsed.elevators),
     almanac: sanitizeAlmanac(parsed.almanac),
     milestones: sanitizeMilestones(parsed.milestones),
+    ...(Array.isArray(parsed.claimedMissions)
+      ? {
+          claimedMissions: parsed.claimedMissions.filter(
+            (m): m is string => typeof m === 'string',
+          ),
+        }
+      : {}),
   };
 
   return { ok: true, payload };

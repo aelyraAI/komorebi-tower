@@ -30,6 +30,7 @@ const ROOM_ICONS: Record<RoomType, string> = {
   escalator: '🪜',
   arcade: '🕹️',
   utility_b1: '⚡',
+  crew_room: '👷',
   express_elevator: '🚀',
   restaurant: '🍽️',
   penthouse: '👑',
@@ -47,6 +48,7 @@ const ROOM_ORDER: RoomType[] = [
   'minimarket',
   'escalator',
   'utility_b1',
+  'crew_room',
   'arcade',
   'express_elevator',
   'restaurant',
@@ -202,8 +204,18 @@ export class BuildDock {
       const room: RoomInstance | undefined = snap.rooms.find((r) => r.id === this.selectedRoomId);
       if (room) {
         const def = ROOM_CATALOG[room.type];
-        const nextLevel = room.level < 3 ? def.levels[room.level as 1 | 2] : null;
-        const canAffordUpgrade = nextLevel ? snap.money >= nextLevel.upgradeCost : false;
+        const nextLevel = room.level < 5 ? def.levels[room.level as 1 | 2 | 3 | 4] : null;
+        const needsUtilityB1 =
+          Boolean(
+            nextLevel &&
+              nextLevel.level >= 4 &&
+              def.category !== 'utility' &&
+              def.category !== 'infrastructure' &&
+              def.category !== 'rooftop' &&
+              room.type !== 'lobby' &&
+              !snap.rooms.some((r) => r.type === 'utility_b1'),
+          );
+        const canAffordUpgrade = nextLevel ? snap.money >= nextLevel.upgradeCost && !needsUtilityB1 : false;
         const refund = Math.floor(def.buildCost * 0.5);
 
         this.elContextBanner.classList.remove('hidden');
@@ -231,7 +243,9 @@ export class BuildDock {
               nextLevel
                 ? `<button type="button" data-action="upgrade-room" data-testid="btn-selected-upgrade" ${
                     canAffordUpgrade ? '' : 'disabled'
-                  } class="kt-btn kt-btn-cream text-xs px-3">⬆ ${t('dock.action.upgrade', {
+                  } title="${needsUtilityB1 ? t('tenant.needUtilityB1') : ''}" class="kt-btn kt-btn-cream text-xs px-3">${
+                    needsUtilityB1 ? '🔒' : '⬆'
+                  } ${t('dock.action.upgrade', {
                     cost: formatYen(nextLevel.upgradeCost),
                   })}</button>`
                 : `<span class="px-2 py-1 rounded-xl bg-amber-100 text-amber-900 text-[11px] font-black">${t('dock.maxLevel')}</span>`

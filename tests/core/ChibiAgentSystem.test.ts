@@ -162,7 +162,7 @@ describe('ChibiAgentSystem (Task 5)', () => {
       }
     }
 
-    expect(totalIncome).toBe(120);
+    expect(totalIncome).toBe(138); // 120 base * 1.15 Busy Street 1F bonus
     expect(met.has(visitor!.profileId)).toBe(true);
     expect(positiveChatter.length).toBeGreaterThan(0);
   });

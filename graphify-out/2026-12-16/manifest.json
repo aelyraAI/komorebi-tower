@@ -156,9 +156,9 @@
     "semantic_hash": ""
   },
   "src/render/ChibiRenderer.ts": {
-    "mtime": 1797395656.1462069,
-    "seen": 1797395754.47197,
-    "ast_hash": "f1c1e46779e88defaa1580c9f8c53944",
+    "mtime": 1797399059.3308854,
+    "seen": 1797399280.185911,
+    "ast_hash": "47706a18d0965e818f7dc6da5dcb7b3a",
     "semantic_hash": ""
   },
   "src/render/ElevatorRenderer.ts": {
@@ -174,9 +174,9 @@
     "semantic_hash": ""
   },
   "src/render/SkyBackdrop.ts": {
-    "mtime": 1797381872.0129085,
-    "seen": 1797382062.7403774,
-    "ast_hash": "c0d9381aaafc7054b893818d05be72e0",
+    "mtime": 1797399186.2925463,
+    "seen": 1797399280.1859152,
+    "ast_hash": "9fdaf983ce07d852a6fffc73c9929c81",
     "semantic_hash": ""
   },
   "src/render/StageManager.ts": {
@@ -186,9 +186,9 @@
     "semantic_hash": ""
   },
   "src/render/TowerRenderer.ts": {
-    "mtime": 1797395099.7283008,
-    "seen": 1797395154.750613,
-    "ast_hash": "d3839e04e6a58e4913087ec70dcf8571",
+    "mtime": 1797399186.325886,
+    "seen": 1797399280.185919,
+    "ast_hash": "ff2f6fb9bf044fb1cf825aea335b941a",
     "semantic_hash": ""
   },
   "src/ui/AlmanacModal.ts": {
@@ -630,9 +630,9 @@
     "semantic_hash": ""
   },
   "src/render/LivingWorldProps.ts": {
-    "mtime": 1797381816.264524,
-    "seen": 1797382062.7403765,
-    "ast_hash": "46f7e97da3868b805d050fc0b2dbed93",
+    "mtime": 1797399186.3127658,
+    "seen": 1797399280.1859143,
+    "ast_hash": "dae8fb0833664f5081f3a0c0afe5d48e",
     "semantic_hash": ""
   },
   "src/render/SpringPhysics.ts": {
@@ -648,9 +648,9 @@
     "semantic_hash": ""
   },
   "tests/render/CharacterGlbIntegrity.test.ts": {
-    "mtime": 1797386113.7420135,
-    "seen": 1797386208.9871392,
-    "ast_hash": "b7280c2d57102c1bc7c9dab300266fef",
+    "mtime": 1797399210.9703507,
+    "seen": 1797399280.1859362,
+    "ast_hash": "6f4972105022bc153a3238f2f4418af6",
     "semantic_hash": ""
   },
   "src/ui/ChibiInspectorModal.ts": {
@@ -660,9 +660,9 @@
     "semantic_hash": ""
   },
   "tests/render/KitGlbIntegrity.test.ts": {
-    "mtime": 1797394893.2065082,
-    "seen": 1797395154.750631,
-    "ast_hash": "3bea920605194d7df1a8c3f32f1d76ca",
+    "mtime": 1797399199.6860476,
+    "seen": 1797399280.185937,
+    "ast_hash": "58972c842928268305fbdb017793260d",
     "semantic_hash": ""
   }
 }

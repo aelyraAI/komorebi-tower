@@ -78,6 +78,8 @@ export class LivingWorldProps {
   private rippleSpawnAccum = 0;
 
   private vehicles: VehicleActor[] = [];
+  private subwayGroup: THREE.Group | null = null;
+  private subwayX = -11;
   private swallows: SwallowActor[] = [];
   private fireflies: FireflyActor[] = [];
   private fireflyMesh: THREE.InstancedMesh;
@@ -99,6 +101,7 @@ export class LivingWorldProps {
     this.group.name = 'LivingWorldProps';
 
     this.buildForegroundRoad();
+    this.buildSubwayTunnel();
     this.buildVehicles();
     this.buildSwallows();
 
@@ -496,6 +499,154 @@ export class LivingWorldProps {
         phase: 4.6,
       });
     }
+
+    // 5. Sleek Black & Gold VIP Limousine cruising on z = 4.26
+    {
+      const root = new THREE.Group();
+      const bodyGroup = new THREE.Group();
+      root.add(bodyGroup);
+
+      const chassis = new THREE.Mesh(
+        this.trackGeo(new THREE.BoxGeometry(3.25, 0.44, 0.94)),
+        this.toonMat(0x0f172a),
+      );
+      chassis.position.set(0, 0.35, 0);
+      chassis.castShadow = true;
+      chassis.receiveShadow = true;
+      bodyGroup.add(chassis);
+
+      const trim = new THREE.Mesh(
+        this.trackGeo(new THREE.BoxGeometry(3.28, 0.06, 0.96)),
+        this.trackMat(new THREE.MeshBasicMaterial({ color: 0xfacc15 })),
+      );
+      trim.position.set(0, 0.37, 0);
+      bodyGroup.add(trim);
+
+      const cabin = new THREE.Mesh(
+        this.trackGeo(new THREE.BoxGeometry(2.1, 0.36, 0.84)),
+        this.toonMat(0x1e293b),
+      );
+      cabin.position.set(-0.18, 0.72, 0);
+      cabin.castShadow = true;
+      bodyGroup.add(cabin);
+
+      const glassStrip = new THREE.Mesh(
+        this.trackGeo(new THREE.BoxGeometry(1.88, 0.22, 0.87)),
+        glassMat,
+      );
+      glassStrip.position.set(-0.18, 0.73, 0);
+      bodyGroup.add(glassStrip);
+
+      const lights = this.createVehicleLights(1.64, -1.64, 0.42, 0.40);
+      bodyGroup.add(lights.group);
+
+      const wheelRadius = 0.175;
+      const wheels: THREE.Object3D[] = [];
+      for (const wx of [-1.08, 1.08]) {
+        for (const wz of [-0.46, 0.46]) {
+          const w = this.createWheel(wheelRadius, 0.1, tireMat, hubMat);
+          w.position.set(wx, wheelRadius, wz);
+          root.add(w);
+          wheels.push(w);
+        }
+      }
+
+      root.position.set(-22, 0, 4.26);
+      this.group.add(root);
+      this.vehicles.push({
+        root,
+        bodyGroup,
+        wheels,
+        wheelRadius,
+        dir: 1,
+        laneZ: 4.26,
+        speed: 2.35,
+        x: -22,
+        phase: 5.4,
+        ...lights,
+      });
+    }
+  }
+
+  private buildSubwayTunnel(): void {
+    // Subterranean Tokyo Metro cutaway visibly mounted on the earth front section (z = 5.04)
+    const tunnel = new THREE.Group();
+    tunnel.name = 'SubwayTunnel';
+    const baseY = -2.15;
+    const baseZ = 5.06;
+
+    const backWall = new THREE.Mesh(
+      this.trackGeo(new THREE.BoxGeometry(96, 1.55, 0.12)),
+      this.toonMat(0x0f172a),
+    );
+    backWall.position.set(0, baseY + 0.65, baseZ);
+    tunnel.add(backWall);
+
+    const railBed = new THREE.Mesh(
+      this.trackGeo(new THREE.BoxGeometry(96, 0.14, 0.68)),
+      this.toonMat(0x334155),
+    );
+    railBed.position.set(0, baseY - 0.12, baseZ + 0.25);
+    tunnel.add(railBed);
+
+    const lintel = new THREE.Mesh(
+      this.trackGeo(new THREE.BoxGeometry(96, 0.14, 0.68)),
+      this.toonMat(0x1e293b),
+    );
+    lintel.position.set(0, baseY + 1.42, baseZ + 0.25);
+    tunnel.add(lintel);
+
+    const steelRail = new THREE.Mesh(
+      this.trackGeo(new THREE.BoxGeometry(96, 0.04, 0.06)),
+      this.toonMat(0x94a3b8),
+    );
+    steelRail.position.set(0, baseY - 0.03, baseZ + 0.45);
+    tunnel.add(steelRail);
+
+    // Warm tunnel lamp strips along ceiling
+    const lampGeo = this.trackGeo(new THREE.BoxGeometry(0.9, 0.06, 0.08));
+    const lampMat = this.trackMat(new THREE.MeshBasicMaterial({ color: 0xfef08a }));
+    for (let x = -30; x <= 30; x += 6) {
+      const l = new THREE.Mesh(lampGeo, lampMat);
+      l.position.set(x, baseY + 1.32, baseZ + 0.12);
+      tunnel.add(l);
+    }
+
+    // 3-Car Stylized Anime Metro Train
+    const train = new THREE.Group();
+    const carBodyMat = this.toonMat(0xf1f5f9);
+    const stripeMat = this.toonMat(0x0284c7);
+    const winMat = this.trackMat(new THREE.MeshBasicMaterial({ color: 0xfef08a }));
+    const carGeo = this.trackGeo(new THREE.BoxGeometry(3.4, 0.96, 0.46));
+    const stripeGeo = this.trackGeo(new THREE.BoxGeometry(3.42, 0.14, 0.48));
+    const winGeo = this.trackGeo(new THREE.BoxGeometry(0.46, 0.34, 0.48));
+
+    for (let c = -1; c <= 1; c++) {
+      const cx = c * 3.65;
+      const car = new THREE.Mesh(carGeo, carBodyMat);
+      car.position.set(cx, baseY + 0.50, baseZ + 0.32);
+      const stripe = new THREE.Mesh(stripeGeo, stripeMat);
+      stripe.position.set(cx, baseY + 0.28, baseZ + 0.32);
+      train.add(car, stripe);
+
+      for (const wx of [-1.05, -0.35, 0.35, 1.05]) {
+        const w = new THREE.Mesh(winGeo, winMat);
+        w.position.set(cx + wx, baseY + 0.62, baseZ + 0.32);
+        train.add(w);
+      }
+    }
+
+    const headLamp = new THREE.Mesh(
+      this.trackGeo(new THREE.SphereGeometry(0.11, 8, 8)),
+      this.trackMat(new THREE.MeshBasicMaterial({ color: 0xffffff })),
+    );
+    headLamp.position.set(5.4, baseY + 0.34, baseZ + 0.35);
+    train.add(headLamp);
+
+    train.position.x = this.subwayX;
+    tunnel.add(train);
+    this.subwayGroup = train;
+    this.group.add(tunnel);
   }
 
   private buildCompactSedan(
@@ -875,6 +1026,13 @@ export class LivingWorldProps {
     }
 
     this.updateVehicles(snap.phase, dt, camX);
+    if (this.subwayGroup) {
+      this.subwayX += 8.6 * dt;
+      if (this.subwayX > camX + 38) {
+        this.subwayX = camX - 38;
+      }
+      this.subwayGroup.position.x = this.subwayX;
+    }
     this.updateSwallows(snap.phase, snap.weather, dt, camX);
     this.updateFireflies(snap.phase, halfW);
     this.updateRipples(snap.weather, halfW, maxFloor, dt);

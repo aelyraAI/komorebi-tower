@@ -13,6 +13,7 @@ import { ChibiInspectorModal } from './ui/ChibiInspectorModal';
 import { DailySummaryModal } from './ui/DailySummaryModal';
 import { HudBar } from './ui/HudBar';
 import { ModalStack } from './ui/ModalStack';
+import { MyRoomsModal } from './ui/MyRoomsModal';
 import { PostcardModal } from './ui/PostcardModal';
 import { PrestigeModal } from './ui/PrestigeModal';
 import { SettingsSaveModal } from './ui/SettingsSaveModal';
@@ -134,6 +135,17 @@ async function bootstrap(): Promise<void> {
       audio.playSfx('ui_tap');
       chatterFeed.toggle();
     },
+    onOpenMyRooms: () => {
+      audio.playSfx('ui_tap');
+      myRoomsModal.open(engine.getSnapshot());
+    },
+    onClaimMission: (missionId) => {
+      const res = engine.claimMission(missionId);
+      if (res.ok) {
+        audio.playSfx('upgrade_chime');
+        void refreshSaveSummary();
+      }
+    },
     onOpenAlmanac: () => {
       audio.playSfx('ui_tap');
       almanacModal.open(engine.getSnapshot());
@@ -234,6 +246,35 @@ async function bootstrap(): Promise<void> {
     onFocusFloor: (floor) => {
       audio.playSfx('ui_tap');
       stageManager.focusFloor(floor);
+    },
+  });
+
+  const myRoomsModal = new MyRoomsModal(modalStack, {
+    onFocusRoom: (roomId, floor) => {
+      audio.playSfx('ui_tap');
+      stageManager.focusFloor(floor);
+      buildDock.setSelectedRoom(roomId);
+      stageManager.setInteractionState(buildDock.getActiveTool(), roomId);
+    },
+    onRepairRoom: (roomId) => {
+      const res = engine.repairRoom(roomId);
+      if (res.ok) {
+        audio.playSfx('upgrade_chime');
+        myRoomsModal.update(engine.getSnapshot());
+        void refreshSaveSummary();
+      } else {
+        showToast(res.reason);
+      }
+    },
+    onUpgradeRoom: (roomId) => {
+      const res = engine.upgradeRoom(roomId);
+      if (res.ok) {
+        audio.playSfx('upgrade_chime');
+        myRoomsModal.update(engine.getSnapshot());
+        void refreshSaveSummary();
+      } else {
+        showToast(res.reason);
+      }
     },
   });
 
@@ -466,6 +507,7 @@ async function bootstrap(): Promise<void> {
     buildDock.element,
     titleScreen.element,
     tenantModal.element,
+    myRoomsModal.element,
     chibiInspectorModal.element,
     dailySummaryModal.element,
     almanacModal.element,
@@ -485,6 +527,7 @@ async function bootstrap(): Promise<void> {
       hudBar.update(snap);
       buildDock.update(snap);
       chatterFeed.update(snap.chatterFeed);
+      myRoomsModal.update(snap);
       chibiInspectorModal.update(snap);
       tutorial.syncSnapshot(snap);
 
