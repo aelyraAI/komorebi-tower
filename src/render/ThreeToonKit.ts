@@ -137,6 +137,8 @@ export class ThreeToonKit {
     return mat;
   }
 
+  private faceMaterials: THREE.MeshBasicMaterial[] = [];
+
   private applyToonMaterials(root: THREE.Object3D): void {
     root.traverse((obj) => {
       if (!(obj instanceof THREE.Mesh) || !obj.material) return;
@@ -144,7 +146,21 @@ export class ThreeToonKit {
       const matName = src.name || '';
       const baseColor = src.color ? src.color.clone() : new THREE.Color(0xffffff);
 
-      if (matName.includes('InkOutline')) {
+      if ((matName.startsWith('Face_') || src.map) && src.map) {
+        src.map.colorSpace = THREE.SRGBColorSpace;
+        src.map.needsUpdate = true;
+        const faceMat = new THREE.MeshBasicMaterial({
+          map: src.map,
+          transparent: true,
+          alphaTest: 0.08,
+          side: THREE.DoubleSide,
+        });
+        this.faceMaterials.push(faceMat);
+        obj.material = faceMat;
+        obj.castShadow = false;
+        obj.receiveShadow = false;
+        obj.renderOrder = 2;
+      } else if (matName.includes('InkOutline')) {
         obj.material = this.inkMaterial;
         obj.castShadow = false;
         obj.receiveShadow = false;
@@ -157,6 +173,8 @@ export class ThreeToonKit {
         || matName.includes('Neon')
         || matName.includes('ShaftLed')
         || matName.includes('ExpressLed')
+        || matName.includes('Screen')
+        || matName.includes('StarGlow')
       ) {
         obj.material = this.getEmissiveMaterial(baseColor);
         obj.castShadow = false;
@@ -189,6 +207,11 @@ export class ThreeToonKit {
     this.glassMaterial.dispose();
     for (const m of this.toonMaterialCache.values()) m.dispose();
     for (const m of this.emissiveMaterialCache.values()) m.dispose();
+    for (const m of this.faceMaterials) {
+      m.map?.dispose();
+      m.dispose();
+    }
+    this.faceMaterials = [];
     this.toonMaterialCache.clear();
     this.emissiveMaterialCache.clear();
     this.prefabs.clear();

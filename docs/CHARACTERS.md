@@ -1,78 +1,75 @@
-# Komorebi Tower — Master Draft Karakter Utama & NPC
+# Komorebi Tower — Master Draft 28 Karakter Utama & NPC
 
-Dokumen acuan resmi desain karakter dan aset 3D **Komorebi Tower** (Three.js 2.5D + Blender Toon GLB).
+Dokumen acuan resmi desain karakter dan aset 3D **Komorebi Tower** (Three.js 2.5D + Blender Toon GLB + Bespoke Anime Face Decals).
 
 ---
 
-## Ringkasan Total Cast (`16 Karakter Unik`)
+## Ringkasan Total Cast (`28 Karakter Unik`)
 
-Pada draft awal (`DESIGN.md` & `catalog.ts`), baru terdapat **13 entri** (1 karakter pemandu `Hana`, 3 pengunjung jalanan, dan 9 kandidat penyewa di mana 3 di antaranya masih berupa nama agensi/studio generik).  
-Kini seluruh roster resmi ditingkatkan menjadi **16 Karakter Unik Penuh Jiwa** dengan model 3D Blender Toon tersendiri di [`komorebi_characters.glb`](../public/assets/models/komorebi_characters.glb):
+Pada draft awal (`DESIGN.md` & `catalog.ts`), baru terdapat **13 entri** (1 pemandu `Hana`, 3 tamu jalanan, dan 9 penyewa dengan 3 nama agensi/studio generik).  
+Kini seluruh cast diperbanyak dan ditingkatkan drastis menjadi **28 Karakter Unik Penuh Jiwa** dengan model 3D sculpted Blender + tekstur wajah anime ekspresif tersendiri di [`komorebi_characters.glb`](../public/assets/models/komorebi_characters.glb):
 
 - **Karakter Utama (Main / Core Cast):** **2 Karakter** (`Hana Sakura` + `Hiroto "Hiro" Tanaka`)
-- **NPC (Non-Playable Characters):** **14 Karakter**, terdiri dari:
-  - **6 NPC Penghuni Hunian & Penthouse** (`4 Reguler + 2 VIP`)
-  - **3 NPC Pemimpin Kantor & Bisnis** (tokoh pimpinan studio/agensi yang menyewa kantor)
-  - **3 NPC Pengunjung Jalanan Khusus** (`2 Reguler + 1 VIP`)
-  - **2 NPC Staf Layanan & Utilitas** (`Barista/Lobby + Kasir Konbini/B1`)
+- **NPC (Non-Playable Characters):** **26 Karakter**, terdiri dari:
+  - **12 NPC Penghuni Apartemen & Penthouse** (`8 Reguler + 4 VIP`)
+  - **5 NPC Pemimpin Kantor & Profesional** (Studio Game, Agensi Ilustrasi, Konsultan Web, Koki Eksekutif, Dokter Klinik)
+  - **6 NPC Pengunjung Jalanan Khusus** (`5 Reguler + 1 VIP`)
+  - **3 NPC Staf Layanan & Taman** (Barista Lobby, Kasir Konbini/B1, Florist Taman Atap)
 
-**Total Keseluruhan:** `2 Karakter Utama + 14 NPC = 16 Karakter Unik` (`Chibi_hana` s.d. `Chibi_nana`).
+**Total Keseluruhan:** `2 Karakter Utama + 26 NPC = 28 Karakter Unik` (`Chibi_hana` s.d. `Chibi_pipi`).
 
 ---
 
 ## A. Karakter Utama (`2 Karakter`)
 
-### 1. Hana Sakura — `vis_hana` (`Chibi_hana`)
-- **Pekerjaan:** Arsitek Utama & Mandor Pembangunan Menara
-- **Pakaian:** *Komorebi Safety Vest Set* — Helm proyek kuning berlogo daun semanggi hijau, rompi kerja oranye reflektif (`#f97316`), kemeja kerja krem, celana jeans biru, sepatu bot konstruksi cokelat.
-- **Wajah:** Mata besar amber berbinar (`warm_sparkle`), alis tegas penuh semangat, pipi merona peach.
-- **Ekspresi Khas:** *Antusias Optimis* (senyum `"w"` ceria saat lantai baru jadi; ekspresi cemas fokus saat antrean lift memerah).
-- **Ciri Khas:** Helm proyek kuning beremblem Komorebi + gulungan blueprint biru di tangan kanan.
-- **Warna Kulit:** `#F5DEC4` (*Warm Ivory / Fair Peach*)
-- **Kesukaan:** Matcha latte pagi, pembangunan lantai tepat waktu, taman atap.
-- **Kekayaan:** Menengah Mapan — Konsultan Utama (Tabungan/Aset `¥185.000`).
-
-### 2. Hiroto "Hiro" Tanaka — `main_hiro` (`Chibi_hiro`)
-- **Pekerjaan:** Pemilik & Manajer Menara *(Protagonis Pemain)*
-- **Pakaian:** *Skyline Navy Blazer* — Blazer biru dongker (`#1d4ed8`) di atas kemeja putih bersih, dasi kupu-kupu emas, pin lencana bintang emas di kerah, celana chino krem, sepatu loafer cokelat tua.
-- **Wajah:** Mata tajam ramah biru langit (`bright_sky`), tatapan visioner.
-- **Ekspresi Khas:** *Ramah Visioner & Percaya Diri*.
-- **Ciri Khas:** Rambut belah tengah rapi hitam-navy + tablet manajemen menara bercahaya cyan di tangan kanan.
-- **Warna Kulit:** `#E8C3A0` (*Natural Warm Tan*)
-- **Kesukaan:** Arsitektur hangat, lift bebas antrean, kopi tubruk panas, pemandangan senja atap.
-- **Kekayaan:** Pewaris Lahan / Tycoon Pemula (Modal proyek awal `¥25.000` + Sertifikat Tanah Komorebi).
+| No | Nama & ID / Prefab | Pekerjaan | Pakaian | Wajah & Warna Kulit | Ekspresi | Ciri Khas | Kesukaan | Kekayaan |
+|---:|---|---|---|---|---|---|---|---|
+| 1 | **Hana Sakura**<br>`vis_hana` / `Chibi_hana` | Arsitek Utama & Mandor Pembangunan Menara | *Komorebi Safety Vest Set* (helm kuning, rompi oranye reflektif, kemeja krem, jeans biru, bot cokelat) | Mata amber bulat berbinar + pipi `//` peach · Kulit `#F5DEC4` (*Warm Ivory*) | Antusias Optimis (senyum `"w"` ceria) | Helm proyek berlogo daun semanggi hijau, rambut ahoge, & gulungan blueprint biru | Matcha latte pagi, pembangunan lantai tepat waktu, taman atap | Menengah Mapan — Konsultan Utama (`¥185.000`) |
+| 2 | **Hiroto "Hiro" Tanaka**<br>`main_hiro` / `Chibi_hiro` | Pemilik & Manajer Menara *(Protagonis Pemain)* | *Skyline Navy Blazer* (blazer dongker, kemeja putih, dasi kupu-kupu & pin bintang emas, chino krem) | Mata biru langit *tsurime* tajam percaya diri · Kulit `#E8C3A0` (*Warm Tan*) | Ramah Visioner & Percaya Diri (senyum miring hangat) | Rambut belah tengah + ahoge, pin emas kerah, & tablet manajemen bercahaya | Arsitektur hangat, lift bebas antrean, kopi tubruk, senja atap | Pewaris Lahan / Tycoon Pemula (Modal `¥25.000` + Lahan) |
 
 ---
 
-## B. NPC Penghuni Apartemen & Penthouse (`6 NPC`)
+## B. NPC Penghuni Apartemen & Penthouse (`12 NPC`)
 
-| No | Nama & Prefab | Pekerjaan | Pakaian | Wajah & Warna Kulit | Ekspresi | Ciri Khas | Kesukaan | Kekayaan & Sewa |
+| No | Nama & ID / Prefab | Pekerjaan | Pakaian | Wajah & Warna Kulit | Ekspresi | Ciri Khas | Kesukaan | Kekayaan & Sewa |
 |---:|---|---|---|---|---|---|---|---|
-| 1 | **Mei Takahashi**<br>`ten_mei` / `Chibi_mei` | Ilustrator Lepas | *Mustard Cozy Cardigan* (`#f59e0b`), blus putih, rok lipit cokelat | Mata lavender lembut (`soft_dreamy`), tahi lalat mungil di bawah mata · Kulit `#FBE6D4` | Melamun Kreatif / Senyum Lembut | Rambut bob plum (`#3b2b4a`), jepit rambut kuas merah, buku sketsa teal | Matcha latte hangat, pagi tenang, hujan di jendela kafe | Menengah (`¥45.000`) · Sewa `¥850/hari` |
-| 2 | **Kenji Sato**<br>`ten_kenji` / `Chibi_kenji` | Programmer Indie & Game Dev | *Cyber Sky Hoodie Oversize* (`#38bdf8`), kaus hitam, celana kargo abu | Mata biru baja sayu kurang tidur (`sleepy_sharp`) · Kulit `#F1D2B6` | Fokus Koding / Sayu Chill (berbinar di Arcade) | Rambut jabrik hitam (`spiky`), headphone gaming biru di leher | Lift cepat, onigiri Konbini tengah malam, mesin Arcade | Menengah Atas (`¥120.000`) · Sewa `¥920/hari` |
-| 3 | **Sora Mizuki**<br>`ten_sora` / `Chibi_sora` | Mahasiswi Musik & Penyanyi | *Pastel Melody Sweater Lilac* (`#a855f7`), rok susu, kaus kaki panjang | Mata magenta berbinar bintang (`idol_sparkle`), pipi merona cerah · Kulit `#FCE4D6` | Riang Bercahaya (hobi bersenandung) | Twin-tails pink sakura berpitakan emas + gitar akustik kayu mini | Taman atap musim sakura, sapaan lobby, kue stroberi Cafe | Pelajar Hemat (`¥28.000`) · Sewa `¥800/hari` |
-| 4 | **Ren Kobayashi**<br>`ten_ren` / `Chibi_ren` | Desainer UI/UX Senior | *Emerald Minimalist Turtleneck* (`#10b981`), mantel abu muda, celana hitam | Tatapan presisi mata zamrud (`calm_refined`) · Kulit `#ECCBB0` | Elegan Perfeksionis (tenang & teliti) | Kacamata bingkai perak lensa bening + rambut belah tengah rapi | Cahaya pagi ruang tinggi, espresso, tata ruang simetris | Mapan (`¥340.000`) · Sewa `¥1.050/hari` |
-| 5 | **Yuna Hoshino ★**<br>`ten_vip_yuna` / `Chibi_yuna` | Food Vlogger VIP Nasional | *Starlight Honey Trench Coat* (`#fbbf24`) & topi baret pink berry | Mata emas berbintang (`star_eyes_wink`) · Kulit `#FBE8DA` | Ekspresif Kamera (*wink* mengedip ramah) | Baret pink, rambut gelombang pastel, kamera vlog gimbal emas | Restoran bintang tinggi, pastry patisserie, lift bebas antrean | Sangat Kaya VIP (`¥2.400.000`) · Sewa `¥4.500/hari` |
-| 6 | **Ryota Kurosawa ★**<br>`ten_vip_ryota` / `Chibi_ryota` | Arsitek Legendaris ★5 | *Obsidian Master Kimono-Suit* (`#334155`) & syal sutra navy | Tatapan berwibawa + kumis/janggut rapi (`wise_gentleman`) · Kulit `#D9AD8B` | Tenang Berwibawa penuh karisma | Rambut perak disisir rapi, janggut perak, tongkat arsitek kuningan | Penthouse puncak, Lift Ekspres, Taman Atap & Neon Sign | Miliarder Ultra-Rich (`¥9.800.000`) · Sewa `¥5.200/hari` |
+| 1 | **Mei Takahashi**<br>`ten_mei` / `Chibi_mei` | Ilustrator Lepas | *Mustard Cozy Cardigan*, blus putih, rok lipit cokelat | Mata lavender *tareme* sayu + tahi lalat + rona `///` · Kulit `#FBE6D4` | Melamun Kreatif / Senyum Lembut | Bob plum tua, jepit kuas merah, buku sketsa teal | Matcha hangat, pagi tenang, rintik hujan | Menengah (`¥45.000`) · Sewa `¥850/hari` |
+| 2 | **Kenji Sato**<br>`ten_kenji` / `Chibi_kenji` | Programmer Indie & Game Dev | *Cyber Sky Hoodie Oversize*, celana kargo abu, sneakers putih | Mata biru baja *half-lid* + kantung mata tipikal · Kulit `#F1D2B6` | Fokus Koding / Sayu Santai | Rambut jabrik (`spiky`) & headphone biru di leher | Lift cepat, jajan Konbini malam, Arcade | Menengah Atas (`¥120.000`) · Sewa `¥920/hari` |
+| 3 | **Sora Mizuki**<br>`ten_sora` / `Chibi_sora` | Mahasiswi Musik & Penyanyi | *Pastel Melody Sweater Lilac*, rok putih, kaus kaki panjang | Mata magenta berbintang idol · Kulit `#FCE4D6` | Riang Bercahaya (tertawa lebar `D`) | Twin-tails pink sakura pita emas & gitar akustik kayu | Taman atap musim sakura, sapaan lobby, kue stroberi | Pelajar Hemat (`¥28.000`) · Sewa `¥800/hari` |
+| 4 | **Ren Kobayashi**<br>`ten_ren` / `Chibi_ren` | Desainer UI/UX Senior | *Emerald Minimalist Turtleneck*, mantel abu, celana slim hitam | Mata zamrud tajam di balik kacamata kotak perak · Kulit `#ECCBB0` | Elegan Perfeksionis (garis bibir tenang) | Kacamata kotak perak, belah tengah rapi, cangkir espresso | Cahaya pagi, espresso ganda, simetri tata letak | Mapan (`¥340.000`) · Sewa `¥1.050/hari` |
+| 5 | **Mochi Kirishima**<br>`ten_mochi` / `Chibi_mochi` | Streamer & VTuber Indie | *Nekomimi Pastel Hoodie* bertelinga kucing putih-pink | Mata emas pupil kucing vertikal · Kulit `#FFE9DE` | Usil Imut Mulut Kucing `":3"` + rona `///` | Tudung telinga kucing, jepit pita, & mic podcast pink | Arcade malam, soda stroberi Konbini, WiFi kencang | Menengah Atas (`¥165.000`) · Sewa `¥980/hari` |
+| 6 | **Daiki Takeda**<br>`ten_daiki` / `Chibi_daiki` | Atlet Basket & Pelatih Fisik | *Crimson #7 Hoops Jersey* tanpa lengan & headband putih | Mata amber menyala + plester X di pipi + tawa lebar · Kulit `#C68B59` | Bersemangat Penuh Energi | Kulit tan atletis, plester pipi, headband, bola basket oranye | Taman atap pagi, Restoran berprotein, eskalator | Menengah (`¥92.000`) · Sewa `¥900/hari` |
+| 7 | **Fumiko Hayakawa**<br>`ten_fumiko` / `Chibi_fumiko` | Novelis Misteri Klasik | *Burgundy Knit Shawl* & rok panjang wol indigo | Mata pemalu di balik kacamata bulat besar + blush halus · Kulit `#F7DFC9` | Misterius Pemalu | Kepang samping indigo, kacamata bulat, buku novel kulit | Hari hujan di Cafe, lantai tenang jauh dari Arcade | Menengah Atas (`¥210.000`) · Sewa `¥940/hari` |
+| 8 | **Rio Nishimura**<br>`ten_rio` / `Chibi_rio` | DJ & Produser Musik Elektronik | *Neon Street Bomber* hitam-ungu & sneaker cyan | Tertutup kacamata *Cyberpunk Visor Neon* · Kulit `#E0AC82` | Keren Percaya Diri (senyum miring) | Rambut pirang undercut, visor cyan-ungu, headphone DJ & turntable | Arcade malam, fasad Shibuya Neon, Rooftop Sign | Mapan (`¥280.000`) · Sewa `¥1.020/hari` |
+| 9 | **Yuna Hoshino ★**<br>`ten_vip_yuna` / `Chibi_yuna` | Food Vlogger VIP Nasional | *Starlight Honey Trench Coat* & baret pink berry | Mata emas bintang & kedipan kanan (`wink`) · Kulit `#FBE8DA` | Ekspresif Kamera (`wink` ramah) | Baret pink, rambut gelombang pastel, kamera gimbal emas | Restoran ★4+, patisserie Cafe, ulasan cepat | Sangat Kaya VIP (`¥2.400.000`) · Sewa `¥4.500/hari` |
+| 10 | **Ryota Kurosawa ★**<br>`ten_vip_ryota` / `Chibi_ryota` | Arsitek Legendaris ★5 | *Obsidian Master Kimono-Suit* & syal sutra navy | Mata amber tajam, alis silver, kumis + janggut rapi · Kulit `#D9AD8B` | Tenang Berwibawa penuh karisma | Rambut perak elegan & tongkat ukur arsitek kuningan | Penthouse puncak, Lift Ekspres, Taman Atap & Sign | Miliarder ★5 (`¥9.800.000`) · Sewa `¥5.200/hari` |
+| 11 | **Rei Kanzaki ★**<br>`ten_vip_rei` / `Chibi_rei` | Idol Pop & Aktris Penthouse | *Starlight Idol Dress* lavender-mutiara & pita pink | Mata ametis bintang ganda & bulu mata lentik · Kulit `#FFF0E6` | Mempesona Bintang Panggung (`o` bernyanyi) | Rambut perak-lavender panjang, mahkota mutiara, mic kristal | Lift Ekspres privat, Taman Atap sakura, Penthouse Lv.3 | Superstar VIP (`¥6.200.000`) · Sewa `¥4.950/hari` |
+| 12 | **Genji Saionji ★**<br>`ten_vip_genji` / `Chibi_genji` | Sultan Kolektor Seni & Upacara Teh | *Grand Shogun Haori* brokat cokelat-emas & obi sutra | Mata terpejam tersenyum damai (`⌣ ⌣`) + kumis klasik · Kulit `#D6A680` | Bijaksana Tenang (*Serene Fox Smile*) | Kumis melengkung, haori brokat emas, & kipas lipat | Lantai tinggi tenang, matcha Cafe pagi, Taman Atap Zen | Ultra-Billionaire (`¥18.000.000`) · Sewa `¥5.600/hari` |
 
 ---
 
-## C. NPC Pemimpin Kantor & Bisnis (`3 NPC`)
+## C. NPC Pemimpin Kantor & Profesional (`5 NPC`)
 
-| No | Nama & Prefab | Pekerjaan | Pakaian | Wajah & Warna Kulit | Ekspresi | Ciri Khas | Kesukaan | Kekayaan & Sewa |
+| No | Nama & ID / Prefab | Pekerjaan | Pakaian | Wajah & Warna Kulit | Ekspresi | Ciri Khas | Kesukaan | Kekayaan & Sewa |
 |---:|---|---|---|---|---|---|---|---|
-| 7 | **Tsubasa Akiyama**<br>`ten_studio_pixel` / `Chibi_tsubasa` | Direktur Studio *Komorebi Works* | *Indigo Dev Bomber Jacket* (`#6366f1`), kaus putih, ID lanyard kantor | Mata cokelat cerah penuh ide (`bright_cheer`) · Kulit `#E5BA96` | Energik Rapat Tim (senyum lebar) | Ekor kuda hitam rapi, kartu ID lanyard di dada, konsol genggam | Croissant Cafe pagi untuk tim, ruang kerja terang | Pemilik Usaha Sukses (`¥420.000`) · Sewa `¥2.100/hari` |
-| 8 | **Aoi Shimizu**<br>`ten_agency_aoi` / `Chibi_aoi` | Art Director *Aoi Creative Lab* | *Crimson Atelier Apron* (`#f43f5e`), blus biru royal, kulot putih | Mata safir tajam estetis (`sharp_artist`) · Kulit `#F8DFCA` | Fokus Artistik / Kagum Desain | Rambut biru kobalt panjang, kacamata di atas kepala, pena stylus | Camilan matcha Konbini, Taman Atap, fasad Sakura Modern | Mapan Pemilik Agensi (`¥680.000`) · Sewa `¥2.350/hari` |
-| 9 | **Haruto Noda**<br>`ten_dev_haruto` / `Chibi_haruto` | Lead Konsultan Web & Audio (*Tech Guild*) | *Teal Commuter Shirt* (`#0d9488`) & rompi jas abu-abu | Alis datar disiplin (`strict_punctual`) · Kulit `#DFB18D` | Serius Tepat Waktu (cemberut saat lift merah) | Earpiece nirkabel emas di telinga + tas kerja kulit cokelat tua | Lift kecepatan tinggi, ketenangan jauh dari suara bising Arcade | Mapan Tinggi (`¥850.000`) · Sewa `¥2.250/hari` |
+| 13 | **Tsubasa Akiyama**<br>`ten_studio_pixel` / `Chibi_tsubasa` | Direktur Studio *Komorebi Works* | *Indigo Dev Bomber Jacket*, kaus putih, lanyard ID | Mata cokelat cerah + senyum gigi lebar · Kulit `#E5BA96` | Energik Rapat Tim | Ekor kuda hitam rapi, kartu lanyard, gamepad genggam | Croissant Cafe pagi untuk tim, kantor terang | Pengusaha Sukses (`¥420.000`) · Sewa `¥2.100/hari` |
+| 14 | **Aoi Shimizu**<br>`ten_agency_aoi` / `Chibi_aoi` | Art Director *Aoi Creative Lab* | *Crimson Atelier Apron*, blus biru royal, kulot putih | Mata safir *tsurime* bersayap tajam · Kulit `#F8DFCA` | Fokus Artistik / Kagum Estetika | Rambut biru kobalt panjang, kacamata di kepala, pena stylus | Camilan matcha Konbini, Taman Atap, Sakura Modern | Mapan (`¥680.000`) · Sewa `¥2.350/hari` |
+| 15 | **Haruto Noda**<br>`ten_dev_haruto` / `Chibi_haruto` | Konsultan Audio & Web (*Tech Guild*) | *Teal Commuter Shirt* & rompi jas abu-abu | Alis datar berkerut serius & mata sempit · Kulit `#DFB18D` | Serius Tepat Waktu (tegas!) | Earpiece nirkabel emas & tas kerja kulit cokelat tua | Lift cepat, ketenangan jauh dari suara bising Arcade | Mapan Tinggi (`¥850.000`) · Sewa `¥2.250/hari` |
+| 16 | **Gin Watanabe**<br>`ten_chef_gin` / `Chibi_gin` | Koki Eksekutif & Konsultan Kuliner | *Master Chef Double Coat* putih & syal merah | Mata melengkung puas + kumis cokelat tebal melingkar · Kulit `#D49B72` | Bersemangat Bangga (`"O!"` puas) | Topi koki tinggi putih (*toque*), kumis tebal, sendok sup perak | Restoran ramai, Cafe bakery pagi, pengiriman tepat waktu | Koki Selebritas (`¥1.150.000`) · Sewa `¥2.450/hari` |
+| 17 | **Dr. Akari Hori**<br>`ten_doc_akari` / `Chibi_akari` | Dokter Klinik & Konsultan Kesehatan | *Clinic White Coat* jas dokter & stetoskop mint | Mata hijau-teal lembut + kacamata bulat + senyum ramah · Kulit `#FDE7D9` | Lembut Menenangkan Penuh Empati | Sanggul rambut marun, klip medik hijau, stetoskop di bahu | Taman Atap hijau, Panel Surya ramah lingkungan, lift halus | Kepala Klinik (`¥1.400.000`) · Sewa `¥2.600/hari` |
 
 ---
 
-## D. NPC Pengunjung Jalanan & Staf Layanan (`5 NPC`)
+## D. NPC Pengunjung Jalanan & Staf Layanan (`9 NPC`)
 
-| No | Nama & Prefab | Pekerjaan | Pakaian | Wajah & Warna Kulit | Ekspresi | Ciri Khas | Kesukaan | Kekayaan |
+| No | Nama & ID / Prefab | Pekerjaan | Pakaian | Wajah & Warna Kulit | Ekspresi | Ciri Khas | Kesukaan | Kekayaan |
 |---:|---|---|---|---|---|---|---|---|
-| 10 | **Mika Amano**<br>`vis_mika` / `Chibi_mika` | Mahasiswi Seni (Tamu) | *Berry Knit Sweater* (`#fb7185`) & rok suspensi denim | Mata rose berkilau (`sparkle_cheer`) · Kulit `#F7DEC8` | Antusias Ceria Penuh Warna | Bob merah anggur, baret cokelat, tabung poster gambar di punggung | Matcha hangat saat cuaca hujan & bento Konbini | Menengah Bawah (`¥18.000`) |
-| 11 | **Kaito Mori**<br>`vis_kaito` / `Chibi_kaito` | Pegawai Kantoran Komuter (Tamu) | *Salaryman Sky Shirt* (`#0ea5e9`), dasi longgar, celana gelap | Tatapan santai (`easygoing`) · Kulit `#E6B995` | Santai Lega Sepulang Kerja | Dasi miring rileks & tas ransel laptop navy di punggung | Makan malam Restoran hangat, Arcade malam, onigiri Konbini | Menengah (`¥55.000`) |
-| 12 | **Celeste "Sora VIP" Tachibana ★**<br>`vis_sora_vip` / `Chibi_celeste` | Kritikus Kuliner & Wisatawan VIP (Tamu) | *Imperial Gold Capelet* (`#facc15`) & gaun sutra putih gading | Mata ametis anggun (`refined_critic`) · Kulit `#FAEBDD` | Elegan Kritis Namun Adil | Rambut violet panjang berkilau, tiara emas, buku ulasan bersampul emas | Suasana guguran sakura, Cafe & Restoran Lv.2+, lift cepat | Konglomerat Muda VIP (`¥4.500.000`) |
-| 13 | **Kenta Fujimoto**<br>`vis_kenta` / `Chibi_kenta` | Kepala Barista & Penyambut Lobby (Staf) | *Matcha Barista Apron* (`#16a34a`), kemeja putih, topi visor krem | Mata hangat bersahabat + lesung pipi (`warm_smile`) · Kulit `#D69F78` | Ramah Melayani | Topi visor krem & nampan perak berisi cangkir latte hangat | Jam sibuk pagi (07:00–10:00), aroma roti panggang & matcha | Menengah (`¥64.000`) |
-| 14 | **Nana Tachibana**<br>`vis_nana` / `Chibi_nana` | Kasir Konbini 24 Jam & Teknisi B1 (Staf) | *Konbini Striped Vest* (`#06b6d4` + garis emas) | Mata amber lincah (`alert_cheer`) · Kulit `#F0CBB0` | Sigap & Semangat 24 Jam | Rambut bob biru malam, bando + headset B1, scanner barcode mini | Shift malam neon Shibuya, cup ramen hangat, panel surya penuh | Menengah Bawah (`¥38.000`) |
+| 18 | **Mika Amano**<br>`vis_mika` / `Chibi_mika` | Mahasiswi Seni (Tamu) | *Berry Knit Sweater*, rok suspensi denim | Mata rose berkilau + bintik *freckles* di pipi · Kulit `#F7DEC8` | Antusias Ceria Penuh Warna | Bob merah anggur, baret cokelat, tabung gambar gulung | Matcha hangat saat hujan & bento Konbini | Menengah Bawah (`¥18.000`) |
+| 19 | **Kaito Mori**<br>`vis_kaito` / `Chibi_kaito` | Pegawai Kantoran Komuter (Tamu) | *Salaryman Sky Shirt*, dasi kendur, celana gelap | Mata sayu rileks + senyum miring lega · Kulit `#E6B995` | Santai Lega Sepulang Kerja | Dasi miring santai & tas ransel laptop navy | Makan malam Restoran, Arcade malam, Konbini | Menengah (`¥55.000`) |
+| 20 | **Celeste "Sora VIP" Tachibana ★**<br>`vis_sora_vip` / `Chibi_celeste` | Reviewer Kuliner & Wisata VIP (Tamu) | *Imperial Gold Capelet* & gaun sutra gading | Mata violet *tsurime* tajam + alis terangkat · Kulit `#FAEBDD` | Elegan Kritis Namun Adil | Rambut violet panjang, tiara emas, buku ulasan bersampul emas | Suasana guguran sakura, Cafe & Restoran Lv.2+, lift cepat | Konglomerat Muda VIP (`¥4.500.000`) |
+| 21 | **Kenta Fujimoto**<br>`vis_kenta` / `Chibi_kenta` | Kepala Barista & Penyambut Lobby (Staf) | *Komorebi Matcha Barista Apron* & topi visor krem | Mata cokelat ramah + lesung pipi & tawa hangat · Kulit `#D69F78` | Ramah Melayani | Topi visor krem & nampan perak berisi latte panas | Jam sibuk pagi (07:00–10:00), aroma roti panggang & matcha | Menengah (`¥64.000`) |
+| 22 | **Nana Tachibana**<br>`vis_nana` / `Chibi_nana` | Kasir Konbini 24 Jam & Teknisi B1 (Staf) | *Konbini Striped Vest* putih-toska-emas & polo navy | Mata amber berbinar bintang + mulut terbuka ceria · Kulit `#F0CBB0` | Sigap & Semangat 24 Jam | Bob biru malam, bando + headset B1, scanner barcode | Shift malam neon Shibuya, cup ramen panas, daya B1/surya penuh | Menengah Bawah (`¥38.000`) |
+| 23 | **Takeo Honda**<br>`vis_takeo` / `Chibi_takeo` | Kurir Pos & Paket Ekspres (Tamu) | *Express Courier Blue* & topi kurir biru | Mata melengkung ceria `^ ^` + kumis silver ramah · Kulit `#D9A57C` | Ramah Ceria (*Ojisan* penuh semangat) | Topi kurir biru, kumis hangat, & kotak paket kardus di tangan | Lift tidak macet, Lobby terang, eskalator cepat 1F–3F | Menengah (`¥74.000`) |
+| 24 | **Koharu Mizuno**<br>`vis_koharu` / `Chibi_koharu` | Penjaga Taman & Penjual Bunga (Staf) | *Botanical Straw Hat* topi jerami & gaun kebun zaitun | Mata hijau daun lembut + *freckles* alami · Kulit `#F6DCC4` | Ceria Lembut (*Sunny Garden Smile*) | Topi jerami berpita hijau, kepang kembar, gembor penyiram tanaman | Cuaca cerah & sakura, Taman Atap luas, kehijauan menara | Menengah (`¥52.000`) |
+| 25 | **Leo Fernandez**<br>`vis_leo` / `Chibi_leo` | Turis Fotografer Arsitektur (Tamu) | *Aloha Sunset Shirt* oranye tropis & bucket hat krem | Mata cokelat cerah + alis tebal & senyum lebar gigi putih · Kulit `#9A6340` | Ramah Antusias (*Traveler Grin*) | Kulit tan hangat cokelat gelap, rambut ikal mengembang, kamera DSLR | Pemandangan senja atap, *Tower Postcard*, Restoran khas | Menengah Atas (`¥310.000`) |
+| 26 | **Yuki "Pipi" Aoyama**<br>`vis_pipi` / `Chibi_pipi` | Siswi Penggemar Arcade & Es Krim (Tamu) | *Navy Sailor Seifuku* & ransel randoseru merah | Mata oranye berbinar bintang raksasa + mulut `":3"` · Kulit `#FFE8D9` | Polos Bersemangat & Bahagia | Cepol ganda *odango* oranye madu, kerah pelaut, es krim stroberi | Mesin Arcade lantai 2+, es krim & permen Konbini, Cafe | Pelajar SD (`¥4.500`) |

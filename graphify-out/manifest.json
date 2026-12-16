@@ -120,9 +120,9 @@
     "semantic_hash": ""
   },
   "src/core/catalog.ts": {
-    "mtime": 1797380371.3678968,
-    "seen": 1797380663.3186812,
-    "ast_hash": "e7ecc90253a08abf6871ea20c2f7c860",
+    "mtime": 1797381249.9863334,
+    "seen": 1797381482.6257637,
+    "ast_hash": "f842ee7a830280c554fe40e7a1ab0696",
     "semantic_hash": ""
   },
   "src/core/types.ts": {
@@ -300,9 +300,9 @@
     "semantic_hash": ""
   },
   "tests/core/catalog.test.ts": {
-    "mtime": 1797380589.8123984,
-    "seen": 1797380663.318702,
-    "ast_hash": "07868166a6bab9f1108839bccc3a0d2d",
+    "mtime": 1797381258.9900181,
+    "seen": 1797381482.6258047,
+    "ast_hash": "698aef3c865f4d5ac09361785bd5550c",
     "semantic_hash": ""
   },
   "tests/e2e/ui_layout.spec.ts": {
@@ -612,21 +612,21 @@
     "semantic_hash": ""
   },
   "src/render/ThreeToonKit.ts": {
-    "mtime": 1797380580.2647626,
-    "seen": 1797380663.3186893,
-    "ast_hash": "5d35bf6120100d26e7760de97c307ecd",
+    "mtime": 1797381405.2186117,
+    "seen": 1797381482.6257775,
+    "ast_hash": "d1d31ce671f36df0d2589bf13a569487",
     "semantic_hash": ""
   },
   "public/assets/renders/hana_portrait.png": {
-    "mtime": 1797380552.7819707,
-    "seen": 1797380663.3187323,
-    "ast_hash": "857ae67e9438f102e3d1fb58d5169362",
+    "mtime": 1797381422.8228233,
+    "seen": 1797381482.6258667,
+    "ast_hash": "aec58ef775b7c3ed230a743205ce3df3",
     "semantic_hash": ""
   },
   "docs/CHARACTERS.md": {
-    "mtime": 1797380629.060057,
-    "seen": 1797380663.3187075,
-    "ast_hash": "466a18c1cec20845777a3c4ae47083cb",
+    "mtime": 1797381455.8718338,
+    "seen": 1797381482.6258156,
+    "ast_hash": "8c1b07df3ff144b1e8d0abc0724eefc6",
     "semantic_hash": ""
   }
 }
