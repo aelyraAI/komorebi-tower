@@ -268,4 +268,65 @@ describe('DayCycleEconomy & GameEngine (Task 6)', () => {
     expect(snap.rooms.find((r) => r.id === cafeId)?.incidentActive).toBe(false);
     expect(snap.money).toBeGreaterThan(moneyBeforeRepair);
   });
+
+  it('test_repair_room_clears_incident_and_ui_fx_events_persist_across_tick', () => {
+    const engine = new GameEngine();
+    engine.startNewGame();
+    engine.buildFloor(1);
+    engine.buildFloor(2);
+    engine.placeRoom(1, 0, 'lobby');
+    const aptRes = engine.placeRoom(2, 0, 'apartment');
+    expect(aptRes.ok).toBe(true);
+    if (!aptRes.ok) return;
+    const aptId = aptRes.data!.room.id;
+
+    // Step 1: UI-triggered scaffolding FX from placeRoom survives into tick()
+    const snapAfterBuild = engine.tick(0.1);
+    expect(snapAfterBuild.fxEvents.some((e) => e.type === 'scaffolding')).toBe(true);
+
+    // Step 2: Upgrade emits 'confetti' FX that survives into tick()
+    const upRes = engine.upgradeRoom(aptId);
+    expect(upRes.ok).toBe(true);
+    const snapAfterUpgrade = engine.tick(0.1);
+    expect(snapAfterUpgrade.fxEvents.some((e) => e.type === 'confetti')).toBe(true);
+
+    // Step 3: Trigger pipe_leak mini-event & verify direct repairRoom(roomId) works + awards bonus
+    const leak = engine.triggerMiniEvent('pipe_leak');
+    expect(leak).not.toBeNull();
+    expect(leak!.type).toBe('pipe_leak');
+    expect(engine.getSnapshot().rooms.find((r) => r.id === aptId)?.incidentActive).toBe(true);
+
+    const moneyBefore = engine.getSnapshot().money;
+    const repairRes = engine.repairRoom(aptId);
+    expect(repairRes.ok).toBe(true);
+
+    const afterRepair = engine.tick(0.1);
+    expect(afterRepair.activeMiniEvent).toBeNull();
+    expect(afterRepair.rooms.find((r) => r.id === aptId)?.incidentActive).toBe(false);
+    expect(afterRepair.money).toBeGreaterThan(moneyBefore);
+    expect(afterRepair.fxEvents.some((e) => e.type === 'confetti')).toBe(true);
+  });
+
+  it('test_power_surge_mini_event_targets_office_or_arcade_and_clears_on_resolve', () => {
+    const engine = new GameEngine();
+    engine.startNewGame();
+    const save = engine.exportSave();
+    save.starRating = 3;
+    save.money = 100000;
+    engine.loadSnapshot(save);
+    engine.buildFloor(1);
+    engine.placeRoom(1, 0, 'lobby');
+    const arcRes = engine.placeRoom(1, 2, 'arcade');
+    expect(arcRes.ok).toBe(true);
+    if (!arcRes.ok) return;
+
+    const surge = engine.triggerMiniEvent('power_surge');
+    expect(surge).not.toBeNull();
+    expect(surge!.type).toBe('power_surge');
+    expect(surge!.targetRoomId).toBe(arcRes.data!.room.id);
+
+    const resolved = engine.resolveMiniEvent(surge!.id);
+    expect(resolved.ok).toBe(true);
+    expect(engine.getSnapshot().rooms.find((r) => r.id === arcRes.data!.room.id)?.incidentActive).toBe(false);
+  });
 });

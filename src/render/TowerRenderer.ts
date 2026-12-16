@@ -24,6 +24,7 @@ export interface TowerRendererCallbacks {
   onRoomClick?: (roomId: string) => void;
   onEmptySlotClick?: (floorIndex: number, slotIndex: number) => void;
   onBuildFloorClick?: (nextFloor: number) => void;
+  onChibiClick?: (agentId: string) => void;
 }
 
 export type TowerHitAction =
@@ -99,8 +100,39 @@ export class TowerRenderer {
   private craneBaseY = 0;
   private craneAngleSpring = createSpring(0);
   private scaffoldMeshes: THREE.Mesh[] = [];
+  private incidentBeacons: THREE.Mesh[] = [];
   private slotHighlightMeshes: THREE.Mesh[] = [];
   private sharedGlowGeo = new THREE.PlaneGeometry(1, 1);
+  private sharedPoleGeo = new THREE.BoxGeometry(0.08, FLOOR_3D * 0.9, 0.08);
+  private sharedCrownGeo = new THREE.OctahedronGeometry(0.16, 0);
+  private sharedBeaconGeo = new THREE.SphereGeometry(0.13, 10, 10);
+  private sharedScafMat = new THREE.MeshToonMaterial({
+    color: 0xf59e0b,
+    transparent: true,
+    opacity: 0.78,
+  });
+  private sharedScafPoleMat = new THREE.MeshToonMaterial({
+    color: 0xd97706,
+    transparent: true,
+    opacity: 0.85,
+  });
+  private sharedLv2TrimMat = new THREE.MeshStandardMaterial({
+    color: 0xfbbf24,
+    emissive: 0x92400e,
+    emissiveIntensity: 0.45,
+    metalness: 0.35,
+    roughness: 0.35,
+  });
+  private sharedLv3TrimMat = new THREE.MeshStandardMaterial({
+    color: 0xfef08a,
+    emissive: 0xd97706,
+    emissiveIntensity: 0.75,
+    metalness: 0.45,
+    roughness: 0.25,
+  });
+  private sharedBeaconMat = new THREE.MeshBasicMaterial({
+    color: 0xff3b30,
+  });
 
   constructor(kit: ThreeToonKit, callbacks: TowerRendererCallbacks = {}) {
     this.kit = kit;
@@ -110,6 +142,10 @@ export class TowerRenderer {
     this.group.add(this.structureGroup);
     this.group.add(this.roomsGroup);
     this.group.add(this.overlaysGroup);
+  }
+
+  public hasActiveTool(): boolean {
+    return this.activeTool !== null;
   }
 
   public setShowcaseOnly(enabled: boolean): void {
@@ -552,6 +588,7 @@ export class TowerRenderer {
     }
 
     this.scaffoldMeshes = [];
+    this.incidentBeacons = [];
 
     for (const room of snap.rooms) {
       const sig = this.roomSignature(room, snap.plotWidth);
@@ -619,19 +656,73 @@ export class TowerRenderer {
           });
         }
 
-        // Scaffolding poles if still constructing
+        // Multi-pole construction scaffolding rig if still constructing
         if ((room.scaffoldTimerSec ?? 0) > 0) {
           const w = room.widthSlots * SLOT_3D;
-          const scafMat = new THREE.MeshToonMaterial({
-            color: 0xf59e0b,
-            transparent: true,
-            opacity: 0.7,
-            gradientMap: this.kit.gradientMap,
-          });
-          const bar = new THREE.Mesh(new THREE.BoxGeometry(w * 0.92, 0.1, 0.1), scafMat);
-          bar.position.set(0, FLOOR_3D * 0.5, DEPTH_3D * 0.52);
-          roomPrefab.add(bar);
-          this.scaffoldMeshes.push(bar);
+          const scafZ = DEPTH_3D * 0.51;
+          const poleLeft = new THREE.Mesh(this.sharedPoleGeo, this.sharedScafPoleMat);
+          poleLeft.position.set(-w * 0.43, FLOOR_3D * 0.48, scafZ);
+          const poleRight = new THREE.Mesh(this.sharedPoleGeo, this.sharedScafPoleMat);
+          poleRight.position.set(w * 0.43, FLOOR_3D * 0.48, scafZ);
+          const topHeader = new THREE.Mesh(
+            new THREE.BoxGeometry(w * 0.94, 0.08, 0.09),
+            this.sharedScafPoleMat,
+          );
+          topHeader.position.set(0, FLOOR_3D * 0.88, scafZ);
+
+          const liftBar = new THREE.Mesh(
+            new THREE.BoxGeometry(w * 0.9, 0.1, 0.11),
+            this.sharedScafMat,
+          );
+          liftBar.position.set(0, FLOOR_3D * 0.48, scafZ + 0.03);
+          liftBar.userData.scaffoldMover = true;
+
+          roomPrefab.add(poleLeft, poleRight, topHeader, liftBar);
+          this.scaffoldMeshes.push(liftBar);
+        } else if (room.level >= 2 && !OPEN_AIR_OR_TRANSIT_ROOMS.has(room.type)) {
+          // Architectural crown & sconce upgrades for Lv.2 / Lv.3 rooms
+          const w = room.widthSlots * SLOT_3D;
+          const trimMat = room.level >= 3 ? this.sharedLv3TrimMat : this.sharedLv2TrimMat;
+          const trimZ = DEPTH_3D * 0.49;
+
+          const crownLintel = new THREE.Mesh(
+            new THREE.BoxGeometry(w * 0.94, 0.07, 0.07),
+            trimMat,
+          );
+          crownLintel.position.set(0, FLOOR_3D - 0.08, trimZ);
+          roomPrefab.add(crownLintel);
+
+          for (const side of [-1, 1] as const) {
+            const sconce = new THREE.Mesh(
+              new THREE.BoxGeometry(0.08, 0.3, 0.14),
+              trimMat,
+            );
+            sconce.position.set(side * (w * 0.48), FLOOR_3D * 0.60, DEPTH_3D * 0.34);
+            roomPrefab.add(sconce);
+          }
+
+          if (room.level >= 3) {
+            const crownStar = new THREE.Mesh(this.sharedCrownGeo, this.sharedLv3TrimMat);
+            crownStar.position.set(0, FLOOR_3D - 0.12, trimZ + 0.05);
+            roomPrefab.add(crownStar);
+
+            const skirtTrim = new THREE.Mesh(
+              new THREE.BoxGeometry(w * 0.9, 0.06, 0.07),
+              this.sharedLv2TrimMat,
+            );
+            skirtTrim.position.set(0, 0.16, trimZ);
+            roomPrefab.add(skirtTrim);
+          }
+        }
+
+        // Pulsing red warning beacon when an incident / emergency is active
+        if (room.incidentActive) {
+          const w = room.widthSlots * SLOT_3D;
+          const beacon = new THREE.Mesh(this.sharedBeaconGeo, this.sharedBeaconMat);
+          beacon.position.set(w * 0.40, FLOOR_3D - 0.24, DEPTH_3D * 0.53);
+          beacon.userData.incidentBeacon = true;
+          roomPrefab.add(beacon);
+          this.incidentBeacons.push(beacon);
         }
 
         this.roomsGroup.add(roomPrefab);
@@ -696,17 +787,14 @@ export class TowerRenderer {
         } else if (existingBadge) {
           existingBadge.sprite.visible = false;
         }
-      } else {
+      } else if ((room.scaffoldTimerSec ?? 0) > 0 || room.incidentActive) {
         const obj = this.roomObjects.get(room.id);
         if (obj) {
           obj.children.forEach((c) => {
-            if (
-              c instanceof THREE.Mesh &&
-              c.geometry instanceof THREE.BoxGeometry &&
-              c.material instanceof THREE.MeshToonMaterial &&
-              c.material.transparent
-            ) {
+            if (c instanceof THREE.Mesh && c.userData.scaffoldMover) {
               this.scaffoldMeshes.push(c);
+            } else if (c instanceof THREE.Mesh && c.userData.incidentBeacon) {
+              this.incidentBeacons.push(c);
             }
           });
         }
@@ -803,7 +891,12 @@ export class TowerRenderer {
       m.opacity = 0.2 + Math.sin(t * 4.5) * 0.08;
     }
     for (const sb of this.scaffoldMeshes) {
-      sb.position.y = FLOOR_3D * 0.45 + Math.sin(t * 3.2) * 0.25;
+      sb.position.y = FLOOR_3D * 0.48 + Math.sin(t * 3.2) * 0.28;
+    }
+    for (let i = 0; i < this.incidentBeacons.length; i++) {
+      const b = this.incidentBeacons[i];
+      const pulse = 0.85 + Math.abs(Math.sin(t * 7.5 + i * 0.9)) * 0.48;
+      b.scale.setScalar(pulse);
     }
   }
 
@@ -816,6 +909,14 @@ export class TowerRenderer {
       glow.material.dispose();
     }
     this.sharedGlowGeo.dispose();
+    this.sharedPoleGeo.dispose();
+    this.sharedCrownGeo.dispose();
+    this.sharedBeaconGeo.dispose();
+    this.sharedScafMat.dispose();
+    this.sharedScafPoleMat.dispose();
+    this.sharedLv2TrimMat.dispose();
+    this.sharedLv3TrimMat.dispose();
+    this.sharedBeaconMat.dispose();
     this.roomBadges.clear();
     this.roomWindowGlows.clear();
     this.roomObjects.clear();

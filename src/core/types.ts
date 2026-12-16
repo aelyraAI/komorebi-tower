@@ -209,7 +209,7 @@ export interface DailySummary {
 
 export interface MiniEvent {
   id: string;
-  type: 'vip_vlogger' | 'coffee_jam' | 'elevator_service';
+  type: 'vip_vlogger' | 'coffee_jam' | 'elevator_service' | 'pipe_leak' | 'power_surge';
   title: LocalizedText;
   description: LocalizedText;
   targetRoomId: string | null;
@@ -265,7 +265,7 @@ export interface SynergyStats {
 
 export interface FxEvent {
   id: string;
-  type: 'coin' | 'star' | 'scaffolding' | 'alert';
+  type: 'coin' | 'star' | 'scaffolding' | 'alert' | 'confetti';
   floor: number;
   slotX: number;
   value?: number;

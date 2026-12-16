@@ -91,10 +91,14 @@ function asymmetricStride(phase: number): number {
 
 export class ChibiRenderer {
   public readonly group = new THREE.Group();
+  public readonly hitTargets: THREE.Object3D[] = [];
 
   private readonly kit: ThreeToonKit;
   private chibis = new Map<string, ChibiParts>();
   private elapsedSec = 0;
+
+  private readonly hitBoxGeo = new THREE.BoxGeometry(0.76, 1.42, 0.78);
+  private readonly hitBoxMat = new THREE.MeshBasicMaterial({ visible: false });
 
   private readonly umbrellaShaftGeo: THREE.CylinderGeometry;
   private readonly umbrellaCanopyGeo: THREE.ConeGeometry;
@@ -210,6 +214,13 @@ export class ChibiRenderer {
     const startY = floorTo3dBottomY(agent.floor) + 0.04;
     root.position.set(startX, startY, 0.32);
 
+    const collider = new THREE.Mesh(this.hitBoxGeo, this.hitBoxMat);
+    collider.name = `ChibiHit_${agent.id}`;
+    collider.position.set(0, 0.66, 0.12);
+    collider.userData.hitChibiId = agent.id;
+    root.add(collider);
+    this.hitTargets.push(collider);
+
     this.group.add(root);
 
     return {
@@ -270,9 +281,9 @@ export class ChibiRenderer {
       const canvas = document.createElement('canvas');
       drawBadgeCanvas(canvas, {
         text,
-        bgColor: '#fffbeb',
-        textColor: '#1e293b',
-        borderColor: '#f59e0b',
+        bgColor: '#e2e8f0',
+        textColor: '#0f172a',
+        borderColor: '#d97706',
         fontSize: 24,
         width: 220,
         height: 54,
@@ -291,9 +302,9 @@ export class ChibiRenderer {
       const canvas = parts.bubbleTex.image as HTMLCanvasElement;
       drawBadgeCanvas(canvas, {
         text,
-        bgColor: '#fffbeb',
-        textColor: '#1e293b',
-        borderColor: '#f59e0b',
+        bgColor: '#e2e8f0',
+        textColor: '#0f172a',
+        borderColor: '#d97706',
         fontSize: 24,
         width: 220,
         height: 54,
@@ -378,6 +389,12 @@ export class ChibiRenderer {
         if (parts.bubbleTex) parts.bubbleTex.dispose();
         if (parts.bubble) (parts.bubble.material as THREE.SpriteMaterial).dispose();
         this.chibis.delete(id);
+      }
+    }
+    for (let i = this.hitTargets.length - 1; i >= 0; i--) {
+      const cid = this.hitTargets[i].userData?.hitChibiId as string | undefined;
+      if (!cid || !activeIds.has(cid)) {
+        this.hitTargets.splice(i, 1);
       }
     }
 
@@ -596,19 +613,25 @@ export class ChibiRenderer {
           const rType: RoomType | undefined = room?.type;
 
           if (rType === 'cafe' || rType === 'restaurant') {
-            // Cozy chat & sipping nod
+            // Seated cozy sip pose!
+            extraPosY = -0.11 + breath * 0.006;
+            targetLegLX = -0.92;
+            targetLegRX = -0.84;
             targetHeadTargetX = Math.sin(idle * 2.6) * 0.075;
             targetHeadRotY = Math.sin(idle * 0.95) * 0.22;
             targetBodyRotZ = Math.sin(idle * 1.1) * 0.035;
-            targetArmRX = -0.32 - Math.max(0, Math.sin(idle * 0.85)) * 0.44;
-            targetArmLX = -0.15;
+            targetArmRX = -0.45 - Math.max(0, Math.sin(idle * 0.85)) * 0.44;
+            targetArmLX = -0.20;
           } else if (rType === 'office') {
-            // Focused typing / desk nod
-            targetTorsoLean = 0.09;
+            // Seated focused desk typing pose!
+            extraPosY = -0.11 + breath * 0.005;
+            targetLegLX = -0.88;
+            targetLegRX = -0.88;
+            targetTorsoLean = 0.10;
             targetHeadTargetX = 0.04 + Math.sin(idle * 3.1) * 0.048;
             targetHeadRotY = Math.sin(idle * 0.75) * 0.12;
-            targetArmLX = -0.56 + Math.sin(idle * 14.0) * 0.055;
-            targetArmRX = -0.56 - Math.sin(idle * 14.0) * 0.055;
+            targetArmLX = -0.58 + Math.sin(idle * 14.0) * 0.055;
+            targetArmRX = -0.58 - Math.sin(idle * 14.0) * 0.055;
             targetArmLZ = 0.08;
             targetArmRZ = -0.08;
           } else if (rType === 'arcade') {
@@ -618,8 +641,18 @@ export class ChibiRenderer {
             targetHeadRotY = Math.sin(idle * 1.9) * 0.14;
             targetArmLX = -0.58 + Math.sin(idle * 13.0) * 0.09;
             targetArmRX = -0.58 - Math.sin(idle * 13.0) * 0.09;
+          } else if (rType === 'apartment' || rType === 'penthouse') {
+            // Relaxed seated living/lounge posture
+            extraPosY = -0.08 + breath * 0.007;
+            targetLegLX = -0.74;
+            targetLegRX = -0.66;
+            targetHeadRotY = Math.sin(idle * 0.95) * 0.18;
+            targetHeadTargetX = Math.sin(idle * 1.9) * 0.042;
+            targetBodyRotZ = Math.sin(idle * 1.0) * 0.028;
+            targetArmLX = -0.10 + Math.sin(idle * 1.3) * 0.04;
+            targetArmRX = -0.10 - Math.sin(idle * 1.3) * 0.04;
           } else {
-            // Relaxed living / browsing / rooftop breathing & head sway
+            // Relaxed standing / browsing / rooftop breathing & head sway
             targetHeadRotY = Math.sin(idle * 0.95) * 0.18;
             targetHeadTargetX = Math.sin(idle * 1.9) * 0.042;
             targetBodyRotZ = Math.sin(idle * 1.0) * 0.028;
@@ -742,7 +775,23 @@ export class ChibiRenderer {
         parts.ahoge.rotation.z = hairRoll * 1.15;
       }
 
-      this.updateBubble(parts, agent.bubbleText);
+      let displayBubble = agent.bubbleText;
+      if (!displayBubble) {
+        const room = agent.targetRoomId ? roomById.get(agent.targetRoomId) : undefined;
+        const pulseSlot = Math.floor(this.elapsedSec * 0.25 + parts.seed * 12) % 4 === 0;
+        if (parts.waitTimer > 5.0) {
+          displayBubble = '💧';
+        } else if (snap.minuteOfDay >= 21 * 60 + 30 && pulseSlot) {
+          displayBubble = '💤';
+        } else if (agent.state === 'in_room' && room && pulseSlot) {
+          if (room.type === 'cafe' || room.type === 'restaurant') displayBubble = '☕';
+          else if (room.type === 'arcade') displayBubble = '🎮';
+          else if (room.type === 'office') displayBubble = '💻';
+          else if (room.type === 'rooftop_garden') displayBubble = '🌸';
+          else if (parts.moodSmileTimer > 0) displayBubble = '♥';
+        }
+      }
+      this.updateBubble(parts, displayBubble);
 
       parts.prevFloor = agent.floor;
       parts.prevState = agent.state;
@@ -758,7 +807,10 @@ export class ChibiRenderer {
       if (parts.bubble) (parts.bubble.material as THREE.SpriteMaterial).dispose();
     }
     this.chibis.clear();
+    this.hitTargets.length = 0;
 
+    this.hitBoxGeo.dispose();
+    this.hitBoxMat.dispose();
     this.umbrellaShaftGeo.dispose();
     this.umbrellaCanopyGeo.dispose();
     this.umbrellaCapGeo.dispose();

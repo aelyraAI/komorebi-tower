@@ -328,6 +328,7 @@ export class StageManager {
       (slotX) => slotTo3dX(slotX, snap.plotWidth),
       (fl) => floorTo3dCenterY(fl),
     );
+    this.fxPool.updateAmbientSteam(snap.rooms, snap.plotWidth, dtSec);
     this.fxPool.update(dtSec);
 
     for (const fx of snap.fxEvents) {
@@ -490,6 +491,19 @@ export class StageManager {
     this.ndc.y = -((clientY - rect.top) / rect.height) * 2 + 1;
 
     this.raycaster.setFromCamera(this.ndc, this.camera);
+
+    // Inspect clicked Chibi first when not placing a room
+    if (this.callbacks.onChibiClick && this.chibiRenderer && !this.towerRenderer.hasActiveTool()) {
+      const chibiHits = this.raycaster.intersectObjects(this.chibiRenderer.hitTargets, false);
+      for (const h of chibiHits) {
+        const agentId = h.object.userData?.hitChibiId as string | undefined;
+        if (agentId) {
+          this.callbacks.onChibiClick(agentId);
+          return;
+        }
+      }
+    }
+
     const hits = this.raycaster.intersectObjects(this.towerRenderer.hitTargets, false);
     if (hits.length === 0) return;
 

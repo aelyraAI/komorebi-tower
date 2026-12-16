@@ -61,6 +61,7 @@ export class GameEngine {
   private activeMiniEvent: MiniEvent | null = null;
   private pendingDailySummary: DailySummary | null = null;
   private fxEvents: FxEvent[] = [];
+  private pendingUiFx: FxEvent[] = [];
 
   private instantSalesToday = 0;
   private redQueueCountToday = 0;
@@ -97,6 +98,7 @@ export class GameEngine {
     this.activeMiniEvent = null;
     this.pendingDailySummary = null;
     this.fxEvents = [];
+    this.pendingUiFx = [];
     this.instantSalesToday = 0;
     this.redQueueCountToday = 0;
     this.visitorSpawnTimerSec = 0;
@@ -129,6 +131,7 @@ export class GameEngine {
     this.pendingDailySummary = null;
     this.activeMiniEvent = null;
     this.fxEvents = [];
+    this.pendingUiFx = [];
     this.instantSalesToday = 0;
     this.redQueueCountToday = 0;
   }
@@ -172,7 +175,7 @@ export class GameEngine {
     if (!res.ok) return res;
 
     this.money -= cost;
-    this.fxEvents.push({
+    this.pendingUiFx.push({
       id: `fx_${this.fxSeq++}`,
       type: 'scaffolding',
       floor: floorIndex,
@@ -217,7 +220,7 @@ export class GameEngine {
       }
     }
 
-    this.fxEvents.push({
+    this.pendingUiFx.push({
       id: `fx_${this.fxSeq++}`,
       type: 'scaffolding',
       floor: floorIndex,
@@ -244,8 +247,45 @@ export class GameEngine {
 
     this.money -= nextCost;
     this.elevator.syncFromGrid(this.grid);
+    const updatedRoom = this.grid.getRoomById(roomId);
+    if (updatedRoom) {
+      this.pendingUiFx.push({
+        id: `fx_${this.fxSeq++}`,
+        type: 'confetti',
+        floor: updatedRoom.floor,
+        slotX: updatedRoom.startSlot + updatedRoom.widthSlots * 0.5,
+        text: `Lv.${updatedRoom.level} ★`,
+      });
+    }
     this.refreshStarRating();
     return res;
+  }
+
+  repairRoom(roomId: string): ActionResult<{ reward: number }> {
+    const room = this.grid.getRoomById(roomId);
+    if (!room) return { ok: false, reason: 'ROOM_NOT_FOUND' };
+    if (this.activeMiniEvent && this.activeMiniEvent.targetRoomId === roomId) {
+      const reward = this.activeMiniEvent.rewardMoney;
+      const res = this.resolveMiniEvent(this.activeMiniEvent.id);
+      if (!res.ok) return res;
+      return { ok: true, data: { reward } };
+    }
+    if (!room.incidentActive) {
+      return { ok: false, reason: 'NO_INCIDENT' };
+    }
+    this.grid.setIncident(roomId, false);
+    const reward = 250;
+    this.money += reward;
+    this.pendingUiFx.push({
+      id: `fx_${this.fxSeq++}`,
+      type: 'confetti',
+      floor: room.floor,
+      slotX: room.startSlot + room.widthSlots * 0.5,
+      value: reward,
+      text: `🔧 +¥${reward}`,
+    });
+    this.refreshStarRating();
+    return { ok: true, data: { reward } };
   }
 
   demolishRoom(roomId: string): ActionResult<{ refund: number }> {
@@ -285,32 +325,55 @@ export class GameEngine {
       targetRoom = rooms.find((r) => r.type === 'cafe' || r.type === 'minimarket');
     } else if (type === 'elevator_service') {
       targetRoom = rooms.find((r) => r.type === 'elevator' || r.type === 'express_elevator');
+    } else if (type === 'pipe_leak') {
+      targetRoom = rooms.find((r) => r.type === 'apartment' || r.type === 'penthouse' || r.type === 'office' || r.type === 'utility_b1');
+    } else if (type === 'power_surge') {
+      targetRoom = rooms.find((r) => r.type === 'utility_b1' || r.type === 'arcade' || r.type === 'rooftop_solar' || r.type === 'office');
     } else {
       targetRoom = rooms.find((r) => r.type === 'cafe' || r.type === 'restaurant' || r.type === 'lobby');
     }
     if (!targetRoom) return null;
 
-    if (type === 'coffee_jam' || type === 'elevator_service') {
+    if (type === 'coffee_jam' || type === 'elevator_service' || type === 'pipe_leak' || type === 'power_surge') {
       this.grid.setIncident(targetRoom.id, true);
     }
 
+    const COPY: Record<MiniEvent['type'], { title: { id: string; en: string }; desc: { id: string; en: string }; reward: number }> = {
+      coffee_jam: {
+        title: { id: 'Mesin Kopi Macet!', en: 'Espresso Machine Jam!' },
+        desc: { id: 'Ketuk ruangan untuk memperbaiki mesin dan dapat tip.', en: 'Tap room to repair and earn a service tip.' },
+        reward: 350,
+      },
+      elevator_service: {
+        title: { id: 'Servis Cepat Lift!', en: 'Quick Elevator Tune-up!' },
+        desc: { id: 'Ketuk poros lift untuk servis kilat.', en: 'Tap elevator shaft for a quick tune-up.' },
+        reward: 350,
+      },
+      pipe_leak: {
+        title: { id: 'Kebocoran Pipa!', en: 'Burst Pipe Leak!' },
+        desc: { id: 'Segera ketuk ruangan bocor agar sewa tetap 100%!', en: 'Tap leaking room to restore full rent & claim bonus!' },
+        reward: 420,
+      },
+      power_surge: {
+        title: { id: 'Lonjakan Listrik!', en: 'Power Grid Surge!' },
+        desc: { id: 'Stabilkan panel daya ruangan untuk bonus efisiensi.', en: 'Stabilize the room breaker for a grid bonus.' },
+        reward: 460,
+      },
+      vip_vlogger: {
+        title: { id: 'Kunjungan Food Vlogger VIP!', en: 'VIP Food Vlogger Visit!' },
+        desc: { id: 'Jaga layanan lancar untuk bonus popularitas!', en: 'Keep service smooth for a fame bonus!' },
+        reward: 800,
+      },
+    };
+
+    const spec = COPY[type];
     const ev: MiniEvent = {
       id: `ev_${this.miniEventSeq++}`,
       type,
-      title:
-        type === 'coffee_jam'
-          ? { id: 'Mesin Kopi Macet!', en: 'Espresso Machine Jam!' }
-          : type === 'elevator_service'
-            ? { id: 'Servis Cepat Lift!', en: 'Quick Elevator Tune-up!' }
-            : { id: 'Kunjungan Food Vlogger VIP!', en: 'VIP Food Vlogger Visit!' },
-      description:
-        type === 'coffee_jam'
-          ? { id: 'Ketuk ruangan untuk memperbaiki mesin dan dapat tip.', en: 'Tap room to repair and earn a service tip.' }
-          : type === 'elevator_service'
-            ? { id: 'Ketuk poros lift untuk servis kilat.', en: 'Tap elevator shaft for a quick tune-up.' }
-            : { id: 'Jaga layanan lancar untuk bonus popularitas!', en: 'Keep service smooth for a fame bonus!' },
+      title: spec.title,
+      description: spec.desc,
       targetRoomId: targetRoom.id,
-      rewardMoney: type === 'vip_vlogger' ? 800 : 350,
+      rewardMoney: spec.reward,
       rewardStar: 0.1,
       expiresMinuteOfDay: Math.min(1440, this.minuteOfDay + 240),
       resolved: false,
@@ -324,16 +387,19 @@ export class GameEngine {
     if (!this.activeMiniEvent || this.activeMiniEvent.id !== eventId) {
       return { ok: false, reason: 'EVENT_NOT_FOUND' };
     }
+    const targetRoom = this.activeMiniEvent.targetRoomId
+      ? this.grid.getRoomById(this.activeMiniEvent.targetRoomId)
+      : undefined;
     if (this.activeMiniEvent.targetRoomId) {
       this.grid.setIncident(this.activeMiniEvent.targetRoomId, false);
     }
     this.money += this.activeMiniEvent.rewardMoney;
     this.starRating = Math.min(5, Math.round((this.starRating + this.activeMiniEvent.rewardStar) * 10) / 10);
-    this.fxEvents.push({
+    this.pendingUiFx.push({
       id: `fx_${this.fxSeq++}`,
-      type: 'coin',
-      floor: 1,
-      slotX: 2,
+      type: 'confetti',
+      floor: targetRoom?.floor ?? 1,
+      slotX: targetRoom ? targetRoom.startSlot + targetRoom.widthSlots * 0.5 : 2,
       value: this.activeMiniEvent.rewardMoney,
       text: `+¥${this.activeMiniEvent.rewardMoney}`,
     });
@@ -386,8 +452,10 @@ export class GameEngine {
     this.instantSalesToday = 0;
     this.redQueueCountToday = 0;
 
-    if (this.day >= 3 && !this.activeMiniEvent && this.day % 2 === 1) {
-      this.triggerMiniEvent(this.day % 3 === 0 ? 'vip_vlogger' : 'coffee_jam');
+    if (this.day >= 2 && !this.activeMiniEvent) {
+      const pool: MiniEvent['type'][] = ['coffee_jam', 'pipe_leak', 'vip_vlogger', 'power_surge', 'elevator_service'];
+      const chosen = pool[(this.day - 2) % pool.length];
+      this.triggerMiniEvent(chosen);
     }
   }
 
@@ -421,7 +489,7 @@ export class GameEngine {
   }
 
   tick(dtSec: number): EngineSnapshot {
-    this.fxEvents = [];
+    this.fxEvents = this.pendingUiFx.splice(0, this.pendingUiFx.length);
     if (dtSec <= 0 || this.speed === 0 || this.pendingDailySummary !== null) {
       return this.getSnapshot();
     }

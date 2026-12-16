@@ -156,6 +156,11 @@ export class TenantModal {
               power: def.powerCost,
               cap: lvlDef.capacity,
             })}</div>
+            <div class="flex flex-wrap gap-1 pt-1">
+              ${snapshot.synergy.cafeMorningMultiplier > 1 ? `<span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 font-bold text-[10px]">${t('tenant.synergyMorning')}</span>` : ''}
+              ${snapshot.synergy.rentBonus > 0 ? `<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-900 font-bold text-[10px]">${t('tenant.synergyWorkLife')}</span>` : ''}
+              ${snapshot.synergy.noisePenaltyCount > 0 ? `<span class="px-2 py-0.5 rounded-full bg-rose-100 text-rose-800 font-bold text-[10px]">${t('tenant.synergyNoise')}</span>` : ''}
+            </div>
           </div>
           ${
             room.incidentActive

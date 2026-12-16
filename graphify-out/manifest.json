@@ -108,9 +108,9 @@
     "semantic_hash": ""
   },
   "src/core/GameEngine.ts": {
-    "mtime": 1797348238.3412344,
-    "seen": 1797348874.6540534,
-    "ast_hash": "8515ad0d5775ae5e631116bf6d58a9d0",
+    "mtime": 1797394429.3912616,
+    "seen": 1797395154.7505991,
+    "ast_hash": "798f79f39652bb16c5dd0be87b4a0b31",
     "semantic_hash": ""
   },
   "src/core/TowerGrid.ts": {
@@ -126,15 +126,15 @@
     "semantic_hash": ""
   },
   "src/core/types.ts": {
-    "mtime": 1797380336.0492258,
-    "seen": 1797380663.318682,
-    "ast_hash": "0385f5f53f744ec1040fd258bb055d81",
+    "mtime": 1797394408.6284199,
+    "seen": 1797395154.7506018,
+    "ast_hash": "17e4a22a22bb63efbfb64cf41aeda76a",
     "semantic_hash": ""
   },
   "src/main.ts": {
-    "mtime": 1797353747.6022937,
-    "seen": 1797354052.130975,
-    "ast_hash": "87cc483cdfe348df6cb1706a89e349f8",
+    "mtime": 1797394560.0032792,
+    "seen": 1797395154.7506027,
+    "ast_hash": "f24fbd1cca54451a901fa04cf31c675d",
     "semantic_hash": ""
   },
   "src/platform/AudioManager.ts": {
@@ -156,9 +156,9 @@
     "semantic_hash": ""
   },
   "src/render/ChibiRenderer.ts": {
-    "mtime": 1797386113.7139142,
-    "seen": 1797386208.9871182,
-    "ast_hash": "53dcacd34802c148aa2e658297bcc38e",
+    "mtime": 1797395099.7194414,
+    "seen": 1797395154.7506058,
+    "ast_hash": "771a89409030fa001d0219dae202e570",
     "semantic_hash": ""
   },
   "src/render/ElevatorRenderer.ts": {
@@ -168,9 +168,9 @@
     "semantic_hash": ""
   },
   "src/render/FxPool.ts": {
-    "mtime": 1797381845.339284,
-    "seen": 1797382062.7403753,
-    "ast_hash": "3e9129635949fdc7d6d9d3c37dd86d17",
+    "mtime": 1797394868.3672807,
+    "seen": 1797395154.7506077,
+    "ast_hash": "b96fdb73c3ae6d986126cf3261a6fbd2",
     "semantic_hash": ""
   },
   "src/render/SkyBackdrop.ts": {
@@ -180,15 +180,15 @@
     "semantic_hash": ""
   },
   "src/render/StageManager.ts": {
-    "mtime": 1797381916.221974,
-    "seen": 1797382062.7403786,
-    "ast_hash": "5a06663fbed3564af1c2acde225f2220",
+    "mtime": 1797394868.3741345,
+    "seen": 1797395154.7506113,
+    "ast_hash": "00fdce9768931a55c82c85e2ae5b1382",
     "semantic_hash": ""
   },
   "src/render/TowerRenderer.ts": {
-    "mtime": 1797381821.6296244,
-    "seen": 1797382062.74038,
-    "ast_hash": "68e35386c6c03061fc954239f0849d74",
+    "mtime": 1797395099.7283008,
+    "seen": 1797395154.750613,
+    "ast_hash": "d3839e04e6a58e4913087ec70dcf8571",
     "semantic_hash": ""
   },
   "src/ui/AlmanacModal.ts": {
@@ -246,9 +246,9 @@
     "semantic_hash": ""
   },
   "src/ui/TenantModal.ts": {
-    "mtime": 1797380580.411977,
-    "seen": 1797380663.3186967,
-    "ast_hash": "7950f06c27860d59919b1d2a975c46f1",
+    "mtime": 1797394445.1574478,
+    "seen": 1797395154.7506218,
+    "ast_hash": "0355cd38cc5b5055d38d0e59edbbfbe6",
     "semantic_hash": ""
   },
   "src/ui/TitleScreen.ts": {
@@ -270,9 +270,9 @@
     "semantic_hash": ""
   },
   "src/ui/i18n.ts": {
-    "mtime": 1797347816.1307724,
-    "seen": 1797348874.6540706,
-    "ast_hash": "6f1ed6c13bc26e96aae4f397c4ba1d9e",
+    "mtime": 1797394445.0445242,
+    "seen": 1797395154.7506244,
+    "ast_hash": "f89af5080179a204292b3bf0af9af201",
     "semantic_hash": ""
   },
   "tests/core/ChibiAgentSystem.test.ts": {
@@ -282,9 +282,9 @@
     "semantic_hash": ""
   },
   "tests/core/GameEngine.test.ts": {
-    "mtime": 1797347875.8485553,
-    "seen": 1797348874.6540718,
-    "ast_hash": "d57f4d94b43b507a445d1e8657f2d4ca",
+    "mtime": 1797394917.5243537,
+    "seen": 1797395154.7506258,
+    "ast_hash": "8f07fbf08bc42e5002a196ae7a6c874d",
     "semantic_hash": ""
   },
   "tests/core/TowerGrid.test.ts": {
@@ -651,6 +651,18 @@
     "mtime": 1797386113.7420135,
     "seen": 1797386208.9871392,
     "ast_hash": "b7280c2d57102c1bc7c9dab300266fef",
+    "semantic_hash": ""
+  },
+  "src/ui/ChibiInspectorModal.ts": {
+    "mtime": 1797394465.2315447,
+    "seen": 1797395154.7506163,
+    "ast_hash": "eb6426c347a159c08279148148602fb8",
+    "semantic_hash": ""
+  },
+  "tests/render/KitGlbIntegrity.test.ts": {
+    "mtime": 1797394893.2065082,
+    "seen": 1797395154.750631,
+    "ast_hash": "3bea920605194d7df1a8c3f32f1d76ca",
     "semantic_hash": ""
   }
 }

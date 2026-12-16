@@ -9,6 +9,7 @@ import { StageManager } from './render/StageManager';
 import { AlmanacModal } from './ui/AlmanacModal';
 import { BuildDock } from './ui/BuildDock';
 import { ChatterFeed } from './ui/ChatterFeed';
+import { ChibiInspectorModal } from './ui/ChibiInspectorModal';
 import { DailySummaryModal } from './ui/DailySummaryModal';
 import { HudBar } from './ui/HudBar';
 import { ModalStack } from './ui/ModalStack';
@@ -197,13 +198,12 @@ async function bootstrap(): Promise<void> {
       }
     },
     onRepairRoom: (roomId) => {
-      const ev = engine.getSnapshot().activeMiniEvent;
-      if (ev && ev.targetRoomId === roomId) {
-        const res = engine.resolveMiniEvent(ev.id);
-        if (res.ok) {
-          audio.playSfx('upgrade_chime');
-          void refreshSaveSummary();
-        }
+      const res = engine.repairRoom(roomId);
+      if (res.ok) {
+        audio.playSfx('upgrade_chime');
+        void refreshSaveSummary();
+      } else {
+        showToast(res.reason);
       }
     },
     onDemolishRoom: (roomId) => {
@@ -230,6 +230,13 @@ async function bootstrap(): Promise<void> {
 
   const chatterFeed = new ChatterFeed();
 
+  const chibiInspectorModal = new ChibiInspectorModal(modalStack, {
+    onFocusFloor: (floor) => {
+      audio.playSfx('ui_tap');
+      stageManager.focusFloor(floor);
+    },
+  });
+
   const tenantModal = new TenantModal(modalStack, {
     onRentCandidate: (roomId, candidateId) => {
       const res = engine.rentRoomToCandidate(roomId, candidateId);
@@ -252,11 +259,13 @@ async function bootstrap(): Promise<void> {
       }
     },
     onRepairRoom: (roomId) => {
-      const ev = engine.getSnapshot().activeMiniEvent;
-      if (ev && ev.targetRoomId === roomId && engine.resolveMiniEvent(ev.id).ok) {
+      const res = engine.repairRoom(roomId);
+      if (res.ok) {
         audio.playSfx('upgrade_chime');
         tenantModal.update(engine.getSnapshot(), autoRentEnabled);
         void refreshSaveSummary();
+      } else {
+        showToast(res.reason);
       }
     },
     onDemolishRoom: (roomId) => {
@@ -426,6 +435,11 @@ async function bootstrap(): Promise<void> {
       if (stageManager.wasDragGesture() || !inGame) return;
       attemptPlaceToolAt(floor, slot);
     },
+    onChibiClick: (agentId) => {
+      if (stageManager.wasDragGesture() || !inGame || buildDock.getActiveTool()) return;
+      audio.playSfx('ui_tap');
+      chibiInspectorModal.open(agentId, engine.getSnapshot());
+    },
     onRoomClick: (roomId) => {
       if (stageManager.wasDragGesture() || !inGame) return;
       if (buildDock.getActiveTool()) {
@@ -452,6 +466,7 @@ async function bootstrap(): Promise<void> {
     buildDock.element,
     titleScreen.element,
     tenantModal.element,
+    chibiInspectorModal.element,
     dailySummaryModal.element,
     almanacModal.element,
     postcardModal.element,
@@ -470,12 +485,13 @@ async function bootstrap(): Promise<void> {
       hudBar.update(snap);
       buildDock.update(snap);
       chatterFeed.update(snap.chatterFeed);
+      chibiInspectorModal.update(snap);
       tutorial.syncSnapshot(snap);
 
       for (const fx of snap.fxEvents) {
         if (fx.type === 'coin') {
           audio.playSfx('coin');
-        } else if (fx.type === 'star') {
+        } else if (fx.type === 'star' || fx.type === 'confetti') {
           audio.playSfx('upgrade_chime');
         }
       }

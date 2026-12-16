@@ -1,7 +1,7 @@
 import * as THREE from 'three';
-import type { FxEvent } from '@core/types';
+import type { FxEvent, RoomInstance } from '@core/types';
 import { stepBallisticWithFloor, type BallisticBody } from './SpringPhysics';
-import { FLOOR_3D, drawBadgeCanvas } from './ThreeToonKit';
+import { FLOOR_3D, drawBadgeCanvas, floorTo3dBottomY, slotTo3dX } from './ThreeToonKit';
 
 interface FloatingTextSlot {
   active: boolean;
@@ -24,6 +24,9 @@ interface ParticleSlot {
   vx: number;
   vy: number;
   gravity: number;
+  kind: 'burst' | 'confetti' | 'steam';
+  spinSpeed: number;
+  swayPhase: number;
   mesh: THREE.Mesh;
 }
 
@@ -40,7 +43,7 @@ interface CoinStarSlot {
 }
 
 const MAX_TEXT_POOL = 32;
-const MAX_PARTICLE_POOL = 72;
+const MAX_PARTICLE_POOL = 112;
 const MAX_COIN_STAR_POOL = 36;
 const MAX_SEEN_EVENTS = 250;
 
@@ -80,12 +83,28 @@ export class FxPool {
   private seenQueue: string[] = [];
 
   private sharedGeo = new THREE.SphereGeometry(0.11, 8, 8);
+  private sharedConfettiGeo = new THREE.PlaneGeometry(0.15, 0.085);
+  private sharedSteamGeo = new THREE.SphereGeometry(0.14, 8, 8);
   private sharedCoinGeo = new THREE.CylinderGeometry(0.13, 0.13, 0.042, 14);
   private sharedStarGeo = createStarGeometry();
 
   private sharedGoldMat = new THREE.MeshBasicMaterial({ color: 0xfde047, transparent: true });
   private sharedDustMat = new THREE.MeshBasicMaterial({ color: 0xfef3c7, transparent: true });
   private sharedAlertMat = new THREE.MeshBasicMaterial({ color: 0xef4444, transparent: true });
+  private sharedSteamMat = new THREE.MeshBasicMaterial({
+    color: 0xf8fafc,
+    transparent: true,
+    opacity: 0.42,
+    depthWrite: false,
+  });
+  private sharedConfettiMats = [
+    new THREE.MeshBasicMaterial({ color: 0xf472b6, side: THREE.DoubleSide }),
+    new THREE.MeshBasicMaterial({ color: 0x38bdf8, side: THREE.DoubleSide }),
+    new THREE.MeshBasicMaterial({ color: 0xfacc15, side: THREE.DoubleSide }),
+    new THREE.MeshBasicMaterial({ color: 0x4ade80, side: THREE.DoubleSide }),
+    new THREE.MeshBasicMaterial({ color: 0xc084fc, side: THREE.DoubleSide }),
+  ];
+  private steamTimers = new Map<string, number>();
   private sharedCoinMat = new THREE.MeshToonMaterial({
     color: 0xfacc15,
     emissive: 0xb45309,
@@ -149,6 +168,9 @@ export class FxPool {
         vx: 0,
         vy: 0,
         gravity: 0,
+        kind: 'burst',
+        spinSpeed: 0,
+        swayPhase: 0,
         mesh,
       });
     }
@@ -209,6 +231,10 @@ export class FxPool {
       } else if (ev.type === 'alert') {
         this.spawnText(wx, wy + 0.5, ev.text ?? '⚠', '#7f1d1d', '#fecaca', '#ef4444');
         this.spawnBurst(wx, wy + 0.4, 5, this.sharedAlertMat);
+      } else if (ev.type === 'confetti') {
+        this.spawnText(wx, wy + 0.6, ev.text ?? '★ UPGRADE!', '#78350f', '#fef08a', '#fbbf24');
+        this.spawnConfetti(wx, wy + 0.4, 16);
+        this.spawnBallisticPickups(wx, wy + 0.35, roomFloorY, 4, 'star');
       }
     }
   }
@@ -260,12 +286,101 @@ export class FxPool {
       p.vx = Math.cos(angle) * spd;
       p.vy = Math.sin(angle) * spd + 1.2;
       p.gravity = -4.8;
+      p.kind = 'burst';
+      p.spinSpeed = 0;
+      p.swayPhase = 0;
+      p.mesh.geometry = this.sharedGeo;
       p.mesh.material = mat;
       p.mesh.position.set(p.x, p.y, p.z);
+      p.mesh.rotation.set(0, 0, 0);
       p.mesh.scale.setScalar(1);
       p.mesh.visible = true;
       spawned++;
       if (spawned >= count) break;
+    }
+  }
+
+  private spawnConfetti(x: number, y: number, count: number): void {
+    let spawned = 0;
+    for (const p of this.particlePool) {
+      if (p.active) continue;
+      const spread = (spawned / Math.max(1, count)) * Math.PI * 2 + Math.random() * 0.35;
+      const spd = 1.9 + Math.random() * 2.1;
+      p.active = true;
+      p.elapsed = 0;
+      p.duration = 1.15 + Math.random() * 0.45;
+      p.x = x + (Math.random() - 0.5) * 0.5;
+      p.y = y + (Math.random() - 0.5) * 0.2;
+      p.z = 1.25 + Math.random() * 0.35;
+      p.vx = Math.cos(spread) * spd;
+      p.vy = Math.abs(Math.sin(spread)) * spd + 1.8;
+      p.gravity = -2.6;
+      p.kind = 'confetti';
+      p.spinSpeed = (Math.random() < 0.5 ? -1 : 1) * (5 + Math.random() * 7);
+      p.swayPhase = Math.random() * Math.PI * 2;
+      p.mesh.geometry = this.sharedConfettiGeo;
+      p.mesh.material = this.sharedConfettiMats[spawned % this.sharedConfettiMats.length];
+      p.mesh.position.set(p.x, p.y, p.z);
+      p.mesh.rotation.set(Math.random() * Math.PI, Math.random() * Math.PI, 0);
+      p.mesh.scale.setScalar(1);
+      p.mesh.visible = true;
+      spawned++;
+      if (spawned >= count) break;
+    }
+  }
+
+  private spawnSteamPuff(x: number, y: number, z: number): void {
+    const slot = this.particlePool.find((p) => !p.active);
+    if (!slot) return;
+    slot.active = true;
+    slot.elapsed = 0;
+    slot.duration = 1.35 + Math.random() * 0.45;
+    slot.x = x;
+    slot.y = y;
+    slot.z = z;
+    slot.vx = (Math.random() - 0.5) * 0.14;
+    slot.vy = 0.58 + Math.random() * 0.28;
+    slot.gravity = 0.08;
+    slot.kind = 'steam';
+    slot.spinSpeed = 0;
+    slot.swayPhase = Math.random() * Math.PI * 2;
+    slot.mesh.geometry = this.sharedSteamGeo;
+    slot.mesh.material = this.sharedSteamMat;
+    slot.mesh.position.set(x, y, z);
+    slot.mesh.rotation.set(0, 0, 0);
+    slot.mesh.scale.setScalar(0.32);
+    slot.mesh.visible = true;
+  }
+
+  public updateAmbientSteam(rooms: RoomInstance[], plotWidth: number, dtSec: number): void {
+    const safeDt = Math.max(0, Math.min(0.05, dtSec));
+    if (safeDt <= 0) return;
+
+    const activeFoodIds = new Set<string>();
+    for (const room of rooms) {
+      if (room.type !== 'cafe' && room.type !== 'restaurant') continue;
+      if ((room.scaffoldTimerSec ?? 0) > 0 || room.incidentActive) continue;
+      activeFoodIds.add(room.id);
+
+      const nextTimer = (this.steamTimers.get(room.id) ?? Math.random() * 0.4) - safeDt;
+      if (nextTimer <= 0) {
+        this.steamTimers.set(room.id, 0.48 + Math.random() * 0.38);
+        const cx = slotTo3dX(room.startSlot + room.widthSlots * 0.5, plotWidth);
+        const floorY = floorTo3dBottomY(room.floor);
+        const sx =
+          room.type === 'cafe'
+            ? cx - 0.25 + (Math.random() - 0.5) * 0.8
+            : cx - 0.9 + (Math.random() - 0.5) * 0.7;
+        this.spawnSteamPuff(sx, floorY + 0.98, 0.26);
+      } else {
+        this.steamTimers.set(room.id, nextTimer);
+      }
+    }
+
+    for (const id of Array.from(this.steamTimers.keys())) {
+      if (!activeFoodIds.has(id)) {
+        this.steamTimers.delete(id);
+      }
     }
   }
 
@@ -339,9 +454,22 @@ export class FxPool {
       }
       p.vy += p.gravity * safeDt;
       p.x += p.vx * safeDt;
+      if (p.kind === 'confetti') {
+        p.x += Math.sin(p.elapsed * 8.5 + p.swayPhase) * 0.85 * safeDt;
+        p.mesh.rotation.x += p.spinSpeed * safeDt;
+        p.mesh.rotation.y += p.spinSpeed * 0.7 * safeDt;
+        p.mesh.rotation.z += p.spinSpeed * 0.4 * safeDt;
+      } else if (p.kind === 'steam') {
+        p.x += Math.sin(p.elapsed * 3.8 + p.swayPhase) * 0.22 * safeDt;
+      }
       p.y += p.vy * safeDt;
       p.mesh.position.set(p.x, p.y, p.z);
-      p.mesh.scale.setScalar(Math.max(0.05, 1 - ratio));
+      if (p.kind === 'steam') {
+        const steamScale = Math.sin(ratio * Math.PI) * 0.92;
+        p.mesh.scale.setScalar(Math.max(0.04, steamScale));
+      } else {
+        p.mesh.scale.setScalar(Math.max(0.05, 1 - ratio));
+      }
     }
 
     for (const c of this.coinStarPool) {
@@ -375,12 +503,19 @@ export class FxPool {
       (t.sprite.material as THREE.SpriteMaterial).dispose();
     }
     this.sharedGeo.dispose();
+    this.sharedConfettiGeo.dispose();
+    this.sharedSteamGeo.dispose();
     this.sharedCoinGeo.dispose();
     this.sharedStarGeo.dispose();
     this.sharedGoldMat.dispose();
     this.sharedDustMat.dispose();
     this.sharedAlertMat.dispose();
+    this.sharedSteamMat.dispose();
+    for (const m of this.sharedConfettiMats) {
+      m.dispose();
+    }
     this.sharedCoinMat.dispose();
     this.sharedStarMat.dispose();
+    this.steamTimers.clear();
   }
 }
