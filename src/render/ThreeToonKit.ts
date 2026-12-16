@@ -102,27 +102,74 @@ export class ThreeToonKit {
     ]);
 
     for (const child of kitGltf.scene.children) {
-      this.applyToonMaterials(child);
+      this.applyToonMaterials(child, false);
       this.prefabs.set(child.name, child);
     }
     if (charGltf) {
       for (const child of charGltf.scene.children) {
-        this.applyToonMaterials(child);
+        this.applyToonMaterials(child, true);
         this.prefabs.set(child.name, child);
       }
     }
     this.loaded = true;
   }
 
-  private getToonMaterial(color: THREE.Color): THREE.MeshToonMaterial {
-    const hex = color.getHexString();
+  private getToonMaterial(color: THREE.Color, withRim = false): THREE.MeshToonMaterial {
+    const hex = color.getHexString() + (withRim ? '_rim' : '');
     const existing = this.toonMaterialCache.get(hex);
     if (existing) return existing;
     const mat = new THREE.MeshToonMaterial({
       color: color.clone(),
       gradientMap: this.gradientMap,
     });
+    if (withRim) {
+      mat.onBeforeCompile = (shader) => {
+        shader.uniforms.uRimColor = { value: new THREE.Color(0xfff3d6) };
+        shader.uniforms.uRimStrength = { value: 0.22 };
+        shader.fragmentShader = shader.fragmentShader
+          .replace(
+            '#include <common>',
+            '#include <common>\nuniform vec3 uRimColor;\nuniform float uRimStrength;',
+          )
+          .replace(
+            '#include <opaque_fragment>',
+            `float rimFresnel = 1.0 - max(0.0, dot(normalize(normal), normalize(vViewPosition)));
+            float rimBand = smoothstep(0.64, 0.90, rimFresnel);
+            outgoingLight += uRimColor * (rimBand * uRimStrength);
+            #include <opaque_fragment>`,
+          );
+      };
+      mat.customProgramCacheKey = () => 'komorebi-toon-rim-v1';
+    }
     this.toonMaterialCache.set(hex, mat);
+    return mat;
+  }
+
+  public createFaceAtlasMaterial(src: THREE.MeshBasicMaterial): THREE.MeshBasicMaterial {
+    const mat = new THREE.MeshBasicMaterial({
+      map: src.map,
+      transparent: true,
+      alphaTest: 0.08,
+      side: THREE.DoubleSide,
+    });
+    const uvOffset = { value: new THREE.Vector2(0, 0) };
+    mat.userData.uFaceUvOffset = uvOffset;
+    mat.onBeforeCompile = (shader) => {
+      shader.uniforms.uFaceUvOffset = uvOffset;
+      shader.fragmentShader = shader.fragmentShader
+        .replace('#include <common>', '#include <common>\nuniform vec2 uFaceUvOffset;')
+        .replace(
+          '#include <map_fragment>',
+          `#ifdef USE_MAP
+            vec4 sampledDiffuseColor = texture2D( map, vMapUv + uFaceUvOffset );
+            #ifdef DECODE_VIDEO_TEXTURE
+              sampledDiffuseColor = sRGBTransferEOTF( sampledDiffuseColor );
+            #endif
+            diffuseColor *= sampledDiffuseColor;
+          #endif`,
+        );
+    };
+    mat.customProgramCacheKey = () => 'komorebi-face-atlas-v1';
     return mat;
   }
 
@@ -139,7 +186,7 @@ export class ThreeToonKit {
 
   private faceMaterials: THREE.MeshBasicMaterial[] = [];
 
-  private applyToonMaterials(root: THREE.Object3D): void {
+  private applyToonMaterials(root: THREE.Object3D, isCharacter = false): void {
     root.traverse((obj) => {
       if (!(obj instanceof THREE.Mesh) || !obj.material) return;
       const src = obj.material as THREE.MeshStandardMaterial;
@@ -180,7 +227,7 @@ export class ThreeToonKit {
         obj.castShadow = false;
         obj.receiveShadow = false;
       } else {
-        obj.material = this.getToonMaterial(baseColor);
+        obj.material = this.getToonMaterial(baseColor, isCharacter);
         obj.castShadow = true;
         obj.receiveShadow = true;
       }

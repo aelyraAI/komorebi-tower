@@ -73,6 +73,20 @@ describe('komorebi_characters.glb limb detail & offline ThreeToonKit integrity',
         expect(sleeveVerts, `${prefab}_sleeve_${suffix} vertex count`).toBeGreaterThanOrEqual(180);
         expect(legVerts, `${prefab}_leg_${suffix} vertex count`).toBeGreaterThanOrEqual(180);
       }
+
+      // Smooth chubby head (welded smooth topology < 2000 verts) & contoured curved hair/torso (> 240 verts)
+      const headVerts = getVertexCount(`${prefab}_head`);
+      const bangsVerts = getVertexCount(`${prefab}_bangs`);
+      const torsoVerts = getVertexCount(`${prefab}_torso`);
+      expect(headVerts, `${prefab}_head smooth welded count`).toBeGreaterThanOrEqual(500);
+      expect(headVerts, `${prefab}_head split-facet regression`).toBeLessThan(2000);
+      expect(bangsVerts, `${prefab}_bangs contoured hair count`).toBeGreaterThanOrEqual(240);
+      expect(torsoVerts, `${prefab}_torso contoured outfit count`).toBeGreaterThanOrEqual(240);
+    }
+
+    // Verify secondary spring pivots exist for trailing hair & ahoge
+    for (const hairPivot of ['HairTail_Chibi_hana', 'HairTail_Chibi_sora', 'HairTail_Chibi_rei', 'Ahoge_Chibi_hana', 'Ahoge_Chibi_hiro']) {
+      expect(nodesByName.has(hairPivot), `Missing secondary spring pivot ${hairPivot}`).toBe(true);
     }
   });
 });

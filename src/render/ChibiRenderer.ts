@@ -37,6 +37,10 @@ interface ChibiParts {
   armR?: THREE.Object3D;
   body?: THREE.Object3D;
   head?: THREE.Object3D;
+  hairTail?: THREE.Object3D;
+  ahoge?: THREE.Object3D;
+  faceMat?: THREE.MeshBasicMaterial;
+  faceUvOffset?: THREE.Vector2;
   umbrellaGroup: THREE.Group;
   bubble?: THREE.Sprite;
   bubbleTex?: THREE.CanvasTexture;
@@ -45,6 +49,8 @@ interface ChibiParts {
   posYSpring: SpringState;
   headLagZ: SpringState;
   headLagX: SpringState;
+  hairLagZ: SpringState;
+  hairLagX: SpringState;
   torsoLeanSpring: SpringState;
   squashSpring: SpringState;
   umbrellaSpring: SpringState;
@@ -57,6 +63,9 @@ interface ChibiParts {
   waveTimer: number;
   waveCooldown: number;
   moodSmileTimer: number;
+  waitTimer: number;
+  blinkTimer: number;
+  blinkCooldown: number;
   seed: number;
   armLX: number;
   armLZ: number;
@@ -162,6 +171,10 @@ export class ChibiRenderer {
     let armR: THREE.Object3D | undefined;
     let body: THREE.Object3D | undefined;
     let head: THREE.Object3D | undefined;
+    let hairTail: THREE.Object3D | undefined;
+    let ahoge: THREE.Object3D | undefined;
+    let faceMat: THREE.MeshBasicMaterial | undefined;
+    let faceUvOffset: THREE.Vector2 | undefined;
 
     root.traverse((c) => {
       if (c.name.startsWith('LegL')) legL = c;
@@ -170,6 +183,18 @@ export class ChibiRenderer {
       else if (c.name.startsWith('ArmR')) armR = c;
       else if (c.name.startsWith('Body')) body = c;
       else if (c.name.startsWith('Head')) head = c;
+      else if (c.name.startsWith('HairTail')) hairTail = c;
+      else if (c.name.startsWith('Ahoge')) ahoge = c;
+      else if (
+        c instanceof THREE.Mesh &&
+        c.name.endsWith('_faceplate') &&
+        c.material instanceof THREE.MeshBasicMaterial &&
+        c.material.map
+      ) {
+        faceMat = this.kit.createFaceAtlasMaterial(c.material);
+        c.material = faceMat;
+        faceUvOffset = (faceMat.userData.uFaceUvOffset as { value: THREE.Vector2 }).value;
+      }
     });
 
     const seed = hashAgentSeed(agent.id);
@@ -195,12 +220,18 @@ export class ChibiRenderer {
       armR,
       body,
       head,
+      hairTail,
+      ahoge,
+      faceMat,
+      faceUvOffset,
       umbrellaGroup,
       lastBubbleText: null,
       posXSpring: createSpring(startX),
       posYSpring: createSpring(startY),
       headLagZ: createSpring(0),
       headLagX: createSpring(0),
+      hairLagZ: createSpring(0),
+      hairLagX: createSpring(0),
       torsoLeanSpring: createSpring(0),
       squashSpring: createSpring(1),
       umbrellaSpring: createSpring(0),
@@ -213,6 +244,9 @@ export class ChibiRenderer {
       waveTimer: 0,
       waveCooldown: seed * 1.5,
       moodSmileTimer: 0,
+      waitTimer: 0,
+      blinkTimer: 0,
+      blinkCooldown: 1.5 + seed * 3.8,
       seed,
       armLX: 0,
       armLZ: 0,
@@ -340,6 +374,7 @@ export class ChibiRenderer {
     for (const [id, parts] of this.chibis.entries()) {
       if (!activeIds.has(id)) {
         this.group.remove(parts.root);
+        parts.faceMat?.dispose();
         if (parts.bubbleTex) parts.bubbleTex.dispose();
         if (parts.bubble) (parts.bubble.material as THREE.SpriteMaterial).dispose();
         this.chibis.delete(id);
@@ -371,6 +406,22 @@ export class ChibiRenderer {
       if (parts.waveTimer > 0) parts.waveTimer = Math.max(0, parts.waveTimer - safeDt);
       if (parts.waveCooldown > 0) parts.waveCooldown = Math.max(0, parts.waveCooldown - safeDt);
       if (parts.moodSmileTimer > 0) parts.moodSmileTimer = Math.max(0, parts.moodSmileTimer - safeDt);
+      if (agent.state === 'waiting_elevator') {
+        parts.waitTimer += safeDt;
+      } else {
+        parts.waitTimer = 0;
+      }
+
+      // Organic eye blink timer
+      if (parts.blinkTimer > 0) {
+        parts.blinkTimer = Math.max(0, parts.blinkTimer - safeDt);
+      } else {
+        parts.blinkCooldown -= safeDt;
+        if (parts.blinkCooldown <= 0) {
+          parts.blinkTimer = 0.13;
+          parts.blinkCooldown = 3.0 + ((parts.seed * 7.3 + this.elapsedSec * 0.37) % 2.8);
+        }
+      }
 
       if (agent.state === 'riding_elevator') {
         parts.root.visible = false;
@@ -604,7 +655,7 @@ export class ChibiRenderer {
         targetHeadTargetZ += Math.sin(this.elapsedSec * 7.0 + parts.idlePhase) * 0.04;
       }
 
-      // Step secondary springs (torso lean + head lag)
+      // Step secondary springs (torso lean + head lag + trailing hair/ahoge inertia)
       const torsoLean = safeDt > 0
         ? stepSpring(parts.torsoLeanSpring, targetTorsoLean, 130, 14, safeDt)
         : parts.torsoLeanSpring.value;
@@ -614,6 +665,28 @@ export class ChibiRenderer {
       const headRoll = safeDt > 0
         ? stepSpring(parts.headLagZ, targetHeadTargetZ + (exposedToRain ? wind.swaySecondary * 0.04 : 0), 95, 10, safeDt)
         : parts.headLagZ.value;
+
+      const targetHairX = (isMoving ? -0.18 - Math.abs(Math.sin(parts.walkPhase)) * 0.12 : -0.04) + (exposedToRain ? wind.swayPrimary * 0.14 : 0);
+      const targetHairZ = THREE.MathUtils.clamp(-vx * 0.055 + wind.swaySecondary * 0.06, -0.28, 0.28);
+      const hairPitch = safeDt > 0 ? stepSpring(parts.hairLagX, targetHairX, 85, 8.5, safeDt) : parts.hairLagX.value;
+      const hairRoll = safeDt > 0 ? stepSpring(parts.hairLagZ, targetHairZ, 80, 8.0, safeDt) : parts.hairLagZ.value;
+
+      // Update dynamic 2x2 face atlas expression (GLTF V=0 is top: Normal=(0,0), Blink=(0.5,0), Happy=(0,0.5), Tired=(0.5,0.5))
+      if (parts.faceUvOffset) {
+        const room = agent.targetRoomId ? roomById.get(agent.targetRoomId) : undefined;
+        const inFunRoom =
+          agent.state === 'in_room' &&
+          (room?.type === 'cafe' || room?.type === 'restaurant' || room?.type === 'arcade' || room?.type === 'rooftop_garden');
+        if (parts.blinkTimer > 0) {
+          parts.faceUvOffset.set(0.5, 0.0);
+        } else if (parts.moodSmileTimer > 0 || parts.waveTimer > 0 || inFunRoom) {
+          parts.faceUvOffset.set(0.0, 0.5);
+        } else if (parts.waitTimer > 4.5 || snap.minuteOfDay >= 21 * 60) {
+          parts.faceUvOffset.set(0.5, 0.5);
+        } else {
+          parts.faceUvOffset.set(0.0, 0.0);
+        }
+      }
 
       // Smoothly damp limbs
       const limbLambda = safeDt > 0 ? 18 : 0;
@@ -660,6 +733,15 @@ export class ChibiRenderer {
         parts.head.rotation.z = headRoll;
       }
 
+      if (parts.hairTail) {
+        parts.hairTail.rotation.x = hairPitch;
+        parts.hairTail.rotation.z = hairRoll;
+      }
+      if (parts.ahoge) {
+        parts.ahoge.rotation.x = hairPitch * 0.85;
+        parts.ahoge.rotation.z = hairRoll * 1.15;
+      }
+
       this.updateBubble(parts, agent.bubbleText);
 
       parts.prevFloor = agent.floor;
@@ -671,6 +753,7 @@ export class ChibiRenderer {
   public dispose(): void {
     for (const parts of this.chibis.values()) {
       this.group.remove(parts.root);
+      parts.faceMat?.dispose();
       if (parts.bubbleTex) parts.bubbleTex.dispose();
       if (parts.bubble) (parts.bubble.material as THREE.SpriteMaterial).dispose();
     }
