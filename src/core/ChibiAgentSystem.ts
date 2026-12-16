@@ -1,4 +1,9 @@
-import { ROOM_CATALOG, TENANT_CANDIDATES } from './catalog';
+import {
+  ROOM_CATALOG,
+  STREET_VISITOR_PROFILES,
+  getCharacterProfileById,
+} from './catalog';
+export { STREET_VISITOR_PROFILES };
 import { EscalatorSystem } from './EscalatorSystem';
 import type { ElevatorSystem } from './ElevatorSystem';
 import type { TowerGrid } from './TowerGrid';
@@ -18,75 +23,8 @@ const ESCALATOR_SPEED_FLOORS_PER_SEC = 1.4;
 const BASE_VISITOR_MOOD = 80;
 const COMMERCIAL_ROOM_TYPES: RoomType[] = ['cafe', 'minimarket', 'restaurant', 'arcade'];
 
-export const STREET_VISITOR_PROFILES: ChibiProfile[] = [
-  {
-    id: 'vis_hana',
-    name: 'Architect Hana',
-    role: 'Arsitek Menara',
-    roomTypes: ['cafe', 'rooftop_garden'],
-    dailyRent: 0,
-    bio: {
-      id: 'Arsitek ramah yang memandu rancangan awal Komorebi Tower.',
-      en: 'Friendly tower architect admiring the cozy vertical design.',
-    },
-    traits: ['aesthetic', 'coffee_lover'],
-    hairColor: '#92400e',
-    outfitColor: '#f97316',
-    hairStyle: 'ponytail',
-  },
-  {
-    id: 'vis_mika',
-    name: 'Mika',
-    role: 'Mahasiswi Seni',
-    roomTypes: ['cafe', 'minimarket'],
-    dailyRent: 0,
-    bio: {
-      id: 'Sering mampir beli matcha hangat dan bento saat hujan turun.',
-      en: 'Regularly stops by for warm matcha and konbini snacks on rainy days.',
-    },
-    traits: ['coffee_lover', 'cheerful'],
-    hairColor: '#be185d',
-    outfitColor: '#fb7185',
-    hairStyle: 'bob',
-  },
-  {
-    id: 'vis_kaito',
-    name: 'Kaito',
-    role: 'Pegawai Kantoran',
-    roomTypes: ['minimarket', 'restaurant', 'arcade'],
-    dailyRent: 0,
-    bio: {
-      id: 'Mencari makan malam cepat dan hiburan arcade sepulang kerja.',
-      en: 'Looks for quick konbini meals and evening arcade fun after work.',
-    },
-    traits: ['gamer', 'foodie'],
-    hairColor: '#1e293b',
-    outfitColor: '#0ea5e9',
-    hairStyle: 'short',
-  },
-  {
-    id: 'vis_sora_vip',
-    name: 'Sora VIP',
-    role: 'Reviewer Kuliner VIP',
-    roomTypes: ['cafe', 'restaurant'],
-    dailyRent: 0,
-    bio: {
-      id: 'Pengulas kafe dan restoran populer yang suka suasana sakura.',
-      en: 'Popular food critic who loves sakura views and smooth elevators.',
-    },
-    traits: ['vip', 'foodie'],
-    hairColor: '#a855f7',
-    outfitColor: '#facc15',
-    hairStyle: 'long',
-    isVip: true,
-  },
-];
-
 export function getChibiProfileById(profileId: string): ChibiProfile | undefined {
-  return (
-    TENANT_CANDIDATES.find((c) => c.id === profileId) ??
-    STREET_VISITOR_PROFILES.find((v) => v.id === profileId)
-  );
+  return getCharacterProfileById(profileId);
 }
 
 interface AgentMeta {
@@ -216,6 +154,8 @@ export class ChibiAgentSystem {
       hairColor: profile.hairColor,
       outfitColor: profile.outfitColor,
       hairStyle: profile.hairStyle,
+      skinTone: profile.skinTone,
+      modelPrefab: profile.modelPrefab,
       stayTimerSec: 0,
     };
 
@@ -279,6 +219,8 @@ export class ChibiAgentSystem {
         hairColor: profile.hairColor,
         outfitColor: profile.outfitColor,
         hairStyle: profile.hairStyle,
+        skinTone: profile.skinTone,
+        modelPrefab: profile.modelPrefab,
         stayTimerSec: 0,
       };
 

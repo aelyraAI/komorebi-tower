@@ -84,9 +84,9 @@
     "semantic_hash": ""
   },
   "src/core/ChibiAgentSystem.ts": {
-    "mtime": 1797347851.8366709,
-    "seen": 1797348874.6540513,
-    "ast_hash": "302c2e7e91ee86eda7060151aeeb4b9e",
+    "mtime": 1797380395.0818138,
+    "seen": 1797380663.3186765,
+    "ast_hash": "4282a33e9568a1e0f7a992b00833ddde",
     "semantic_hash": ""
   },
   "src/core/DayCycleEconomy.ts": {
@@ -120,15 +120,15 @@
     "semantic_hash": ""
   },
   "src/core/catalog.ts": {
-    "mtime": 1797347496.5418148,
-    "seen": 1797348874.6540544,
-    "ast_hash": "c9796237ecf869862d4c672cd363b0aa",
+    "mtime": 1797380371.3678968,
+    "seen": 1797380663.3186812,
+    "ast_hash": "e7ecc90253a08abf6871ea20c2f7c860",
     "semantic_hash": ""
   },
   "src/core/types.ts": {
-    "mtime": 1797347465.3584702,
-    "seen": 1797348874.6540549,
-    "ast_hash": "114e9e999aceb88eb023288962b9bfce",
+    "mtime": 1797380336.0492258,
+    "seen": 1797380663.318682,
+    "ast_hash": "0385f5f53f744ec1040fd258bb055d81",
     "semantic_hash": ""
   },
   "src/main.ts": {
@@ -156,9 +156,9 @@
     "semantic_hash": ""
   },
   "src/render/ChibiRenderer.ts": {
-    "mtime": 1797353692.5028324,
-    "seen": 1797354052.1309798,
-    "ast_hash": "089c07319d500d8615a53f6eabc4715e",
+    "mtime": 1797380580.3670576,
+    "seen": 1797380663.3186858,
+    "ast_hash": "52931ad1653e387ddf3f12c369bd1611",
     "semantic_hash": ""
   },
   "src/render/ElevatorRenderer.ts": {
@@ -180,9 +180,9 @@
     "semantic_hash": ""
   },
   "src/render/StageManager.ts": {
-    "mtime": 1797353829.4073734,
-    "seen": 1797354052.1309836,
-    "ast_hash": "6671ac4ee1c686d3a36c7974112c4fb9",
+    "mtime": 1797380580.3795028,
+    "seen": 1797380663.3186882,
+    "ast_hash": "c7d48ec923bcd3bc42c64515906e1f1c",
     "semantic_hash": ""
   },
   "src/render/TowerRenderer.ts": {
@@ -192,9 +192,9 @@
     "semantic_hash": ""
   },
   "src/ui/AlmanacModal.ts": {
-    "mtime": 1797348187.3041651,
-    "seen": 1797348874.6540625,
-    "ast_hash": "16e3f58d73fa86f7b9a5f0cfe9516468",
+    "mtime": 1797380580.395505,
+    "seen": 1797380663.3186908,
+    "ast_hash": "95e2008d372b0abbe8468fba53135521",
     "semantic_hash": ""
   },
   "src/ui/BuildDock.ts": {
@@ -246,9 +246,9 @@
     "semantic_hash": ""
   },
   "src/ui/TenantModal.ts": {
-    "mtime": 1797348238.3996964,
-    "seen": 1797348874.6540673,
-    "ast_hash": "a526ca4aae9c0923908cd9e66e0afa29",
+    "mtime": 1797380580.411977,
+    "seen": 1797380663.3186967,
+    "ast_hash": "7950f06c27860d59919b1d2a975c46f1",
     "semantic_hash": ""
   },
   "src/ui/TitleScreen.ts": {
@@ -300,9 +300,9 @@
     "semantic_hash": ""
   },
   "tests/core/catalog.test.ts": {
-    "mtime": 1797347442.7844274,
-    "seen": 1797348874.6540732,
-    "ast_hash": "ee6c39b1f43b4053ec41116a41e97a71",
+    "mtime": 1797380589.8123984,
+    "seen": 1797380663.318702,
+    "ast_hash": "07868166a6bab9f1108839bccc3a0d2d",
     "semantic_hash": ""
   },
   "tests/e2e/ui_layout.spec.ts": {
@@ -612,15 +612,21 @@
     "semantic_hash": ""
   },
   "src/render/ThreeToonKit.ts": {
-    "mtime": 1797353610.0980723,
-    "seen": 1797354052.1309853,
-    "ast_hash": "f0a8b71decd96af79a7c52039933b21d",
+    "mtime": 1797380580.2647626,
+    "seen": 1797380663.3186893,
+    "ast_hash": "5d35bf6120100d26e7760de97c307ecd",
     "semantic_hash": ""
   },
   "public/assets/renders/hana_portrait.png": {
-    "mtime": 1797353553.3128471,
-    "seen": 1797354052.1310587,
-    "ast_hash": "dfbc21db462b1306e8b628c6d7c5b272",
+    "mtime": 1797380552.7819707,
+    "seen": 1797380663.3187323,
+    "ast_hash": "857ae67e9438f102e3d1fb58d5169362",
+    "semantic_hash": ""
+  },
+  "docs/CHARACTERS.md": {
+    "mtime": 1797380629.060057,
+    "seen": 1797380663.3187075,
+    "ast_hash": "466a18c1cec20845777a3c4ae47083cb",
     "semantic_hash": ""
   }
 }

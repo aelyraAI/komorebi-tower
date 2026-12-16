@@ -1,4 +1,4 @@
-import { FACADE_SKINS } from '@core/catalog';
+import { FACADE_SKINS, getCharacterProfileById } from '@core/catalog';
 import type { EngineSnapshot, FacadeSkinId } from '@core/types';
 import { renderChibiPortraitSvg } from './chibiSvg';
 import { localize, t } from './i18n';
@@ -57,8 +57,9 @@ export class AlmanacModal {
           ? `<div class="text-xs font-semibold text-slate-600 text-center py-6">${t('almanac.empty')}</div>`
           : `<div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
               ${snap.almanac
-                .map(
-                  (a) => `
+                .map((a) => {
+                  const prof = getCharacterProfileById(a.profileId);
+                  return `
                 <div class="p-2.5 rounded-2xl bg-white/85 border border-amber-200 flex items-start gap-2.5">
                   ${renderChibiPortraitSvg({
                     hairColor: a.hairColor,
@@ -74,13 +75,22 @@ export class AlmanacModal {
                     </div>
                     <div class="text-[11px] font-bold text-slate-600">${a.role}</div>
                     <div class="text-[11px] text-slate-600 mt-0.5">${localize(a.bio)}</div>
+                    ${
+                      prof
+                        ? `<div class="mt-1 flex flex-wrap items-center gap-1 text-[10px] text-slate-600">
+                            <span class="inline-block w-2.5 h-2.5 rounded-full border border-slate-300" style="background:${prof.skinTone}" title="Skin Tone"></span>
+                            <span>${localize(prof.outfitName)}</span>
+                            <span>· ${localize(prof.wealthTier)}</span>
+                          </div>`
+                        : ''
+                    }
                     <div class="text-[10px] font-bold text-amber-800 mt-1">${t('almanac.visits', {
                       n: a.visits,
                       day: a.unlockedAtDay,
                     })}</div>
                   </div>
-                </div>`,
-                )
+                </div>`;
+                })
                 .join('')}
             </div>`;
     } else if (this.activeTab === 'milestones') {

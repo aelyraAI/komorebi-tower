@@ -34,10 +34,13 @@ export interface LocalizedText {
   en: string;
 }
 
+export type CharacterCategory = 'main' | 'tenant' | 'visitor' | 'staff';
+
 export interface TenantTemplate {
   id: string;
   name: string;
   role: string;
+  category?: CharacterCategory;
   roomTypes: RoomType[];
   dailyRent: number;
   bio: LocalizedText;
@@ -45,6 +48,15 @@ export interface TenantTemplate {
   hairColor: string;
   outfitColor: string;
   hairStyle: string;
+  skinTone: string;
+  outfitName: LocalizedText;
+  faceStyle: string;
+  expression: LocalizedText;
+  signatureTrait: LocalizedText;
+  likes: LocalizedText;
+  wealthTier: LocalizedText;
+  wealthAmountYen: number;
+  modelPrefab: string;
   isVip?: boolean;
 }
 
@@ -164,6 +176,8 @@ export interface ChibiAgent {
   hairColor: string;
   outfitColor: string;
   hairStyle: string;
+  skinTone?: string;
+  modelPrefab?: string;
   stayTimerSec: number;
 }
 

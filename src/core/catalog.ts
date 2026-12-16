@@ -324,11 +324,95 @@ export const ROOM_CATALOG: Record<RoomType, RoomDef> = {
   },
 };
 
+export const MAIN_CHARACTERS: TenantTemplate[] = [
+  {
+    id: 'vis_hana',
+    name: 'Hana Sakura',
+    role: 'Arsitek Utama Menara',
+    category: 'main',
+    roomTypes: ['lobby', 'cafe', 'rooftop_garden'],
+    dailyRent: 0,
+    bio: {
+      id: 'Arsitek muda penuh semangat yang merancang pondasi hingga atap Komorebi Tower.',
+      en: 'Spirited young lead architect guiding Komorebi Tower from foundation to roof.',
+    },
+    traits: ['aesthetic', 'coffee_lover'],
+    hairColor: '#92400e',
+    outfitColor: '#f97316',
+    hairStyle: 'ponytail',
+    skinTone: '#F5DEC4',
+    outfitName: {
+      id: 'Komorebi Safety Vest Set (Helm Kuning & Rompi Oranye)',
+      en: 'Komorebi Safety Vest Set (Hard Hat & Orange Vest)',
+    },
+    faceStyle: 'warm_sparkle',
+    expression: {
+      id: 'Antusias Optimis (Senyum "w" + pipi merona)',
+      en: 'Upbeat Optimist (Bright eyes & rosy cheeks)',
+    },
+    signatureTrait: {
+      id: 'Helm proyek berlogo daun Komorebi & gulungan blueprint biru',
+      en: 'Yellow safety helmet with clover emblem & rolled blueprints',
+    },
+    likes: {
+      id: 'Matcha latte pagi, pembangunan lantai tepat waktu, taman atap',
+      en: 'Morning matcha latte, smooth floor construction, rooftop gardens',
+    },
+    wealthTier: {
+      id: 'Menengah Mapan (Konsultan Utama · Aset ¥185.000)',
+      en: 'Upper Middle (Lead Consultant · ¥185,000)',
+    },
+    wealthAmountYen: 185000,
+    modelPrefab: 'Chibi_hana',
+  },
+  {
+    id: 'main_hiro',
+    name: 'Hiroto "Hiro" Tanaka',
+    role: 'Pemilik & Manajer Menara (Protagonis)',
+    category: 'main',
+    roomTypes: ['lobby', 'office', 'penthouse'],
+    dailyRent: 0,
+    bio: {
+      id: 'Manajer muda pewaris lahan Komorebi yang membangun menara impian dari nol.',
+      en: 'Young tower director transforming an empty urban plot into a ★5 landmark.',
+    },
+    traits: ['punctual', 'aesthetic'],
+    hairColor: '#1e293b',
+    outfitColor: '#1d4ed8',
+    hairStyle: 'parted',
+    skinTone: '#E8C3A0',
+    outfitName: {
+      id: 'Skyline Navy Blazer (Blazer Biru Dongker & Dasi Emas)',
+      en: 'Skyline Navy Blazer (Navy Jacket & Gold Bowtie)',
+    },
+    faceStyle: 'bright_sky',
+    expression: {
+      id: 'Ramah Visioner & Percaya Diri',
+      en: 'Warm Visionary & Confident',
+    },
+    signatureTrait: {
+      id: 'Tablet manajemen menara & pin lencana bintang emas di kerah',
+      en: 'Tower tablet controller & golden star lapel pin',
+    },
+    likes: {
+      id: 'Arsitektur hangat, lift bebas antrean, kopi tubruk, senja atap',
+      en: 'Warm architecture, zero elevator queues, black coffee, roof sunsets',
+    },
+    wealthTier: {
+      id: 'Pewaris Lahan / Tycoon Pemula (Modal Awal ¥25.000 + Sertifikat Lahan)',
+      en: 'Young Landowner / Starter Tycoon (¥25,000 + Tower Deed)',
+    },
+    wealthAmountYen: 25000,
+    modelPrefab: 'Chibi_hiro',
+  },
+];
+
 export const TENANT_CANDIDATES: TenantTemplate[] = [
   {
     id: 'ten_mei',
     name: 'Mei Takahashi',
     role: 'Ilustrator Lepas',
+    category: 'tenant',
     roomTypes: ['apartment'],
     dailyRent: 850,
     bio: {
@@ -339,11 +423,36 @@ export const TENANT_CANDIDATES: TenantTemplate[] = [
     hairColor: '#3b2b4a',
     outfitColor: '#f59e0b',
     hairStyle: 'bob',
+    skinTone: '#FBE6D4',
+    outfitName: {
+      id: 'Mustard Cozy Cardigan & Rok Lipit Cokelat',
+      en: 'Mustard Cozy Cardigan & Brown Pleated Skirt',
+    },
+    faceStyle: 'soft_dreamy',
+    expression: {
+      id: 'Melamun Kreatif / Senyum Lembut',
+      en: 'Dreamy Creative / Gentle Smile',
+    },
+    signatureTrait: {
+      id: 'Jepit rambut kuas mini, tahi lalat di bawah mata, & buku sketsa',
+      en: 'Mini brush hairclip, beauty mark, & sketchpad',
+    },
+    likes: {
+      id: 'Matcha latte hangat, pagi tenang, rintik hujan di jendela kafe',
+      en: 'Warm matcha latte, quiet mornings, rainy cafe windows',
+    },
+    wealthTier: {
+      id: 'Menengah (Tabungan ¥45.000)',
+      en: 'Middle Class (¥45,000 savings)',
+    },
+    wealthAmountYen: 45000,
+    modelPrefab: 'Chibi_mei',
   },
   {
     id: 'ten_kenji',
     name: 'Kenji Sato',
-    role: 'Programmer Indie',
+    role: 'Programmer Indie & Game Dev',
+    category: 'tenant',
     roomTypes: ['apartment'],
     dailyRent: 920,
     bio: {
@@ -354,11 +463,36 @@ export const TENANT_CANDIDATES: TenantTemplate[] = [
     hairColor: '#1e293b',
     outfitColor: '#38bdf8',
     hairStyle: 'spiky',
+    skinTone: '#F1D2B6',
+    outfitName: {
+      id: 'Cyber Sky Hoodie Oversize & Celana Kargo Abu',
+      en: 'Cyber Sky Oversized Hoodie & Cargo Pants',
+    },
+    faceStyle: 'sleepy_sharp',
+    expression: {
+      id: 'Fokus Koding / Sayu Santai (Berbinar di Arcade)',
+      en: 'Focused Coder / Sleepy Chill (Lit up in Arcade)',
+    },
+    signatureTrait: {
+      id: 'Rambut jabrik & headphone gaming biru menggantung di leher',
+      en: 'Spiky hair & blue gaming headphones around neck',
+    },
+    likes: {
+      id: 'Lift cepat, onigiri & kopi kaleng Konbini tengah malam, Arcade',
+      en: 'Fast elevators, midnight konbini snacks, retro arcade machines',
+    },
+    wealthTier: {
+      id: 'Menengah Atas (Tabungan ¥120.000)',
+      en: 'Upper Middle (¥120,000 savings)',
+    },
+    wealthAmountYen: 120000,
+    modelPrefab: 'Chibi_kenji',
   },
   {
     id: 'ten_sora',
     name: 'Sora Mizuki',
-    role: 'Mahasiswi Musik',
+    role: 'Mahasiswi Musik & Penyanyi',
+    category: 'tenant',
     roomTypes: ['apartment'],
     dailyRent: 800,
     bio: {
@@ -369,11 +503,36 @@ export const TENANT_CANDIDATES: TenantTemplate[] = [
     hairColor: '#ec4899',
     outfitColor: '#a855f7',
     hairStyle: 'twintails',
+    skinTone: '#FCE4D6',
+    outfitName: {
+      id: 'Pastel Melody Sweater Lilac & Rok Putih',
+      en: 'Pastel Melody Lilac Sweater & Cream Skirt',
+    },
+    faceStyle: 'idol_sparkle',
+    expression: {
+      id: 'Riang Bercahaya (Mata berbinar & bersenandung)',
+      en: 'Cheerful Sparkle (Starry eyes & humming)',
+    },
+    signatureTrait: {
+      id: 'Twin-tails pink sakura berpitakan musik & gitar akustik mini',
+      en: 'Sakura pink twin-tails & mini acoustic guitar',
+    },
+    likes: {
+      id: 'Taman Atap saat sakura berguguran, sapaan lobby, kue stroberi',
+      en: 'Rooftop sakura breeze, friendly lobby greetings, strawberry cake',
+    },
+    wealthTier: {
+      id: 'Menengah Bawah / Pelajar (Uang Saku ¥28.000)',
+      en: 'Budget Student (¥28,000 allowance)',
+    },
+    wealthAmountYen: 28000,
+    modelPrefab: 'Chibi_sora',
   },
   {
     id: 'ten_ren',
     name: 'Ren Kobayashi',
-    role: 'Desainer UI/UX',
+    role: 'Desainer UI/UX Senior',
+    category: 'tenant',
     roomTypes: ['apartment', 'penthouse'],
     dailyRent: 1050,
     bio: {
@@ -384,26 +543,76 @@ export const TENANT_CANDIDATES: TenantTemplate[] = [
     hairColor: '#475569',
     outfitColor: '#10b981',
     hairStyle: 'parted',
+    skinTone: '#ECCBB0',
+    outfitName: {
+      id: 'Emerald Minimalist Turtleneck & Mantel Abu Muda',
+      en: 'Emerald Minimalist Turtleneck & Light Coat',
+    },
+    faceStyle: 'calm_refined',
+    expression: {
+      id: 'Elegan Perfeksionis (Tenang & Presisi)',
+      en: 'Refined Perfectionist (Calm & Collected)',
+    },
+    signatureTrait: {
+      id: 'Kacamata tipis bingkai perak & rambut belah tengah rapi',
+      en: 'Thin silver-rim glasses & neat parted silver-slate hair',
+    },
+    likes: {
+      id: 'Cahaya pagi ruangan tinggi, espresso, tata letak simetris',
+      en: 'Morning sunlight, double espresso, balanced symmetry',
+    },
+    wealthTier: {
+      id: 'Mapan (Aset ¥340.000)',
+      en: 'Affluent (¥340,000 assets)',
+    },
+    wealthAmountYen: 340000,
+    modelPrefab: 'Chibi_ren',
   },
   {
     id: 'ten_studio_pixel',
-    name: 'Studio Komorebi Works',
-    role: 'Tim Game Indie',
+    name: 'Tsubasa Akiyama (Komorebi Works)',
+    role: 'Direktur Studio Game Indie',
+    category: 'tenant',
     roomTypes: ['office'],
     dailyRent: 2100,
     bio: {
-      id: 'Studio beranggotakan 3 kreator anime chibi yang rajin ngopi.',
-      en: 'A 3-person indie game team fueled by bakery pastries and coffee.',
+      id: 'Memimpin 3 kreator game anime chibi yang wajib ngopi setiap pagi.',
+      en: 'Leads a 3-person anime chibi game studio fueled by morning coffee.',
     },
     traits: ['punctual', 'coffee_lover'],
     hairColor: '#0f172a',
     outfitColor: '#6366f1',
     hairStyle: 'ponytail',
+    skinTone: '#E5BA96',
+    outfitName: {
+      id: 'Indigo Dev Bomber Jacket & ID Lanyard Studio',
+      en: 'Indigo Dev Bomber Jacket & Studio ID Lanyard',
+    },
+    faceStyle: 'bright_cheer',
+    expression: {
+      id: 'Energik Rapat Tim (Senyum penuh ide)',
+      en: 'Energetic Team Lead (Idea spark smile)',
+    },
+    signatureTrait: {
+      id: 'Rambut ekor kuda hitam, pin maskot, & lanyard kartu akses',
+      en: 'Dark ponytail, mascot pins, & office badge lanyard',
+    },
+    likes: {
+      id: 'Croissant Cafe pagi untuk tim, ruang kerja terang bebas bising',
+      en: 'Morning cafe croissants for the team, bright quiet office floors',
+    },
+    wealthTier: {
+      id: 'Pengusaha Sukses (Kas Studio ¥420.000)',
+      en: 'Indie Founder (¥420,000 studio fund)',
+    },
+    wealthAmountYen: 420000,
+    modelPrefab: 'Chibi_tsubasa',
   },
   {
     id: 'ten_agency_aoi',
-    name: 'Aoi Creative Lab',
-    role: 'Agensi Ilustrasi',
+    name: 'Aoi Shimizu (Aoi Creative Lab)',
+    role: 'Art Director Agensi Ilustrasi',
+    category: 'tenant',
     roomTypes: ['office'],
     dailyRent: 2350,
     bio: {
@@ -414,26 +623,76 @@ export const TENANT_CANDIDATES: TenantTemplate[] = [
     hairColor: '#2563eb',
     outfitColor: '#f43f5e',
     hairStyle: 'long',
+    skinTone: '#F8DFCA',
+    outfitName: {
+      id: 'Crimson Atelier Apron & Blus Biru Royal',
+      en: 'Crimson Atelier Coat & Royal Blue Blouse',
+    },
+    faceStyle: 'sharp_artist',
+    expression: {
+      id: 'Fokus Artistik / Kagum Estetika Gedung',
+      en: 'Artistic Focus / Aesthetic Admiration',
+    },
+    signatureTrait: {
+      id: 'Rambut biru kobalt panjang, kacamata di kepala, & pena stylus',
+      en: 'Cobalt blue long hair, headband glasses, & digital stylus',
+    },
+    likes: {
+      id: 'Camilan matcha Konbini, Taman Atap, fasad Sakura Modern',
+      en: 'Konbini matcha snacks, Rooftop Garden, Sakura Modern facade',
+    },
+    wealthTier: {
+      id: 'Mapan (Kas Agensi ¥680.000)',
+      en: 'Prosperous (¥680,000 agency reserve)',
+    },
+    wealthAmountYen: 680000,
+    modelPrefab: 'Chibi_aoi',
   },
   {
     id: 'ten_dev_haruto',
-    name: 'Haruto Tech Guild',
-    role: 'Konsultan Audio & Web',
+    name: 'Haruto Noda (Tech Guild)',
+    role: 'Konsultan Audio & Web Senior',
+    category: 'tenant',
     roomTypes: ['office'],
     dailyRent: 2250,
     bio: {
-      id: 'Komuter pagi yang sangat sensitif jika antrean lift merah.',
-      en: 'Morning commuters who value smooth elevator rides above all.',
+      id: 'Komuter pagi disiplin yang sangat sensitif jika antrean lift merah.',
+      en: 'Disciplined morning commuter who values smooth elevator rides above all.',
     },
     traits: ['impatient', 'punctual'],
     hairColor: '#7c2d12',
     outfitColor: '#0d9488',
     hairStyle: 'short',
+    skinTone: '#DFB18D',
+    outfitName: {
+      id: 'Teal Commuter Shirt & Rompi Jas Abu Rapi',
+      en: 'Teal Commuter Suit & Charcoal Waistcoat',
+    },
+    faceStyle: 'strict_punctual',
+    expression: {
+      id: 'Serius Tepat Waktu (Cemberut jika lift lama)',
+      en: 'Punctual Serious (Frowns at slow elevators)',
+    },
+    signatureTrait: {
+      id: 'Rambut cokelat kastanye pendek, earpiece nirkabel, & tas kerja kulit',
+      en: 'Short chestnut hair, wireless earpiece, & leather briefcase',
+    },
+    likes: {
+      id: 'Lift berkecepatan tinggi, ketenangan tanpa mesin Arcade sebelahnya',
+      en: 'High-speed lifts, quiet corridors far from noisy arcades',
+    },
+    wealthTier: {
+      id: 'Mapan Tinggi (Aset ¥850.000)',
+      en: 'High Earner (¥850,000 assets)',
+    },
+    wealthAmountYen: 850000,
+    modelPrefab: 'Chibi_haruto',
   },
   {
     id: 'ten_vip_yuna',
     name: 'Yuna Hoshino',
-    role: 'Food Vlogger VIP',
+    role: 'Food Vlogger VIP Nasional',
+    category: 'tenant',
     roomTypes: ['penthouse', 'apartment'],
     dailyRent: 4500,
     bio: {
@@ -444,12 +703,37 @@ export const TENANT_CANDIDATES: TenantTemplate[] = [
     hairColor: '#f472b6',
     outfitColor: '#fbbf24',
     hairStyle: 'long',
+    skinTone: '#FBE8DA',
+    outfitName: {
+      id: 'Starlight Honey Trench Coat & Baret Pink Berry',
+      en: 'Starlight Honey Trench & Berry Beret',
+    },
+    faceStyle: 'star_eyes',
+    expression: {
+      id: 'Ekspresif Antusias Kamera (Kedipan mata "wink" & senyum manis)',
+      en: 'Camera Wink Smile (Star-studded bubbly charm)',
+    },
+    signatureTrait: {
+      id: 'Topi baret pink, rambut bergelombang pastel, & kamera vlog gimbal emas',
+      en: 'Pink beret, pastel waves, & golden vlog gimbal camera',
+    },
+    likes: {
+      id: 'Restoran bintang ★4+, pastry patisserie Cafe, ulasan bebas antrean',
+      en: 'Fine dining Restaurants, artisan Cafe pastries, VIP clean lifts',
+    },
+    wealthTier: {
+      id: 'Sangat Kaya VIP (Aset ¥2.400.000)',
+      en: 'Celebrity Rich ★ VIP (¥2,400,000)',
+    },
+    wealthAmountYen: 2400000,
+    modelPrefab: 'Chibi_yuna',
     isVip: true,
   },
   {
     id: 'ten_vip_ryota',
     name: 'Ryota Kurosawa',
-    role: 'Arsitek Bintang ★5',
+    role: 'Arsitek Legendaris Bintang ★5',
+    category: 'tenant',
     roomTypes: ['penthouse'],
     dailyRent: 5200,
     bio: {
@@ -460,9 +744,248 @@ export const TENANT_CANDIDATES: TenantTemplate[] = [
     hairColor: '#cbd5e1',
     outfitColor: '#334155',
     hairStyle: 'parted',
+    skinTone: '#D9AD8B',
+    outfitName: {
+      id: 'Obsidian Master Kimono-Suit & Syal Sutra Biru Dongker',
+      en: 'Obsidian Architect Suit & Silk Navy Scarf',
+    },
+    faceStyle: 'wise_gentleman',
+    expression: {
+      id: 'Tenang Berwibawa (Senyum elegan penuh karisma)',
+      en: 'Distinguished Calm (Wise charismatic poise)',
+    },
+    signatureTrait: {
+      id: 'Rambut perak elegan, janggut rapi, & tongkat ukur arsitek kuningan',
+      en: 'Silver swept hair, neat goatee, & brass architect cane',
+    },
+    likes: {
+      id: 'Penthouse puncak menara, Lift Ekspres kilat, Taman Atap & Neon Sign',
+      en: 'Sky-high Penthouse, Express Elevators, Rooftop Gardens & Signs',
+    },
+    wealthTier: {
+      id: 'Miliarder Ultra-Rich ★5 (Aset ¥9.800.000)',
+      en: 'Ultra-Rich Tycoon ★ VIP (¥9,800,000)',
+    },
+    wealthAmountYen: 9800000,
+    modelPrefab: 'Chibi_ryota',
     isVip: true,
   },
 ];
+
+export const STREET_VISITOR_PROFILES: TenantTemplate[] = [
+  MAIN_CHARACTERS[0], // Architect Hana Sakura (vis_hana)
+  {
+    id: 'vis_mika',
+    name: 'Mika Amano',
+    role: 'Mahasiswi Seni',
+    category: 'visitor',
+    roomTypes: ['cafe', 'minimarket'],
+    dailyRent: 0,
+    bio: {
+      id: 'Sering mampir beli matcha hangat dan bento saat hujan turun.',
+      en: 'Regularly stops by for warm matcha and konbini snacks on rainy days.',
+    },
+    traits: ['coffee_lover', 'cheerful'],
+    hairColor: '#be185d',
+    outfitColor: '#fb7185',
+    hairStyle: 'bob',
+    skinTone: '#F7DEC8',
+    outfitName: {
+      id: 'Berry Knit Sweater & Rok Suspensi Denim',
+      en: 'Berry Knit Sweater & Denim Suspender Skirt',
+    },
+    faceStyle: 'sparkle_cheer',
+    expression: {
+      id: 'Antusias Ceria Penuh Warna',
+      en: 'Colorful Cheerful Glow',
+    },
+    signatureTrait: {
+      id: 'Rambut bob merah anggur, baret cokelat, & tabung gambar gulung',
+      en: 'Wine-red bob, brown beret, & art poster tube',
+    },
+    likes: {
+      id: 'Matcha latte hangat saat hujan, bento konbini',
+      en: 'Warm matcha on rainy days, konbini bento boxes',
+    },
+    wealthTier: {
+      id: 'Menengah Bawah / Pelajar (Uang Jajan ¥18.000)',
+      en: 'Student Budget (¥18,000)',
+    },
+    wealthAmountYen: 18000,
+    modelPrefab: 'Chibi_mika',
+  },
+  {
+    id: 'vis_kaito',
+    name: 'Kaito Mori',
+    role: 'Pegawai Kantoran Komuter',
+    category: 'visitor',
+    roomTypes: ['minimarket', 'restaurant', 'arcade'],
+    dailyRent: 0,
+    bio: {
+      id: 'Mencari makan malam cepat dan hiburan arcade sepulang kerja.',
+      en: 'Looks for quick konbini meals and evening arcade fun after work.',
+    },
+    traits: ['gamer', 'foodie'],
+    hairColor: '#1e293b',
+    outfitColor: '#0ea5e9',
+    hairStyle: 'short',
+    skinTone: '#E6B995',
+    outfitName: {
+      id: 'Salaryman Sky-Blue Shirt & Dasi Garis Santai',
+      en: 'Salaryman Sky-Blue Shirt & Loosened Tie',
+    },
+    faceStyle: 'easygoing',
+    expression: {
+      id: 'Santai Lega Sepulang Kerja',
+      en: 'Relaxed After-Hours Relief',
+    },
+    signatureTrait: {
+      id: 'Dasi agak kendur sore hari & tas ransel laptop ramping',
+      en: 'Loosened evening necktie & slim laptop backpack',
+    },
+    likes: {
+      id: 'Makan malam Restoran hangat, Arcade malam hari, onigiri Konbini',
+      en: 'Hot Restaurant dinners, evening Arcade cabinets, Konbini snacks',
+    },
+    wealthTier: {
+      id: 'Menengah (Karyawan Tetap · Saldo ¥55.000)',
+      en: 'Middle Class Salaryman (¥55,000)',
+    },
+    wealthAmountYen: 55000,
+    modelPrefab: 'Chibi_kaito',
+  },
+  {
+    id: 'vis_sora_vip',
+    name: 'Celeste "Sora VIP" Tachibana',
+    role: 'Reviewer Kuliner & Wisata VIP',
+    category: 'visitor',
+    roomTypes: ['cafe', 'restaurant'],
+    dailyRent: 0,
+    bio: {
+      id: 'Pengulas kafe dan restoran populer yang suka suasana sakura.',
+      en: 'Popular food critic who loves sakura views and smooth elevators.',
+    },
+    traits: ['vip', 'foodie'],
+    hairColor: '#a855f7',
+    outfitColor: '#facc15',
+    hairStyle: 'long',
+    skinTone: '#FAEBDD',
+    outfitName: {
+      id: 'Imperial Gold Capelet & Gaun Gading Sutra',
+      en: 'Imperial Gold Capelet & Silk Ivory Dress',
+    },
+    faceStyle: 'refined_critic',
+    expression: {
+      id: 'Elegan Kritis Namun Adil (Senyum penuh penilaian)',
+      en: 'Poised Food Critic (Discerning Elegance)',
+    },
+    signatureTrait: {
+      id: 'Rambut violet berkilau panjang & buku catatan ulasan bersampul emas',
+      en: 'Long violet locks & gold-bound critic journal',
+    },
+    likes: {
+      id: 'Pemandangan bunga sakura, Cafe & Restoran Lv.2+, pelayanan cepat',
+      en: 'Sakura petals, upgraded Cafes/Restaurants, prompt elevator rides',
+    },
+    wealthTier: {
+      id: 'Konglomerat Muda VIP (Dana ¥4.500.000)',
+      en: 'High Society VIP (¥4,500,000)',
+    },
+    wealthAmountYen: 4500000,
+    modelPrefab: 'Chibi_celeste',
+    isVip: true,
+  },
+  {
+    id: 'vis_kenta',
+    name: 'Kenta Fujimoto',
+    role: 'Kepala Barista & Penyambut Lobby',
+    category: 'staff',
+    roomTypes: ['lobby', 'cafe'],
+    dailyRent: 0,
+    bio: {
+      id: 'Menyeduh matcha & kopi pagi dengan senyum hangat di kaki menara.',
+      en: 'Brews warm morning matcha and greets guests across the ground floor.',
+    },
+    traits: ['coffee_lover', 'cheerful'],
+    hairColor: '#78350f',
+    outfitColor: '#16a34a',
+    hairStyle: 'short',
+    skinTone: '#D69F78',
+    outfitName: {
+      id: 'Komorebi Matcha Barista Apron & Topi Visor Krem',
+      en: 'Matcha Barista Apron & Cream Visor Cap',
+    },
+    faceStyle: 'warm_smile',
+    expression: {
+      id: 'Ramah Melayani (Lesung pipi & senyum hangat)',
+      en: 'Warm Hospitality (Dimpled welcoming smile)',
+    },
+    signatureTrait: {
+      id: 'Celemek hijau kopi & nampan cangkir latte art hangat',
+      en: 'Matcha green coffee apron & steaming latte tray',
+    },
+    likes: {
+      id: 'Jam sibuk pagi (07:00–10:00), aroma roti panggang & matcha',
+      en: 'Morning cafe rush, fresh baked bread, latte art',
+    },
+    wealthTier: {
+      id: 'Menengah (Barista Senior · Tabungan ¥64.000)',
+      en: 'Skilled Craftsperson (¥64,000 savings)',
+    },
+    wealthAmountYen: 64000,
+    modelPrefab: 'Chibi_kenta',
+  },
+  {
+    id: 'vis_nana',
+    name: 'Nana Tachibana',
+    role: 'Kasir Konbini 24 Jam & Teknisi B1',
+    category: 'staff',
+    roomTypes: ['minimarket', 'utility_b1'],
+    dailyRent: 0,
+    bio: {
+      id: 'Sigap menjaga kasir malam hari dan memantau panel listrik B1.',
+      en: 'Energetic 24-hour konbini clerk who keeps the tower power grid humming.',
+    },
+    traits: ['night_owl', 'punctual'],
+    hairColor: '#1d4ed8',
+    outfitColor: '#06b6d4',
+    hairStyle: 'bob',
+    skinTone: '#F0CBB0',
+    outfitName: {
+      id: 'Konbini Striped Vest Toska-Kuning & Headset B1',
+      en: '24H Konbini Striped Vest & Utility Headset',
+    },
+    faceStyle: 'alert_cheer',
+    expression: {
+      id: 'Sigap & Semangat 24 Jam (Mata amber lincah)',
+      en: 'Bright Night-Shift Alertness (Amber pep)',
+    },
+    signatureTrait: {
+      id: 'Bando jepit kasir, headset teknik, & scanner barcode mini',
+      en: 'Clip headband, technician headset, & mini barcode scanner',
+    },
+    likes: {
+      id: 'Shift malam neon Shibuya, ramen cup panas, pasokan daya 100%',
+      en: 'Neon night shifts, instant cup noodles, full B1/solar power grids',
+    },
+    wealthTier: {
+      id: 'Menengah Bawah (Staf Shift · Tabungan ¥38.000)',
+      en: 'Shift Specialist (¥38,000 savings)',
+    },
+    wealthAmountYen: 38000,
+    modelPrefab: 'Chibi_nana',
+  },
+];
+
+export const ALL_CHARACTER_PROFILES: TenantTemplate[] = [
+  ...MAIN_CHARACTERS,
+  ...TENANT_CANDIDATES,
+  ...STREET_VISITOR_PROFILES.filter((v) => !MAIN_CHARACTERS.some((m) => m.id === v.id)),
+];
+
+export function getCharacterProfileById(profileId: string): TenantTemplate | undefined {
+  return ALL_CHARACTER_PROFILES.find((p) => p.id === profileId);
+}
 
 export const STAR_THRESHOLDS: StarMilestone[] = [
   { star: 1, minRooms: 0, minPopulation: 0, label: { id: 'Bintang 1 · Perintis', en: '★1 · Pioneer' } },

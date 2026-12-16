@@ -1,6 +1,9 @@
 import { describe, it, expect } from 'vitest';
 import {
+  ALL_CHARACTER_PROFILES,
+  MAIN_CHARACTERS,
   ROOM_CATALOG,
+  STREET_VISITOR_PROFILES,
   TENANT_CANDIDATES,
   STAR_THRESHOLDS,
   FACADE_SKINS,
@@ -79,5 +82,30 @@ describe('Core Catalog (Task 2)', () => {
     expect(getStarUnlockRank(3.4)).toBe(3);
     expect(getStarUnlockRank(4.0)).toBe(4);
     expect(getStarUnlockRank(5.0)).toBe(5);
+  });
+
+  it('defines complete 16-character cast (2 main + 14 NPC) with full attributes', () => {
+    expect(MAIN_CHARACTERS).toHaveLength(2);
+    expect(TENANT_CANDIDATES).toHaveLength(9);
+    expect(STREET_VISITOR_PROFILES).toHaveLength(6);
+    expect(ALL_CHARACTER_PROFILES).toHaveLength(16);
+
+    const prefabs = new Set<string>();
+    const ids = new Set<string>();
+    for (const c of ALL_CHARACTER_PROFILES) {
+      expect(ids.has(c.id)).toBe(false);
+      ids.add(c.id);
+      expect(prefabs.has(c.modelPrefab)).toBe(false);
+      prefabs.add(c.modelPrefab);
+      expect(c.modelPrefab.startsWith('Chibi_')).toBe(true);
+      expect(c.skinTone).toMatch(/^#[0-9a-fA-F]{6}$/);
+      expect(c.outfitName.id.length).toBeGreaterThan(2);
+      expect(c.faceStyle.length).toBeGreaterThan(2);
+      expect(c.expression.id.length).toBeGreaterThan(2);
+      expect(c.signatureTrait.id.length).toBeGreaterThan(2);
+      expect(c.likes.id.length).toBeGreaterThan(2);
+      expect(c.wealthTier.id.length).toBeGreaterThan(2);
+      expect(c.wealthAmountYen).toBeGreaterThan(0);
+    }
   });
 });

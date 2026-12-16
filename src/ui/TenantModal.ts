@@ -105,8 +105,12 @@ export class TenantModal {
                         <div class="text-xs sm:text-sm font-black text-slate-900 truncate">${c.name} · ${c.role}</div>
                         <div class="text-[11px] font-bold text-emerald-700">${t('tenant.rentPerDay', {
                           amount: formatYen(Math.round(c.dailyRent * lvlDef.incomeMultiplier)),
-                        })}</div>
+                        })} · <span class="text-amber-700">${localize(c.wealthTier)}</span></div>
                         <div class="text-[11px] text-slate-600 truncate">${localize(c.bio)}</div>
+                        <div class="flex flex-wrap items-center gap-1.5 mt-0.5 text-[10px] text-slate-500">
+                          <span class="inline-block w-2.5 h-2.5 rounded-full border border-slate-300 shrink-0" style="background:${c.skinTone}" title="Skin Tone"></span>
+                          <span class="truncate">${localize(c.outfitName)} · ${localize(c.expression)}</span>
+                        </div>
                       </div>
                     </div>
                     <button type="button" data-action="rent-candidate" data-candidate-id="${c.id}" data-testid="btn-rent-${c.id}" class="kt-btn kt-btn-amber text-xs shrink-0">

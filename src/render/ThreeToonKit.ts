@@ -1,5 +1,7 @@
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
+import type { ChibiAgent } from '@core/types';
+import { getCharacterProfileById } from '@core/catalog';
 
 export const SLOT_3D = 2.6;
 export const FLOOR_3D = 2.4;
@@ -18,6 +20,13 @@ export function floorTo3dBottomY(floorIndex: number): number {
 
 export function floorTo3dCenterY(floorIndex: number): number {
   return floorTo3dBottomY(floorIndex) + FLOOR_3D * 0.5;
+}
+
+export function chibiPrefabForAgent(agent: Pick<ChibiAgent, 'profileId' | 'role' | 'modelPrefab'>): string {
+  if (agent.modelPrefab) return agent.modelPrefab;
+  const profile = getCharacterProfileById(agent.profileId);
+  if (profile?.modelPrefab) return profile.modelPrefab;
+  return chibiPrefabForRole(agent.role);
 }
 
 export function chibiPrefabForRole(role: string): string {
@@ -81,14 +90,26 @@ export class ThreeToonKit {
     return this.loaded;
   }
 
-  public async load(url = './assets/models/komorebi_kit.glb'): Promise<void> {
+  public async load(
+    kitUrl = './assets/models/komorebi_kit.glb',
+    charactersUrl = './assets/models/komorebi_characters.glb',
+  ): Promise<void> {
     if (this.loaded) return;
     const loader = new GLTFLoader();
-    const gltf = await loader.loadAsync(url);
+    const [kitGltf, charGltf] = await Promise.all([
+      loader.loadAsync(kitUrl),
+      loader.loadAsync(charactersUrl).catch(() => null),
+    ]);
 
-    for (const child of gltf.scene.children) {
+    for (const child of kitGltf.scene.children) {
       this.applyToonMaterials(child);
       this.prefabs.set(child.name, child);
+    }
+    if (charGltf) {
+      for (const child of charGltf.scene.children) {
+        this.applyToonMaterials(child);
+        this.prefabs.set(child.name, child);
+      }
     }
     this.loaded = true;
   }

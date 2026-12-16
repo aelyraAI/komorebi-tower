@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import type { ChibiAgent, EngineSnapshot } from '@core/types';
 import {
   ThreeToonKit,
-  chibiPrefabForRole,
+  chibiPrefabForAgent,
   drawBadgeCanvas,
   floorTo3dBottomY,
   slotTo3dX,
@@ -37,8 +37,11 @@ export class ChibiRenderer {
   }
 
   private createChibiVisual(agent: ChibiAgent, plotWidth: number): ChibiParts {
-    const prefabName = chibiPrefabForRole(agent.role);
-    const root = this.kit.clonePrefab(prefabName) ?? new THREE.Group();
+    const prefabName = chibiPrefabForAgent(agent);
+    const root =
+      this.kit.clonePrefab(prefabName) ??
+      this.kit.clonePrefab('Chibi_resident') ??
+      new THREE.Group();
     root.scale.setScalar(0.84);
 
     let legL: THREE.Object3D | undefined;
