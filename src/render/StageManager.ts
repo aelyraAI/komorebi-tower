@@ -329,6 +329,7 @@ export class StageManager {
       (fl) => floorTo3dCenterY(fl),
     );
     this.fxPool.updateAmbientSteam(snap.rooms, snap.plotWidth, dtSec);
+    this.fxPool.updateConstructionSparks(snap.chibis, snap.plotWidth, dtSec);
     this.fxPool.update(dtSec);
 
     for (const fx of snap.fxEvents) {

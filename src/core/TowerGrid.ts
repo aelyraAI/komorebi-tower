@@ -217,7 +217,7 @@ export class TowerGrid {
       level: 1,
       tenantId: null,
       incidentActive: false,
-      scaffoldTimerSec: 1.5,
+      scaffoldTimerSec: 3.2,
     };
     this.rooms.push(room);
     return { ok: true, data: { room: { ...room } } };

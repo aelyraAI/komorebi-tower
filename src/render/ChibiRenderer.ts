@@ -42,6 +42,8 @@ interface ChibiParts {
   faceMat?: THREE.MeshBasicMaterial;
   faceUvOffset?: THREE.Vector2;
   umbrellaGroup: THREE.Group;
+  hammerGroup: THREE.Group;
+  wrenchGroup: THREE.Group;
   bubble?: THREE.Sprite;
   bubbleTex?: THREE.CanvasTexture;
   lastBubbleText: string | null;
@@ -107,6 +109,12 @@ export class ChibiRenderer {
   private readonly umbrellaCapMat: THREE.MeshToonMaterial;
   private readonly umbrellaCanopyMats: THREE.MeshToonMaterial[];
 
+  private readonly toolHandleGeo: THREE.CylinderGeometry;
+  private readonly hammerHeadGeo: THREE.BoxGeometry;
+  private readonly wrenchJawGeo: THREE.TorusGeometry;
+  private readonly toolHandleMat: THREE.MeshToonMaterial;
+  private readonly toolSteelMat: THREE.MeshToonMaterial;
+
   constructor(kit: ThreeToonKit) {
     this.kit = kit;
     this.group.name = 'ChibiRenderer';
@@ -133,6 +141,46 @@ export class ChibiRenderer {
           side: THREE.DoubleSide,
         }),
     );
+
+    this.toolHandleGeo = new THREE.CylinderGeometry(0.018, 0.022, 0.34, 6);
+    this.hammerHeadGeo = new THREE.BoxGeometry(0.18, 0.085, 0.085);
+    this.wrenchJawGeo = new THREE.TorusGeometry(0.068, 0.024, 6, 10, Math.PI * 1.45);
+    this.toolHandleMat = new THREE.MeshToonMaterial({
+      color: 0xd97706,
+      gradientMap: this.kit.gradientMap,
+    });
+    this.toolSteelMat = new THREE.MeshToonMaterial({
+      color: 0xe2e8f0,
+      gradientMap: this.kit.gradientMap,
+    });
+  }
+
+  private buildWorkToolGroup(kind: 'hammer' | 'wrench'): THREE.Group {
+    const g = new THREE.Group();
+    g.name = kind === 'hammer' ? 'ChibiHammer' : 'ChibiWrench';
+
+    const handle = new THREE.Mesh(
+      this.toolHandleGeo,
+      kind === 'hammer' ? this.toolHandleMat : this.toolSteelMat,
+    );
+    handle.position.set(0, 0.14, 0.08);
+    handle.rotation.x = Math.PI * 0.42;
+    g.add(handle);
+
+    if (kind === 'hammer') {
+      const head = new THREE.Mesh(this.hammerHeadGeo, this.toolSteelMat);
+      head.position.set(0, 0.22, 0.25);
+      g.add(head);
+    } else {
+      const jaw = new THREE.Mesh(this.wrenchJawGeo, this.toolSteelMat);
+      jaw.position.set(0, 0.22, 0.24);
+      jaw.rotation.y = Math.PI * 0.5;
+      g.add(jaw);
+    }
+
+    g.position.set(0, -0.22, 0.05);
+    g.visible = false;
+    return g;
   }
 
   private buildUmbrellaGroup(seed: number): THREE.Group {
@@ -210,6 +258,17 @@ export class ChibiRenderer {
       root.add(umbrellaGroup);
     }
 
+    const hammerGroup = this.buildWorkToolGroup('hammer');
+    const wrenchGroup = this.buildWorkToolGroup('wrench');
+    if (armR) {
+      armR.add(hammerGroup);
+      armR.add(wrenchGroup);
+    } else {
+      hammerGroup.position.set(0.18, 0.36, 0.08);
+      wrenchGroup.position.set(0.18, 0.36, 0.08);
+      root.add(hammerGroup, wrenchGroup);
+    }
+
     const startX = slotTo3dX(agent.slotX, plotWidth);
     const startY = floorTo3dBottomY(agent.floor) + 0.04;
     root.position.set(startX, startY, 0.32);
@@ -236,6 +295,8 @@ export class ChibiRenderer {
       faceMat,
       faceUvOffset,
       umbrellaGroup,
+      hammerGroup,
+      wrenchGroup,
       lastBubbleText: null,
       posXSpring: createSpring(startX),
       posYSpring: createSpring(startY),
@@ -503,13 +564,21 @@ export class ChibiRenderer {
 
       // Facing yaw
       const dirSignal = Math.abs(dx) > 0.02 ? dx : vx;
-      if (isMoving && Math.abs(dirSignal) > 0.02) {
+      if (agent.state === 'working_construction') {
+        const workDir = agent.targetSlotX - agent.slotX;
+        const wantWorkFace = Math.abs(workDir) > 0.05 ? (workDir > 0 ? 0.58 : -0.58) : (parts.seed >= 0.5 ? 0.5 : -0.5);
+        parts.facing = safeDt > 0 ? dampAngle(parts.facing, wantWorkFace, 10, safeDt) : wantWorkFace;
+      } else if (isMoving && Math.abs(dirSignal) > 0.02) {
         const wantFace = dirSignal > 0 ? 0.42 : -0.42;
         parts.facing = safeDt > 0 ? dampAngle(parts.facing, wantFace, 10, safeDt) : wantFace;
       } else {
         const restFace = parts.facing >= 0 ? 0.14 : -0.14;
         parts.facing = safeDt > 0 ? dampAngle(parts.facing, restFace, 6, safeDt) : restFace;
       }
+
+      const workingHere = agent.state === 'working_construction';
+      parts.hammerGroup.visible = workingHere && agent.workTool !== 'wrench';
+      parts.wrenchGroup.visible = workingHere && agent.workTool === 'wrench';
 
       // Wind & umbrella state
       const exposedToRain = this.isExposedToRain(agent, snap, roomsByFloor);
@@ -590,7 +659,23 @@ export class ChibiRenderer {
         targetBodyScaleXZ = 1 - breath * 0.01;
         extraPosY = breath * 0.008;
 
-        if (agent.state === 'waiting_elevator') {
+        if (agent.state === 'working_construction') {
+          // Energetic construction hammering / wrenching swing with impact squash
+          const strikeCycle = (idle * 9.5) % (Math.PI * 2);
+          const strike = Math.pow(Math.max(0, Math.sin(strikeCycle)), 2);
+          targetArmRX = -2.15 + strike * 1.72;
+          targetArmRZ = -0.12;
+          targetArmLX = -0.42 + Math.sin(idle * 4.5) * 0.08;
+          targetArmLZ = 0.1;
+          targetTorsoLean = 0.06 + strike * 0.24;
+          targetBodyScaleY = 1 - strike * 0.055;
+          targetBodyScaleXZ = 1 + strike * 0.028;
+          targetHeadTargetX = 0.06 + strike * 0.11;
+          targetHeadRotY = Math.sin(idle * 1.4) * 0.12;
+          targetLegLX = 0.08;
+          targetLegRX = -0.08;
+          posZ = 0.42;
+        } else if (agent.state === 'waiting_elevator') {
           // Impatient weight shift leg-to-leg, glance left/right, subtle foot tap
           const shift = Math.sin(idle * 1.45);
           targetBodyRotZ = shift * 0.078;
@@ -819,5 +904,10 @@ export class ChibiRenderer {
     for (const mat of this.umbrellaCanopyMats) {
       mat.dispose();
     }
+    this.toolHandleGeo.dispose();
+    this.hammerHeadGeo.dispose();
+    this.wrenchJawGeo.dispose();
+    this.toolHandleMat.dispose();
+    this.toolSteelMat.dispose();
   }
 }

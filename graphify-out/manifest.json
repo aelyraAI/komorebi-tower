@@ -84,9 +84,9 @@
     "semantic_hash": ""
   },
   "src/core/ChibiAgentSystem.ts": {
-    "mtime": 1797381791.688786,
-    "seen": 1797382062.7403643,
-    "ast_hash": "862da740ea2b5f53de80b94a608dcd93",
+    "mtime": 1797395656.020235,
+    "seen": 1797395754.4719613,
+    "ast_hash": "bb1056bad3d32b3d9062d4e392d26806",
     "semantic_hash": ""
   },
   "src/core/DayCycleEconomy.ts": {
@@ -108,15 +108,15 @@
     "semantic_hash": ""
   },
   "src/core/GameEngine.ts": {
-    "mtime": 1797394429.3912616,
-    "seen": 1797395154.7505991,
-    "ast_hash": "798f79f39652bb16c5dd0be87b4a0b31",
+    "mtime": 1797395625.0195675,
+    "seen": 1797395754.4719641,
+    "ast_hash": "a84af5daf4f73aad4186fbc51e7359d2",
     "semantic_hash": ""
   },
   "src/core/TowerGrid.ts": {
-    "mtime": 1797347572.611938,
-    "seen": 1797348874.654054,
-    "ast_hash": "dd94018a18ebc8e9fc2afbf9d17ec779",
+    "mtime": 1797395624.9887629,
+    "seen": 1797395754.4719648,
+    "ast_hash": "2dbaaa7458ce4b9ebd4025506ae57115",
     "semantic_hash": ""
   },
   "src/core/catalog.ts": {
@@ -126,9 +126,9 @@
     "semantic_hash": ""
   },
   "src/core/types.ts": {
-    "mtime": 1797394408.6284199,
-    "seen": 1797395154.7506018,
-    "ast_hash": "17e4a22a22bb63efbfb64cf41aeda76a",
+    "mtime": 1797395624.9777706,
+    "seen": 1797395754.4719665,
+    "ast_hash": "86d10b6a0bf23e99a2be3206b4ef09ee",
     "semantic_hash": ""
   },
   "src/main.ts": {
@@ -156,9 +156,9 @@
     "semantic_hash": ""
   },
   "src/render/ChibiRenderer.ts": {
-    "mtime": 1797395099.7194414,
-    "seen": 1797395154.7506058,
-    "ast_hash": "771a89409030fa001d0219dae202e570",
+    "mtime": 1797395656.1462069,
+    "seen": 1797395754.47197,
+    "ast_hash": "f1c1e46779e88defaa1580c9f8c53944",
     "semantic_hash": ""
   },
   "src/render/ElevatorRenderer.ts": {
@@ -168,9 +168,9 @@
     "semantic_hash": ""
   },
   "src/render/FxPool.ts": {
-    "mtime": 1797394868.3672807,
-    "seen": 1797395154.7506077,
-    "ast_hash": "b96fdb73c3ae6d986126cf3261a6fbd2",
+    "mtime": 1797395656.2584112,
+    "seen": 1797395754.4719713,
+    "ast_hash": "6c4f0e5516ac09c3bf1ceff0aa5bde25",
     "semantic_hash": ""
   },
   "src/render/SkyBackdrop.ts": {
@@ -180,9 +180,9 @@
     "semantic_hash": ""
   },
   "src/render/StageManager.ts": {
-    "mtime": 1797394868.3741345,
-    "seen": 1797395154.7506113,
-    "ast_hash": "00fdce9768931a55c82c85e2ae5b1382",
+    "mtime": 1797395656.2692394,
+    "seen": 1797395754.4719741,
+    "ast_hash": "782f0315c05c842475b7b02ae632b8fb",
     "semantic_hash": ""
   },
   "src/render/TowerRenderer.ts": {
@@ -270,9 +270,9 @@
     "semantic_hash": ""
   },
   "src/ui/i18n.ts": {
-    "mtime": 1797394445.0445242,
-    "seen": 1797395154.7506244,
-    "ast_hash": "f89af5080179a204292b3bf0af9af201",
+    "mtime": 1797395680.3330834,
+    "seen": 1797395754.471985,
+    "ast_hash": "9aa011e2aee29fdb86bce26b78d30ec2",
     "semantic_hash": ""
   },
   "tests/core/ChibiAgentSystem.test.ts": {
@@ -282,9 +282,9 @@
     "semantic_hash": ""
   },
   "tests/core/GameEngine.test.ts": {
-    "mtime": 1797394917.5243537,
-    "seen": 1797395154.7506258,
-    "ast_hash": "8f07fbf08bc42e5002a196ae7a6c874d",
+    "mtime": 1797395693.137445,
+    "seen": 1797395754.4719863,
+    "ast_hash": "787518231e6f2a06f4c8d63fc5053d35",
     "semantic_hash": ""
   },
   "tests/core/TowerGrid.test.ts": {
@@ -654,9 +654,9 @@
     "semantic_hash": ""
   },
   "src/ui/ChibiInspectorModal.ts": {
-    "mtime": 1797394465.2315447,
-    "seen": 1797395154.7506163,
-    "ast_hash": "eb6426c347a159c08279148148602fb8",
+    "mtime": 1797395672.037678,
+    "seen": 1797395754.4719782,
+    "ast_hash": "3f001df9c0776e17b141a427ed9b96bc",
     "semantic_hash": ""
   },
   "tests/render/KitGlbIntegrity.test.ts": {

@@ -154,6 +154,7 @@ export type ChibiState =
   | 'riding_elevator'
   | 'using_escalator'
   | 'in_room'
+  | 'working_construction'
   | 'leaving';
 
 export interface ChibiAgent {
@@ -162,6 +163,8 @@ export interface ChibiAgent {
   name: string;
   role: string;
   isResident: boolean;
+  isWorker?: boolean;
+  workTool?: 'hammer' | 'wrench';
   homeRoomId: string | null;
   state: ChibiState;
   floor: number;

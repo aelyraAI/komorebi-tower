@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import type { FxEvent, RoomInstance } from '@core/types';
+import type { ChibiAgent, FxEvent, RoomInstance } from '@core/types';
 import { stepBallisticWithFloor, type BallisticBody } from './SpringPhysics';
 import { FLOOR_3D, drawBadgeCanvas, floorTo3dBottomY, slotTo3dX } from './ThreeToonKit';
 
@@ -105,6 +105,7 @@ export class FxPool {
     new THREE.MeshBasicMaterial({ color: 0xc084fc, side: THREE.DoubleSide }),
   ];
   private steamTimers = new Map<string, number>();
+  private sparkTimers = new Map<string, number>();
   private sharedCoinMat = new THREE.MeshToonMaterial({
     color: 0xfacc15,
     emissive: 0xb45309,
@@ -384,6 +385,33 @@ export class FxPool {
     }
   }
 
+  public updateConstructionSparks(chibis: ChibiAgent[], plotWidth: number, dtSec: number): void {
+    const safeDt = Math.max(0, Math.min(0.05, dtSec));
+    if (safeDt <= 0) return;
+
+    const activeWorkerIds = new Set<string>();
+    for (const agent of chibis) {
+      if (agent.state !== 'working_construction') continue;
+      activeWorkerIds.add(agent.id);
+
+      const nextTimer = (this.sparkTimers.get(agent.id) ?? Math.random() * 0.25) - safeDt;
+      if (nextTimer <= 0) {
+        this.sparkTimers.set(agent.id, 0.34 + Math.random() * 0.28);
+        const wx = slotTo3dX(agent.slotX, plotWidth);
+        const wy = floorTo3dBottomY(agent.floor) + 0.68;
+        this.spawnBurst(wx, wy, 3, agent.workTool === 'wrench' ? this.sharedDustMat : this.sharedGoldMat);
+      } else {
+        this.sparkTimers.set(agent.id, nextTimer);
+      }
+    }
+
+    for (const id of Array.from(this.sparkTimers.keys())) {
+      if (!activeWorkerIds.has(id)) {
+        this.sparkTimers.delete(id);
+      }
+    }
+  }
+
   private spawnBallisticPickups(
     x: number,
     y: number,
@@ -517,5 +545,6 @@ export class FxPool {
     this.sharedCoinMat.dispose();
     this.sharedStarMat.dispose();
     this.steamTimers.clear();
+    this.sparkTimers.clear();
   }
 }

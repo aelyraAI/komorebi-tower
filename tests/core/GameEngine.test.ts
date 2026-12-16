@@ -329,4 +329,36 @@ describe('DayCycleEconomy & GameEngine (Task 6)', () => {
     expect(resolved.ok).toBe(true);
     expect(engine.getSnapshot().rooms.find((r) => r.id === arcRes.data!.room.id)?.incidentActive).toBe(false);
   });
+
+  it('test_construction_crew_spawns_on_build_works_then_departs_on_completion', () => {
+    const engine = new GameEngine();
+    engine.startNewGame();
+    engine.buildFloor(1);
+
+    const floorWorkers = engine.getSnapshot().chibis.filter((c) => c.isWorker && c.state === 'working_construction');
+    expect(floorWorkers.length).toBeGreaterThanOrEqual(2);
+
+    const lobbyRes = engine.placeRoom(1, 0, 'lobby');
+    expect(lobbyRes.ok).toBe(true);
+    if (!lobbyRes.ok) return;
+
+    const snapDuring = engine.getSnapshot();
+    expect(lobbyRes.data!.room.scaffoldTimerSec).toBeGreaterThan(2);
+    const activeWorkers = snapDuring.chibis.filter(
+      (c) => c.isWorker && c.state === 'working_construction' && c.targetRoomId === lobbyRes.data!.room.id,
+    );
+    expect(activeWorkers.length).toBe(2);
+    expect(activeWorkers.some((w) => w.workTool === 'hammer')).toBe(true);
+
+    // Step 4 seconds until scaffolding completes and workers wrap up with exit state
+    let snapAfter = snapDuring;
+    for (let i = 0; i < 16; i++) {
+      snapAfter = engine.tick(0.25);
+    }
+    const roomAfter = snapAfter.rooms.find((r) => r.id === lobbyRes.data!.room.id);
+    expect(roomAfter?.scaffoldTimerSec).toBe(0);
+    expect(
+      snapAfter.chibis.some((c) => c.isWorker && c.state === 'working_construction' && c.targetRoomId === lobbyRes.data!.room.id),
+    ).toBe(false);
+  });
 });

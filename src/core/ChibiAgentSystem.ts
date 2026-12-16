@@ -21,8 +21,14 @@ import type {
 const WALK_SPEED_SLOTS_PER_SEC = 2.2;
 const ESCALATOR_SPEED_FLOORS_PER_SEC = 1.4;
 const BASE_VISITOR_MOOD = 80;
+const MAX_ACTIVE_WORKERS = 6;
 const COMMERCIAL_ROOM_TYPES: RoomType[] = ['cafe', 'minimarket', 'restaurant', 'arcade'];
 const AMBIENT_GREET_BUBBLES = ['♪', '✨', '☺', '👋'] as const;
+const WORKER_ROSTER = [
+  { name: 'Bima "Mandor" Sato', tool: 'hammer' as const },
+  { name: 'Riku Takahashi', tool: 'wrench' as const },
+  { name: 'Tetsu Kobayashi', tool: 'hammer' as const },
+] as const;
 
 export function getChibiProfileById(profileId: string): ChibiProfile | undefined {
   return getCharacterProfileById(profileId);
@@ -177,6 +183,93 @@ export class ChibiAgentSystem {
     return { ...agent, escalatorPath: [...agent.escalatorPath] };
   }
 
+  dispatchConstructionCrew(params: {
+    floor: number;
+    startSlot: number;
+    widthSlots: number;
+    roomId: string | null;
+    durationSec: number;
+    kind: 'build_room' | 'build_floor' | 'repair';
+  }): ChibiAgent[] {
+    const center = params.startSlot + params.widthSlots * 0.5;
+    const offsets =
+      params.kind === 'repair'
+        ? [0]
+        : params.widthSlots >= 2
+          ? [-params.widthSlots * 0.28, params.widthSlots * 0.28]
+          : [-0.35, 0.35];
+
+    // Cap simultaneous active workers to avoid crowding
+    const existingWorkers = this.agents.filter((a) => a.isWorker);
+    let excess = existingWorkers.length + offsets.length - MAX_ACTIVE_WORKERS;
+    if (excess > 0) {
+      const dropIds = new Set<string>();
+      for (const w of existingWorkers) {
+        if (excess <= 0) break;
+        dropIds.add(w.id);
+        this.meta.delete(w.id);
+        excess--;
+      }
+      this.agents = this.agents.filter((a) => !dropIds.has(a.id));
+    }
+
+    const hanaBusy = this.agents.some((a) => a.isWorker && a.profileId === 'vis_hana');
+    const hanaProfile = getCharacterProfileById('vis_hana');
+    const spawned: ChibiAgent[] = [];
+
+    offsets.forEach((offset, idx) => {
+      const useHana = params.kind !== 'repair' && idx === 0 && !hanaBusy && Boolean(hanaProfile);
+      const crewPick = WORKER_ROSTER[(this.nextAgentSeq + idx) % WORKER_ROSTER.length];
+      const workSlotX = Math.max(0.25, center + offset);
+
+      const agent: ChibiAgent = {
+        id: `chibi_${this.nextAgentSeq++}`,
+        profileId: useHana ? 'vis_hana' : 'worker_crew',
+        name: useHana && hanaProfile ? hanaProfile.name : crewPick.name,
+        role:
+          params.kind === 'repair'
+            ? 'Teknisi Perbaikan Menara'
+            : useHana
+              ? 'Arsitek & Mandor Proyek'
+              : 'Pekerja Pembangunan Komorebi',
+        isResident: false,
+        isWorker: true,
+        workTool: params.kind === 'repair' ? 'wrench' : useHana ? 'hammer' : crewPick.tool,
+        homeRoomId: null,
+        state: 'working_construction',
+        floor: params.floor,
+        slotX: workSlotX,
+        targetFloor: params.floor,
+        targetSlotX: center,
+        targetRoomId: params.roomId,
+        mood: 92,
+        bubbleText: params.kind === 'repair' ? '🔧' : idx === 0 ? '🔨' : '📐',
+        elevatorShaftId: null,
+        escalatorPath: [],
+        hairColor: useHana && hanaProfile ? hanaProfile.hairColor : '#78350f',
+        outfitColor: useHana && hanaProfile ? hanaProfile.outfitColor : '#f59e0b',
+        hairStyle: useHana && hanaProfile ? hanaProfile.hairStyle : 'short',
+        skinTone: useHana && hanaProfile ? hanaProfile.skinTone : '#F3D4BA',
+        modelPrefab: useHana ? 'Chibi_hana' : 'Chibi_worker',
+        stayTimerSec: params.durationSec,
+      };
+
+      this.agents.push(agent);
+      this.meta.set(agent.id, {
+        escalatorProgress: 0,
+        purchasedRooms: new Set(),
+        complainedThisWait: false,
+        lastWaitRoomId: null,
+        speedMultiplier: 1.15,
+        ambientGreetCooldownSec: 0,
+        ambientBubbleTimerSec: 0,
+      });
+      spawned.push({ ...agent, escalatorPath: [] });
+    });
+
+    return spawned;
+  }
+
   syncTenants(grid: TowerGrid): void {
     const rooms = grid.getRooms();
     const rentedRooms = rooms.filter(
@@ -296,7 +389,8 @@ export class ChibiAgentSystem {
         if (
           m.ambientBubbleTimerSec <= 0 &&
           agent.bubbleText !== null &&
-          (AMBIENT_GREET_BUBBLES as readonly string[]).includes(agent.bubbleText)
+          ((AMBIENT_GREET_BUBBLES as readonly string[]).includes(agent.bubbleText) ||
+            agent.bubbleText === '👍')
         ) {
           agent.bubbleText = null;
         }
@@ -387,6 +481,30 @@ export class ChibiAgentSystem {
           agent.bubbleText = null;
         } else {
           agent.floor = agent.escalatorPath[idx];
+        }
+        continue;
+      }
+
+      if (agent.state === 'working_construction') {
+        const room = agent.targetRoomId ? grid.getRoomById(agent.targetRoomId) : undefined;
+        if (room && (room.scaffoldTimerSec ?? 0) > 0) {
+          agent.stayTimerSec = Math.max(agent.stayTimerSec, room.scaffoldTimerSec!);
+        }
+        agent.stayTimerSec -= dtSec;
+        if (agent.stayTimerSec <= 0) {
+          agent.bubbleText = '👍';
+          m.ambientBubbleTimerSec = 1.6;
+          if (agent.floor === 1) {
+            agent.state = 'leaving';
+            agent.targetFloor = 1;
+            agent.targetSlotX = 0.25;
+            agent.targetRoomId = null;
+          } else {
+            agent.state = 'walking';
+            agent.targetFloor = 1;
+            agent.targetSlotX = 0.25;
+            agent.targetRoomId = null;
+          }
         }
         continue;
       }

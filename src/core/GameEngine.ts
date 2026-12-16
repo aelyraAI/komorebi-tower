@@ -175,6 +175,14 @@ export class GameEngine {
     if (!res.ok) return res;
 
     this.money -= cost;
+    this.chibis.dispatchConstructionCrew({
+      floor: floorIndex,
+      startSlot: 0,
+      widthSlots: this.grid.getPlotWidth(),
+      roomId: null,
+      durationSec: 2.8,
+      kind: 'build_floor',
+    });
     this.pendingUiFx.push({
       id: `fx_${this.fxSeq++}`,
       type: 'scaffolding',
@@ -219,6 +227,15 @@ export class GameEngine {
         this.rentRoomToCandidate(room.id, candidate.id);
       }
     }
+
+    this.chibis.dispatchConstructionCrew({
+      floor: floorIndex,
+      startSlot,
+      widthSlots: def.widthSlots,
+      roomId: room.id,
+      durationSec: room.scaffoldTimerSec ?? 3.2,
+      kind: 'build_room',
+    });
 
     this.pendingUiFx.push({
       id: `fx_${this.fxSeq++}`,
@@ -276,6 +293,14 @@ export class GameEngine {
     this.grid.setIncident(roomId, false);
     const reward = 250;
     this.money += reward;
+    this.chibis.dispatchConstructionCrew({
+      floor: room.floor,
+      startSlot: room.startSlot,
+      widthSlots: room.widthSlots,
+      roomId: room.id,
+      durationSec: 2.2,
+      kind: 'repair',
+    });
     this.pendingUiFx.push({
       id: `fx_${this.fxSeq++}`,
       type: 'confetti',
@@ -392,6 +417,16 @@ export class GameEngine {
       : undefined;
     if (this.activeMiniEvent.targetRoomId) {
       this.grid.setIncident(this.activeMiniEvent.targetRoomId, false);
+    }
+    if (targetRoom) {
+      this.chibis.dispatchConstructionCrew({
+        floor: targetRoom.floor,
+        startSlot: targetRoom.startSlot,
+        widthSlots: targetRoom.widthSlots,
+        roomId: targetRoom.id,
+        durationSec: 2.2,
+        kind: 'repair',
+      });
     }
     this.money += this.activeMiniEvent.rewardMoney;
     this.starRating = Math.min(5, Math.round((this.starRating + this.activeMiniEvent.rewardStar) * 10) / 10);

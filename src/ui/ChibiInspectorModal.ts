@@ -55,7 +55,7 @@ export class ChibiInspectorModal {
     }
 
     const profile = getCharacterProfileById(agent.profileId);
-    const cat = profile?.category ?? (agent.isResident ? 'tenant' : 'visitor');
+    const cat = agent.isWorker ? 'worker' : profile?.category ?? (agent.isResident ? 'tenant' : 'visitor');
     const catLabel = t(`chibi.cat.${cat}`);
     const floorStr = formatFloorLabel(agent.targetFloor || agent.floor);
     const targetRoom = agent.targetRoomId
@@ -120,7 +120,12 @@ export class ChibiInspectorModal {
               <div><span class="font-black text-slate-800">${t('chibi.wealth')}:</span> <span class="text-emerald-700 font-bold">${localize(profile.wealthTier)}</span></div>
             </div>
           </div>`
-            : ''
+            : agent.isWorker
+              ? `
+          <div class="p-3 rounded-2xl bg-amber-50/90 border border-amber-200 space-y-1 text-xs">
+            <p class="text-slate-700 font-semibold">${t('chibi.workerBio')}</p>
+          </div>`
+              : ''
         }
 
         <div class="flex justify-end">
