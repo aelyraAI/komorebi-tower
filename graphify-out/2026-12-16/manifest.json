@@ -84,9 +84,9 @@
     "semantic_hash": ""
   },
   "src/core/ChibiAgentSystem.ts": {
-    "mtime": 1797380395.0818138,
-    "seen": 1797380663.3186765,
-    "ast_hash": "4282a33e9568a1e0f7a992b00833ddde",
+    "mtime": 1797381791.688786,
+    "seen": 1797382062.7403643,
+    "ast_hash": "862da740ea2b5f53de80b94a608dcd93",
     "semantic_hash": ""
   },
   "src/core/DayCycleEconomy.ts": {
@@ -156,39 +156,39 @@
     "semantic_hash": ""
   },
   "src/render/ChibiRenderer.ts": {
-    "mtime": 1797380580.3670576,
-    "seen": 1797380663.3186858,
-    "ast_hash": "52931ad1653e387ddf3f12c369bd1611",
+    "mtime": 1797381808.6215305,
+    "seen": 1797382062.740374,
+    "ast_hash": "f071c8f0bfefb85c125ba9aa5f0196e4",
     "semantic_hash": ""
   },
   "src/render/ElevatorRenderer.ts": {
-    "mtime": 1797353692.4939399,
-    "seen": 1797354052.1309805,
-    "ast_hash": "5644cd89028586a2995f9206d34aadc2",
+    "mtime": 1797381821.6072116,
+    "seen": 1797382062.7403748,
+    "ast_hash": "e01b17b1112aeb99a1b0351e138f5a53",
     "semantic_hash": ""
   },
   "src/render/FxPool.ts": {
-    "mtime": 1797353692.5139055,
-    "seen": 1797354052.1309817,
-    "ast_hash": "e4ac4f30e3a134c4043fa21192eb69e7",
+    "mtime": 1797381845.339284,
+    "seen": 1797382062.7403753,
+    "ast_hash": "3e9129635949fdc7d6d9d3c37dd86d17",
     "semantic_hash": ""
   },
   "src/render/SkyBackdrop.ts": {
-    "mtime": 1797353829.390787,
-    "seen": 1797354052.1309829,
-    "ast_hash": "86843503b7d9e7cb8e78b654212c3c36",
+    "mtime": 1797381872.0129085,
+    "seen": 1797382062.7403774,
+    "ast_hash": "c0d9381aaafc7054b893818d05be72e0",
     "semantic_hash": ""
   },
   "src/render/StageManager.ts": {
-    "mtime": 1797380580.3795028,
-    "seen": 1797380663.3186882,
-    "ast_hash": "c7d48ec923bcd3bc42c64515906e1f1c",
+    "mtime": 1797381916.221974,
+    "seen": 1797382062.7403786,
+    "ast_hash": "5a06663fbed3564af1c2acde225f2220",
     "semantic_hash": ""
   },
   "src/render/TowerRenderer.ts": {
-    "mtime": 1797353829.3990567,
-    "seen": 1797354052.1309865,
-    "ast_hash": "64d6ab566050fcae6af9af4bcf755667",
+    "mtime": 1797381821.6296244,
+    "seen": 1797382062.74038,
+    "ast_hash": "68e35386c6c03061fc954239f0849d74",
     "semantic_hash": ""
   },
   "src/ui/AlmanacModal.ts": {
@@ -627,6 +627,24 @@
     "mtime": 1797381455.8718338,
     "seen": 1797381482.6258156,
     "ast_hash": "8c1b07df3ff144b1e8d0abc0724eefc6",
+    "semantic_hash": ""
+  },
+  "src/render/LivingWorldProps.ts": {
+    "mtime": 1797381816.264524,
+    "seen": 1797382062.7403765,
+    "ast_hash": "46f7e97da3868b805d050fc0b2dbed93",
+    "semantic_hash": ""
+  },
+  "src/render/SpringPhysics.ts": {
+    "mtime": 1797381806.4832823,
+    "seen": 1797382062.7403781,
+    "ast_hash": "2f45952b6a6ef7cf23dbc870d294e23f",
+    "semantic_hash": ""
+  },
+  "tests/render/SpringPhysics.test.ts": {
+    "mtime": 1797381811.9514415,
+    "seen": 1797382062.7403955,
+    "ast_hash": "74cccdd3cc323395bcd0fa0c6df78b2b",
     "semantic_hash": ""
   }
 }

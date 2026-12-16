@@ -618,9 +618,9 @@
     "semantic_hash": ""
   },
   "public/assets/renders/hana_portrait.png": {
-    "mtime": 1797381422.8228233,
-    "seen": 1797381482.6258667,
-    "ast_hash": "aec58ef775b7c3ed230a743205ce3df3",
+    "mtime": 1797384635.672085,
+    "seen": 1797384740.0359962,
+    "ast_hash": "cd93aeb571643784e50ab357cb65c12f",
     "semantic_hash": ""
   },
   "docs/CHARACTERS.md": {
@@ -645,6 +645,12 @@
     "mtime": 1797381811.9514415,
     "seen": 1797382062.7403955,
     "ast_hash": "74cccdd3cc323395bcd0fa0c6df78b2b",
+    "semantic_hash": ""
+  },
+  "tests/render/CharacterGlbIntegrity.test.ts": {
+    "mtime": 1797384676.7690897,
+    "seen": 1797384740.035969,
+    "ast_hash": "6a5d1b308099934f9b1fefe077bac57e",
     "semantic_hash": ""
   }
 }
